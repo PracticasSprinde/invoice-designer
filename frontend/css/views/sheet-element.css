@@ -1,0 +1,18 @@
+/* Elementos de la hoja */
+.sheet-element {
+    position: absolute;
+    padding: 5px;
+    cursor: move;
+    border: 1px solid transparent;
+    top: 20px;
+    left: 20px;
+    font-size: 14px;
+    color: var(--color-text-muted);
+}
+
+/* Elemento seleccionado */
+.sheet-element.selected {
+    border: 1px solid var(--color-btn-hover);
+    background-color: var(--color-accent-soft);
+}
+
