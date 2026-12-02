@@ -1,0 +1,90 @@
+
+/* Tema oscuro */
+[data-theme="dark"] {
+    /* Fondo general */
+    --color-primary: #262626;
+    --color-primary-hover: #454545;
+    --color-primary-hover-2: #555555;
+    --color-card: #262626;
+    --color-hover-row: #333333;
+    
+    /* Títulos y texto */
+    --color-text: #D3D4DE;
+    --color-text-muted: #AAAAAA;
+
+    /* Bordes */
+    --color-border: #454545;
+    --color-gradient-start: #6277B3;
+    --color-gradient-soft: #262626;
+    --color-gradient-end: #181818;
+
+    /* Botones */
+    --color-btn-hover: #6277B3;
+    --color-text-hover: #FFFFFF;
+
+    /* Botones tabla */
+    --color-btn-edit-hover: #7898ED;
+    --color-btn-delete-hover: #D47E7E;
+    --color-btn-pdf-hover: #6FB99A;
+}
+
+
+/* Azul */
+[data-theme="dark"][data-color="blue"] {
+    --color-gradient-start: #A9C7F5;
+    --color-btn-hover: #8FB4ED;
+}
+
+/* Turquesa */
+[data-theme="dark"][data-color="turquoise"] {
+    --color-gradient-start: #91BDBD;
+    --color-btn-hover: #78AAAA;
+}
+
+/* Verde */
+[data-theme="dark"][data-color="green"] {
+    --color-gradient-start: #A9D5B8;
+    --color-btn-hover: #8FC5A1;
+}
+
+/* Oliva */
+[data-theme="dark"][data-color="olive"] {
+    --color-gradient-start: #A8B59A;
+    --color-btn-hover: #91A47D;
+}
+
+/* Rosa */
+[data-theme="dark"][data-color="pink"] {
+    --color-gradient-start: #E8B4CA;
+    --color-btn-hover: #D98FB0;
+}
+
+/* Morado */
+[data-theme="dark"][data-color="purple"] {
+    --color-gradient-start: #C5A5E8;
+    --color-btn-hover: #AC87D5;
+}
+
+/* Rojo */
+[data-theme="dark"][data-color="red"] {
+    --color-gradient-start: #E8B4B4;
+    --color-btn-hover: #D98F8F;
+}
+
+/* Naranja */
+[data-theme="dark"][data-color="orange"] {
+    --color-gradient-start: #F2C49B;
+    --color-btn-hover: #E8AD78;
+}
+
+/* Dorado */
+[data-theme="dark"][data-color="gold"] {
+    --color-gradient-start: #E5CA85;
+    --color-btn-hover: #D6B45F;
+}
+
+/* Marrón */
+[data-theme="dark"][data-color="brown"] {
+    --color-gradient-start: #BCA994;
+    --color-btn-hover: #A88E72;
+}

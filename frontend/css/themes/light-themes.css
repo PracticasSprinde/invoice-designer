@@ -1,0 +1,289 @@
+/* Tema azul */
+[data-theme="light"][data-color="blue"] {
+    /* Fondo general*/
+    --color-primary: #EAECEF;
+    --color-primary-hover: #CBD5E1;
+    --color-primary-hover-2: #94A3B8;
+    --color-card: #FFFFFF;
+    --color-hover-row: #F4F4F5;
+
+    /* Títulos y texto */
+    --color-text: #27272A;
+    --color-text-muted: #64748B;
+
+    /* Bordes */
+    --color-border: #CBD5E1;
+    --color-gradient-start: #A9C7F5;
+    --color-gradient-soft: #DCE9FA;
+    --color-gradient-end: #E2E8F0;
+
+    /* Botones */
+    --color-btn-hover: #8FB4ED;
+    --color-text-hover: #FFFFFF;
+
+    /* Botones tabla */
+    --color-btn-edit-hover: #7C9CEB;
+    --color-btn-delete-hover: #D47E7E;
+    --color-btn-pdf-hover: #6FB99A;
+}
+
+/* Tema turquesa */
+[data-theme="light"][data-color="turquoise"] {
+    /* Fondo general */
+    --color-primary: #EAECEF;
+    --color-primary-hover: #C9DEDE;
+    --color-primary-hover-2: #94B9B9;
+    --color-card: #FFFFFF;
+    --color-hover-row: #F0F6F6;
+
+    /* Títulos y texto */
+    --color-text: #27272A;
+    --color-text-muted: #587575;
+
+    /* Bordes */
+    --color-border: #C9DEDE;
+    --color-gradient-start: #91BDBD;
+    --color-gradient-soft: #E4EEEE;
+    --color-gradient-end: #E2EAEA;
+
+    /* Botones */
+    --color-btn-hover: #78AAAA;
+    --color-text-hover: #FFFFFF;
+
+    /* Botones tabla */
+    --color-btn-edit-hover: #7C9CEB;
+    --color-btn-delete-hover: #D47E7E;
+    --color-btn-pdf-hover: #6FB99A;
+}
+
+/* Tema verde */
+[data-theme="light"][data-color="green"] {
+    /* Fondo general*/
+    --color-primary: #EAECEF;
+    --color-primary-hover: #CBD5D1;
+    --color-primary-hover-2: #94A39A;
+    --color-card: #FFFFFF;
+    --color-hover-row: #F4F6F4;
+
+    /* Títulos y texto */
+    --color-text: #27272A;
+    --color-text-muted: #647568;
+
+    /* Bordes */
+    --color-border: #CBD5D1;
+    --color-gradient-start: #A9D5B8;
+    --color-gradient-soft: #DCEFE2;
+    --color-gradient-end: #E2E8E3;
+
+    /* Botones */
+    --color-btn-hover: #8FC5A1;
+    --color-text-hover: #FFFFFF;
+
+    /* Botones tabla */
+    --color-btn-edit-hover: #7C9CEB;
+    --color-btn-delete-hover: #D47E7E;
+    --color-btn-pdf-hover: #6FB99A;
+}
+
+/* Tema oliva */
+[data-theme="light"][data-color="olive"]{
+    /* Fondo general */
+    --color-primary: #EAECEF;
+    --color-primary-hover: #D5DCCB;
+    --color-primary-hover-2: #A3B092;
+    --color-card: #FFFFFF;
+    --color-hover-row: #F2F4EF;
+
+    /* Títulos y texto */
+    --color-text: #27272A;
+    --color-text-muted: #626F55;
+
+    /* Bordes */
+    --color-border: #D5DCCB;
+    --color-gradient-start: #A8B59A;
+    --color-gradient-soft: #E8EBE5;
+    --color-gradient-end: #E7EAE3;
+
+    /* Botones */
+    --color-btn-hover: #91A47D;
+    --color-text-hover: #FFFFFF;
+
+    /* Botones tabla */
+    --color-btn-edit-hover: #7C9CEB;
+    --color-btn-delete-hover: #D47E7E;
+    --color-btn-pdf-hover: #6FB99A;
+}
+
+/* Tema rosa */
+[data-theme="light"][data-color="pink"]{
+    /* Fondo general */
+    --color-primary: #EAECEF;
+    --color-primary-hover: #E5C9D5;
+    --color-primary-hover-2: #B994A5;
+    --color-card: #FFFFFF;
+    --color-hover-row: #F7F1F4;
+
+    /* Títulos y texto */
+    --color-text: #27272A;
+    --color-text-muted: #806474;
+
+    /* Bordes */
+    --color-border: #E5C9D5;
+    --color-gradient-start: #E8B4CA;
+    --color-gradient-soft: #F7DFE9;
+    --color-gradient-end: #EDE5E9;
+
+    /* Botones */
+    --color-btn-hover: #D98FB0;
+    --color-text-hover: #FFFFFF;
+
+    /* Botones tabla */
+    --color-btn-edit-hover: #7C9CEB;
+    --color-btn-delete-hover: #D47E7E;
+    --color-btn-pdf-hover: #6FB99A;
+}
+
+/* Tema morado */
+[data-theme="light"][data-color="purple"]{
+    /* Fondo general */
+    --color-primary: #EAECEF;
+    --color-primary-hover: #D5C9E5;
+    --color-primary-hover-2: #A494B9;
+    --color-card: #FFFFFF;
+    --color-hover-row: #F4F1F7;
+
+    /* Títulos y texto */
+    --color-text: #27272A;
+    --color-text-muted: #6F647F;
+
+    /* Bordes */
+    --color-border: #D5C9E5;
+    --color-gradient-start: #C5A5E8;
+    --color-gradient-soft: #EDE5F5;
+    --color-gradient-end: #EAE5EF;
+
+    /* Botones */
+    --color-btn-hover: #AC87D5;
+    --color-text-hover: #FFFFFF;
+
+    /* Botones tabla */
+    --color-btn-edit-hover: #7C9CEB;
+    --color-btn-delete-hover: #D47E7E;
+    --color-btn-pdf-hover: #6FB99A;
+}
+
+/* Tema rojo */
+[data-theme="light"][data-color="red"] {
+    /* Fondo general*/
+    --color-primary: #EAECEF;
+    --color-primary-hover: #E2C9C9;
+    --color-primary-hover-2: #B99494;
+    --color-card: #FFFFFF;
+    --color-hover-row: #F7F2F2;
+
+    /* Títulos y texto */
+    --color-text: #27272A;
+    --color-text-muted: #806464;
+
+    /* Bordes */
+    --color-border: #E2C9C9;
+    --color-gradient-start: #E8B4B4;
+    --color-gradient-soft: #F7DEDE;
+    --color-gradient-end: #EDE5E5;
+
+    /* Botones */
+    --color-btn-hover: #D98F8F;
+    --color-text-hover: #FFFFFF;
+
+    /* Botones tabla */
+    --color-btn-edit-hover: #7C9CEB;
+    --color-btn-delete-hover: #D47E7E;
+    --color-btn-pdf-hover: #6FB99A;
+}
+
+/* Tema naranja */
+[data-theme="light"][data-color="orange"]{
+    /* Fondo general*/
+    --color-primary: #EAECEF;
+    --color-primary-hover: #E5D2C1;
+    --color-primary-hover-2: #B99A80;
+    --color-card: #FFFFFF;
+    --color-hover-row: #F7F3EF;
+
+    /* Títulos y texto */
+    --color-text: #27272A;
+    --color-text-muted: #806B58;
+
+    /* Bordes */
+    --color-border: #E5D2C1;
+    --color-gradient-start: #F2C49B;
+    --color-gradient-soft: #FBE8D7;
+    --color-gradient-end: #EDE5DD;
+
+    /* Botones */
+    --color-btn-hover: #E8AD78;
+    --color-text-hover: #FFFFFF;
+
+    /* Botones tabla */
+    --color-btn-edit-hover: #7C9CEB;
+    --color-btn-delete-hover: #D47E7E;
+    --color-btn-pdf-hover: #6FB99A;
+}
+
+/* Tema dorado */
+[data-theme="light"][data-color="gold"]{
+    /* Fondo general */
+    --color-primary: #EAECEF;
+    --color-primary-hover: #E5DCC1;
+    --color-primary-hover-2: #B9A780;
+    --color-card: #FFFFFF;
+    --color-hover-row: #F7F4EC;
+
+    /* Títulos y texto */
+    --color-text: #27272A;
+    --color-text-muted: #80734F;
+
+    /* Bordes */
+    --color-border: #E5DCC1;
+    --color-gradient-start: #E5CA85;
+    --color-gradient-soft: #F5EEDB;
+    --color-gradient-end: #EDE9DF;
+
+    /* Botones */
+    --color-btn-hover: #D6B45F;
+    --color-text-hover: #FFFFFF;
+
+    /* Botones tabla */
+    --color-btn-edit-hover: #7C9CEB;
+    --color-btn-delete-hover: #D47E7E;
+    --color-btn-pdf-hover: #6FB99A;
+}
+
+/* Tema marrón */
+[data-theme="light"][data-color="brown"] {
+    /* Fondo general */
+    --color-primary: #EAECEF;
+    --color-primary-hover: #D9CFC3;
+    --color-primary-hover-2: #AD9B87;
+    --color-card: #FFFFFF;
+    --color-hover-row: #F5F1EC;
+
+    /* Títulos y texto */
+    --color-text: #27272A;
+    --color-text-muted: #756454;
+
+    /* Bordes */
+    --color-border: #D9CFC3;
+    --color-gradient-start: #BCA994;
+    --color-gradient-soft: #EEE9E2;
+    --color-gradient-end: #EAE5DE;
+
+    /* Botones */
+    --color-btn-hover: #A88E72;
+    --color-text-hover: #FFFFFF;
+
+    /* Botones tabla */
+    --color-btn-edit-hover: #7C9CEB;
+    --color-btn-delete-hover: #D47E7E;
+    --color-btn-pdf-hover: #6FB99A;
+}
