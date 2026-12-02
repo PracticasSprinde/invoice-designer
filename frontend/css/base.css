@@ -1,12 +1,10 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
 
-/* Colores generales de la aplicación */
 :root {
-    /* Fondo general y barra lateral un poco más definidos */
+    /* Fondo general*/
     --color-primary: #EAECEF;
     --color-primary-hover: #CBD5E1;
     --color-primary-hover-2: #94A3B8;
-    --color-background: #EAECEF;
     --color-card: #FFFFFF;
     --color-hover-row:#F4F4F5;
 
@@ -22,6 +20,7 @@
 
     /* Botónes */
     --color-btn-hover: #C4AEFF;
+    --color-text-hover: #FFFFFF;
 
     /* Botones tabla */
     --color-btn-edit-hover: #7C9CEB;
