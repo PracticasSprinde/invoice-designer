@@ -36,6 +36,11 @@ async function loadView(name) {
   if (name === "editor") {
     initEditor();
   }
+
+   // Inicializar la vista de configuración
+  if (name === "settings") {
+    initSettings();
+  }
 }
 
 // Detecta los clicks del menú
@@ -57,4 +62,4 @@ document.querySelectorAll("nav a").forEach((link) => {
 
 // Ejecuta la función
 loadView("invoices");
-document.querySelector('[data-view="invoices"]').classList.add("active"); // Deja seleccionado el primer item
+document.querySelector('[data-view="invoices"]').classList.add("active");
