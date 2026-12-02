@@ -30,6 +30,7 @@
     max-height: 90%;
     overflow-y: auto;
     margin: 0 auto;
+    color: var(--color-text);
     background-color: var(--color-gradient-end);
 }
 
@@ -39,6 +40,7 @@
     grid-template-columns: 1fr 1fr;
     padding: 10px;
     gap: 15px;
+    color: var(--color-text-muted)
 }
 
 /*labels e inputs del formulario*/

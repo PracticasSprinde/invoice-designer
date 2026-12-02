@@ -93,24 +93,24 @@
     font-size: 16px;
     border-radius: 8px;
     cursor: pointer;
+    color: var(--color-text);
     border: 1px solid var(--color-btn-hover);
-    background-color: var(--color-card);
+    background-color: var(--color-small-background);
 }
 
 /* boton de editar (hover) */
 .template-actions button.btn-edit-template:hover {
-    color: var(--color-card);
+    color: var(--color-text-hover);
     border-color: transparent;
     background-color: var(--color-btn-edit-hover);
 }
 
 /* boton de eliminar (hover) */
 .template-actions button.btn-delete-template:hover {
-    color: var(--color-card);
+    color: var(--color-text-hover);
     border-color: transparent;
     background-color: var(--color-btn-delete-hover);
 }
-
 
 /* hoja miniatura */
 .template-sheet {
@@ -121,7 +121,7 @@
     padding: 15px;
     border-radius: 3px;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-    background-color: var(--color-card);
+    background-color: var(--color-text-hover);
 }
 
 /* titulo miniatura */

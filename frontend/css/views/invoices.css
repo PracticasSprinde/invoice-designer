@@ -48,6 +48,7 @@
     margin-left: -15px;
     margin-right: -15px;
     box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+    color: var(--color-text);
     background-color: var(--color-card);
 }
 
@@ -98,19 +99,19 @@
 
 /*hover boton editar*/
 .view-invoices table tbody button.btn-edit:hover {
-    color: var(--color-card);
+    color: var(--color-text-hover);
     background-color: var(--color-btn-edit-hover);
 }
 
 /*hover boton eliminar*/
 .view-invoices table tbody button.btn-delete:hover {
-    color: var(--color-card);
+    color: var(--color-text-hover);
     background-color: var(--color-btn-delete-hover);
 }
 
 /*hover boton descargar*/
 .view-invoices table tbody button.btn-pdf:hover {
-    color: var(--color-card);
+    color: var(--color-text-hover);
     background-color: var(--color-btn-pdf-hover);
 }
 
@@ -151,7 +152,7 @@
 
 /*boton cerrar formulario hover*/
 .view-invoices .form-header button:hover {
-    color: var(--color-card);
+    color: var(--color-text-hover);
     border-color: transparent;
     background-color: var(--color-btn-edit-hover);
 }
@@ -162,6 +163,7 @@
     grid-template-columns: 1fr 1fr;
     padding: 10px;
     gap: 15px;
+    color: var(--color-text-muted)
 }
 
 /*labels e inputs del formulario*/

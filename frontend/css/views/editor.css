@@ -49,35 +49,33 @@ position: relative;
 .editor-history .btn-redo,
 .editor-history .btn-delete {
     font-size: 21px;
-    border: none;
     line-height: 0;
     padding: 8px;
     border-radius: 8px;
     color: var(--color-text-muted);
     background-color: transparent;
     border: 1px solid var(--color-primary-hover-2);
-    /* box-shadow: 0 6px 5px var(--color-btn-hover); */
 }
-
 
 /* boton rehacer, deshacer y eliminar cabecera (hover)*/
 .editor-history .btn-undo:hover,
 .editor-history .btn-redo:hover {
-    padding: 10px;
+    font-size: 21px;
+    line-height: 0;
+    padding: 8px;
     border-radius: 8px;
-    transition: background-color 0.2s ease;
-    border-color: transparent;
-    color: var(--color-card);
+    border: 1px solid transparent;
+    color: var(--color-text-hover);
     background-color: var(--color-btn-edit-hover);
 }
 
 /* eliminar cabecera (hover)*/
 .editor-history .btn-delete:hover{
-    padding: 10px;
+    font-size: 21px;
+    padding: 8px;
     border-radius: 8px;
-    transition: background-color 0.2s ease;
-    border-color: transparent;
-    color: var(--color-card);
+    border: 1px solid transparent;
+    color: var(--color-text-hover);
     background-color: var(--color-btn-delete-hover);
 }
 
@@ -101,8 +99,8 @@ position: relative;
 
 /* boton volver cabecera editor (hover)*/
 .editor-controls .btn-back-editor:hover{
-    border: none;
-    color: var(--color-card);
+    border: 1px solid transparent;
+    color: var(--color-text-hover);
     background-color: var(--color-primary-hover-2);
 }
 
@@ -215,7 +213,7 @@ position: relative;
 
 /* botones herramientas (hover) */
 .tool-button:hover {
-    color: var(--color-card);
+    color: var(--color-text-hover);
     background-color: var(--color-primary-hover-2);
 }
 
