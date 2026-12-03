@@ -1,5 +1,5 @@
 // Elemento añadido a la hoja
-function addElement(buttonId, elementClass, text){
+function addElement(buttonId, elementClass, text) {
 
     // Botón elemento del menú
     const btnElement = document.getElementById(buttonId);
@@ -8,7 +8,7 @@ function addElement(buttonId, elementClass, text){
     const invoiceSheet = document.querySelector(".invoice-sheet");
 
     // Evento click del boton
-    btnElement.addEventListener("click", function(){
+    btnElement.addEventListener("click", function () {
 
         // Crea linea en HTML
         const element = document.createElement("div");
@@ -23,7 +23,7 @@ function addElement(buttonId, elementClass, text){
         invoiceSheet.appendChild(element);
 
         // Evento click del elemento de la hoja
-        element.addEventListener("click", function(){
+        element.addEventListener("click", function () {
 
             // Selecciona el elemento
             selectedElement(element);
@@ -47,4 +47,24 @@ function selectedElement(element) {
 
     // Deja la selección en el elemento
     element.classList.add("selected");
+
+    //Llamada a la función para mostrar sus propiedades
+    showProperties(element);
 }
+
+
+// Eliminar elemento seleccionado con Suprimir
+document.addEventListener("keydown", function (event) {
+
+    // Comprueba si se ha pulsado Suprimir
+    if (event.key === "Delete") {
+
+        // Busca el elemento seleccionado
+        const element = document.querySelector(".sheet-element.selected");
+
+        // Si existe, lo elimina
+        if (element) {
+            element.remove();
+        }
+    }
+});
