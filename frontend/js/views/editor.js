@@ -35,17 +35,3 @@ function initEditor() {
     addNotes();
     
 }
-
-
-// Funcion del boton volver a facturas 
-function returnInvoices(){
-
-    // Boton volver
-    const btnBack= document.querySelector(".btn-back-editor");
-
-    // Evento, vuelve a facturas
-    btnBack.addEventListener("click", function() {
-        loadView("invoices");
-    })
-
-}
