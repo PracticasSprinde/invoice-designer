@@ -1,8 +1,8 @@
 // Funcion para inicializar la vista del editor
 function initEditor() {
 
-    // LLamada a la función de volver
-    returnInvoices();
+    // LLamada a la función de añadir logo
+    addTitle();
 
     // LLamada a la función de añadir logo
     addLogo();
@@ -33,5 +33,19 @@ function initEditor() {
 
     // LLamada a la función de añadir una nota
     addNotes();
+
+    // Botón mostrar cuadrícula
+    document.querySelector(".btn-grid").addEventListener("click", toggleGrid);
     
 }
+
+// Mostrar u ocultar cuadrícula
+function toggleGrid() {
+
+    // Hoja de factura
+    const invoiceSheet = document.querySelector(".invoice-sheet");
+
+    // Cambia el estado de la cuadrícula
+    invoiceSheet.classList.toggle("show-grid");
+}
+
