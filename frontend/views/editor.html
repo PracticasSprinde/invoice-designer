@@ -18,21 +18,10 @@
                     <i class="bi bi-arrow-clockwise"></i>
                 </button>
 
-                <!-- boton eliminar -->
-                <button type="button" class="btn-delete" title="Eliminar">
-                    <i class="bi bi-trash"></i>
-                </button>
-
             </div>
 
             <!-- botones de acciones -->
             <div class="editor-controls">
-
-                <!-- boton volver -->
-                <button type="button" class="btn-back-editor" title="Volver">
-                    <i class="bi bi-arrow-bar-left"></i>
-                    <span>Volver</span>
-                </button>
 
                 <!-- nombre plantilla -->
                 <input type="text" class="form-control" value="Plantilla básica">
@@ -49,98 +38,103 @@
     </header>
 
     <!-- panel editor -->
-    <div class="editor-content">
 
-        <!-- barra propiedades -->
-        <div class="editor-properties" id="editor-bar">
-            <span class="properties-empty">
-                Selecciona un elemento de la hoja para editar sus propiedades
-            </span>
-        </div>
+    <div class="editor-main">
 
-        <div class="editor-main">
+        <!-- panel herramientas -->
+        <aside class="editor-elements">
+            <h3>Elementos</h3>
 
-            <!-- panel herramientas -->
-            <aside class="editor-tools">
-                <h3>Elementos</h3>
+            <!-- lista herramientas -->
+            <div class="elements-list">
 
-                <!-- lista herramientas -->
-                <div class="tools-list">
+                <!-- logo -->
+                <button type="button" class="element-button" id="btn-logo" title="Logo">
+                    <i class="bi bi-image"></i>
+                    <span>Logo</span>
+                </button>
 
-                    <!-- logo -->
-                    <button type="button" class="tool-button" id="btn-logo" title="Logo">
-                        <i class="bi bi-image"></i>
-                        <span>Logo</span>
-                    </button>
+                <!-- emisor -->
+                <button type="button" class="element-button" id="btn-issuer" title="Emisor">
+                    <i class="bi bi-person"></i>
+                    <span>Emisor</span>
+                </button>
 
-                    <!-- emisor -->
-                    <button type="button" class="tool-button"  id="btn-issuer" title="Emisor">
-                        <i class="bi bi-person"></i>
-                        <span>Emisor</span>
-                    </button>
+                <!-- cliente -->
+                <button type="button" class="element-button" id="btn-client" title="Cliente">
+                    <i class="bi bi-person-vcard"></i>
+                    <span>Cliente</span>
+                </button>
 
-                    <!-- cliente -->
-                    <button type="button" class="tool-button" id="btn-client" title="Cliente">
-                        <i class="bi bi-person-vcard"></i>
-                        <span>Cliente</span>
-                    </button>
+                <!-- fecha -->
+                <button type="button" class="element-button" id="btn-date" title="Fecha">
+                    <i class="bi bi-calendar"></i>
+                    <span>Fecha</span>
+                </button>
 
-                    <!-- fecha -->
-                    <button type="button" class="tool-button" id="btn-date" title="Fecha">
-                        <i class="bi bi-calendar"></i>
-                        <span>Fecha</span>
-                    </button>
+                <!-- numero factura -->
+                <button type="button" class="element-button" id="btn-number" title="Número">
+                    <i class="bi bi-hash"></i>
+                    <span>Número</span>
+                </button>
 
-                    <!-- numero factura -->
-                    <button type="button" class="tool-button" id="btn-number" title="Número">
-                        <i class="bi bi-hash"></i>
-                        <span>Número</span>
-                    </button>
+                <!-- separador -->
+                <button type="button" class="element-button" id="btn-divider" title="Separador">
+                    <i class="bi bi-hr"></i>
+                    <span>Separador</span>
+                </button>
 
-                    <!-- separador -->
-                    <button type="button" class="tool-button" id="btn-divider" title="Separador">
-                        <i class="bi bi-hr"></i>
-                        <span>Separador</span>
-                    </button>
+                <!-- conceptos -->
+                <button type="button" class="element-button" id="btn-concepts" title="Conceptos">
+                    <i class="bi bi-table"></i>
+                    <span>Conceptos</span>
+                </button>
 
-                    <!-- conceptos -->
-                    <button type="button" class="tool-button" id="btn-concepts" title="Conceptos">
-                        <i class="bi bi-table"></i>
-                        <span>Conceptos</span>
-                    </button>
+                <!-- iva -->
+                <button type="button" class="element-button" id="btn-tax" title="Desglose IVA">
+                    <i class="bi bi-percent"></i>
+                    <span>Desglose IVA</span>
+                </button>
 
-                    <!-- iva -->
-                    <button type="button" class="tool-button" id="btn-tax" title="Desglose IVA">
-                        <i class="bi bi-percent"></i>
-                        <span>Desglose IVA</span>
-                    </button>
+                <!-- resumen -->
+                <button type="button" class="element-button" id="btn-summary" title="Resumen">
+                    <i class="bi bi-calculator"></i>
+                    <span>Resumen</span>
+                </button>
 
-                    <!-- resumen -->
-                    <button type="button" class="tool-button" id="btn-summary" title="Resumen">
-                        <i class="bi bi-calculator"></i>
-                        <span>Resumen</span>
-                    </button>
+                <!-- notas -->
+                <button type="button" class="element-button" id="btn-notes" title="Notas">
+                    <i class="bi bi-sticky"></i>
+                    <span>Notas</span>
+                </button>
+            </div>
 
-                    <!-- notas -->
-                    <button type="button" class="tool-button" id="btn-notes" title="Notas">
-                        <i class="bi bi-sticky"></i>
-                        <span>Notas</span>
-                    </button>
-                </div>
+        </aside>
 
-            </aside>
+        <!-- zona de trabajo -->
+        <main class="editor-workspace">
 
-            <!-- zona de trabajo -->
-            <main class="editor-workspace">
+            <!-- barra propiedades -->
+            <div class="editor-properties" id="editor-bar">
+            </div>
+
+            <!-- contenedor de hojas -->
+            <div class="invoice-pages">
 
                 <!-- hoja factura -->
                 <div class="invoice-sheet">
 
                 </div>
 
-            </main>
+            </div>
 
-        </div>
+            <!-- boton añadir hoja -->
+            <button type="button" class="btn-add-page">
+                <i class="bi bi-plus-lg"></i>
+                <span>Añadir nueva página</span>
+            </button>
+
+        </main>
 
     </div>
 
