@@ -19,6 +19,14 @@ function addElement(buttonId, elementClass, text) {
         // Elemento mostrado al añadirse a la hoja
         element.textContent = text;
 
+        // Elemento mostrado al añadirse a la hoja
+        element.textContent = text;
+
+        // Permite editar solamente los elementos de texto
+        if (elementClass === "editor-title" || elementClass === "editor-notes") {
+            element.contentEditable = true;
+        }
+
         // Añade la linea dentro del HTML
         invoiceSheet.appendChild(element);
 
