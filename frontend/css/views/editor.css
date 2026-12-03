@@ -45,7 +45,8 @@
 
 /* boton rehacer, deshacer y eliminar cabecera*/
 .editor-history .btn-undo,
-.editor-history .btn-redo{
+.editor-history .btn-redo,
+.editor-history .btn-grid {
     font-size: 21px;
     line-height: 0;
     padding: 8px;
@@ -57,12 +58,8 @@
 
 /* boton rehacer, deshacer y eliminar cabecera (hover)*/
 .editor-history .btn-undo:hover,
-.editor-history .btn-redo:hover {
-    font-size: 21px;
-    line-height: 0;
-    padding: 8px;
-    border-radius: 8px;
-    border: 1px solid transparent;
+.editor-history .btn-redo:hover,
+.editor-history .btn-grid:hover {
     color: var(--color-text-muted);
     background-color: var(--color-gradient-start);
 }
@@ -97,11 +94,10 @@
 }
 
 /* boton guardar cabecera editor */
-.editor-controls .btn-save-template{
+.editor-controls .btn-save-template {
     font-size: 16px;
     font-weight: bold;
     display: flex;
-    flex-direction: row;
     align-items: center;
     gap: 8px;
     border: 2px solid var(--color-btn-hover);
@@ -113,7 +109,7 @@
 }
 
 /* boton guardar cabecera editor (hover)*/
-.editor-controls .btn-save-template:hover{
+.editor-controls .btn-save-template:hover {
     transition: background-color 0.2s ease;
     color: var(--color-text);
     background-color: var(--color-btn-hover);
@@ -202,37 +198,19 @@
 .editor-workspace .invoice-sheet {
     position: relative;
     width: min(100%, 63cqh);
-    height: auto;
-    max-width: 100%;
     max-height: 100%;
     aspect-ratio: 210 / 297;
     padding: 15px;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
-    background-color: var(--color-card);
+    background-color: var(--color-sheet);
 }
 
-/* hoja factura */
-.invoice-sheet .invoice-title {
-    font-size: 24px;
-    font-weight: bold;
-    margin-top: 20px;
-    text-align: left;
-    color: var(--color-text);
-}
-
-/* panel propiedades */
-.editor-properties {
-    width: min(100%, 63cqh);
-    min-height: 40px;
-    padding: 8px 20px;
-    margin-top: 8px;
-    border-radius: 10px;
-    display: flex;
-    visibility: hidden;
-    align-items: center;
-    gap: 10px;
-    justify-content: center;
-    background-color: var(--color-card);
+/* Mostrar cuadrícula */
+.invoice-sheet.show-grid {
+    background-image:
+        linear-gradient(to right, var(--color-gradient-start) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--color-gradient-start) 1px, transparent 1px);
+    background-size: 20px 20px;
 }
 
 /* Contenedor de hojas */
@@ -258,4 +236,10 @@
     color: var(--color-text-muted);
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
     cursor: pointer;
+}
+
+/* Botón añadir hoja (hover) */
+.btn-add-page:hover {
+    background-color: var(--color-gradient-start);
+
 }
