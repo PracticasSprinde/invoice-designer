@@ -1,0 +1,291 @@
+/* panel propiedades */
+.editor-properties {
+    width: min(100%, 63cqh);
+    height: 40px;
+    min-height: 40px;
+    flex-shrink: 0;
+    padding: 8px 20px;
+    margin-top: 8px;
+    border-radius: 10px;
+    display: flex;
+    visibility: hidden;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+    background-color: var(--color-card);
+}
+
+/* Campos de propiedades */
+.editor-properties input,
+.editor-properties select {
+    padding: 6px 10px;
+    border: 1px solid var(--color-primary-hover);
+    border-radius: 6px;
+    background-color: var(--color-card);
+    color: var(--color-text);
+    font-size: 13px;
+    outline: none;
+}
+
+/* Campos de propiedades al seleccionarlos */
+.editor-properties input:focus,
+.editor-properties select:focus {
+    border-color: var(--color-text-muted);
+    box-shadow: 0 0 0 2px var(--color-btn-hover);
+}
+
+/* Grupo tamaño de fuente */
+.font-size-group {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--color-primary-hover);
+    border-radius: 6px;
+    background-color: var(--color-card);
+    overflow: hidden;
+}
+
+/* Input tamaño de fuente */
+.font-size-group input {
+    width: 30px;
+    min-width: 0;
+    padding: 6px 0;
+    border: none;
+    border-radius: 0;
+    background-color: transparent;
+    text-align: center;
+}
+
+/* Botones + y - */
+.font-size-group button {
+    width: 25px;
+    height: 32px;
+    border: none;
+    border-radius: 0;
+    background-color: transparent;
+    color: var(--color-text);
+    cursor: pointer;
+}
+
+/* Ocultar flechas del input numérico */
+.font-size-group input[type="number"] {
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+.font-size-group input[type="number"]::-webkit-inner-spin-button,
+.font-size-group input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Efecto hover */
+.font-size-group button:hover {
+    background-color: var(--color-gradient-start);
+}
+
+/* Botones de estilo de texto y color */
+.editor-properties > button,
+.font-color-button {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--color-primary-hover);
+    border-radius: 6px;
+    background-color: var(--color-card);
+    color: var(--color-text);
+    font-size: 15px;
+    cursor: pointer;
+}
+
+/* Efecto hover */
+.editor-properties > button:hover,
+.font-color-button:hover {
+    background-color: var(--color-gradient-start);
+}
+
+/* Botón activo */
+.editor-properties button.active {
+    background-color: var(--color-btn-hover);
+}
+
+/* Grupo color de fuente */
+.font-color-group {
+    position: relative;
+}
+
+/* Botón color de fuente */
+.font-color-button {
+    flex-direction: column;
+    gap: 2px;
+}
+
+/* Letra A */
+.font-color-button span:first-child {
+    font-size: 16px;
+    font-weight: bold;
+    line-height: 16px;
+}
+
+/* Barra de color */
+.font-color-line {
+    width: 18px;
+    height: 3px;
+    border-radius: 2px;
+}
+
+/* Ocultar input de color */
+.font-color-group input[type="color"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Panel de colores */
+.font-color-panel {
+    position: absolute;
+    top: 40px;
+    left: 0;
+    width: 290px;
+    padding: 6px 12px 12px;
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+    border: 1px solid var(--color-primary-hover);
+    border-radius: 8px;
+    background-color: var(--color-card);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 100;
+}
+
+/* Mostrar panel */
+.font-color-panel.show {
+    display: flex;
+}
+
+/* Título del panel */
+.font-color-panel p {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 12px;
+}
+
+/* Cuadrícula de colores */
+.font-color-grid {
+    display: grid;
+    justify-content: center;
+justify-items: center;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 3px;
+}
+
+/* Botones de colores */
+.font-color-option {
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+/* Efecto hover */
+.font-color-option:hover {
+    outline: 2px solid var(--color-text-muted);
+    outline-offset: 2px;
+}
+
+/* Botón color personalizado */
+.font-color-custom {
+    padding: 7px;
+    border: none;
+    border-radius: 5px;
+    background-color: var(--color-gradient-start);
+    color: var(--color-text);
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.font-color-custom:hover {
+    background-color: var(--color-btn-hover);
+}
+
+/* Selector personalizado */
+.font-color-custom-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Grupo de alineación */
+.text-align-group {
+    position: relative;
+}
+
+/* Botón principal de alineación */
+.text-align-group > button {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--color-primary-hover);
+    border-radius: 6px;
+    background-color: var(--color-card);
+    color: var(--color-text);
+    font-size: 15px;
+    cursor: pointer;
+}
+
+/* Efecto hover */
+.text-align-group > button:hover {
+    background-color: var(--color-gradient-start);
+}
+
+/* Panel de alineación */
+.text-align-panel {
+    position: absolute;
+    top: 40px;
+    left: 0;
+    display: none;
+    flex-direction: column;
+    gap: 3px;
+    padding: 6px;
+    border: 1px solid var(--color-primary-hover);
+    border-radius: 8px;
+    background-color: var(--color-card);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 100;
+}
+
+/* Mostrar panel */
+.text-align-panel.show {
+    display: flex;
+}
+
+/* Botones del panel */
+.text-align-panel button {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 5px;
+    background-color: transparent;
+    color: var(--color-text);
+    font-size: 15px;
+    cursor: pointer;
+}
+
+/* Efecto hover */
+.text-align-panel button:hover {
+    background-color: var(--color-gradient-start);
+}
