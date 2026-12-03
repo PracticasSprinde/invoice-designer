@@ -10,4 +10,409 @@ function showProperties(element) {
     // Panel de propiedades
     editorBar.innerHTML = "";
 
+    // Muestra tipo de fuente
+    fontFamilyProperty(element, editorBar);
+    // Muestra tamaño de fuente
+    fontSizeProperty(element, editorBar);
+    // Muestra color de fuente
+    fontColorProperty(element, editorBar);
+
+    // Muestra tipo bold
+    fontBoldProperty(element, editorBar);
+    // Muestra tipo italic
+    fontItalicProperty(element, editorBar);
+    // Muestra tipo underline
+    fontUnderlineProperty(element, editorBar);
+
+    // Muestra alineación de fuente
+    textAlignProperty(element, editorBar);
+
+}
+
+
+// Función para cambiar el tipo de fuente
+function fontFamilyProperty(element, editorBar) {
+
+    //Tipo de fuente
+    const fontFamily = document.createElement("select");
+
+    // Opciones de fuentes
+    const fonts = availableFonts;
+
+    fonts.forEach(function (font) {
+
+        const option = document.createElement("option");
+        option.value = font;
+        option.textContent = font;
+
+        fontFamily.appendChild(option);
+
+    });
+
+    // Fuente actual
+    fontFamily.value = window.getComputedStyle(element).fontFamily.split(",")[0].replace(/['"]/g, "");
+
+    fontFamily.title = "Fuente"; // ToolTip
+
+    // Añade input a bar
+    editorBar.appendChild(fontFamily);
+
+    // Cambia tamaño de fuente
+    fontFamily.addEventListener("change", function () {
+        element.style.fontFamily = fontFamily.value;
+    });
+}
+
+
+// Función para cambiar el tamaño de fuente
+function fontSizeProperty(element, editorBar) {
+
+    // Contenedor del tamaño de fuente
+    const fontSizeGroup = document.createElement("div");
+    fontSizeGroup.classList.add("font-size-group");
+
+    // Boton reducir tamaño
+    const decrease = document.createElement("button");
+    decrease.textContent = "−";
+    decrease.title = "Reducir tamaño";
+
+    // Tamaño de fuente
+    const fontSize = document.createElement("input");
+    fontSize.type = "number";
+    fontSize.min = "1";
+    fontSize.value = parseInt(window.getComputedStyle(element).fontSize);
+    fontSize.title = "Tamaño de fuente";
+
+    // Boton aumentar tamaño
+    const increase = document.createElement("button");
+    increase.textContent = "+";
+    increase.title = "Aumentar tamaño";
+
+    // Añade los elementos al grupo
+    fontSizeGroup.appendChild(decrease);
+    fontSizeGroup.appendChild(fontSize);
+    fontSizeGroup.appendChild(increase);
+
+    // Añade el grupo a la barra
+    editorBar.appendChild(fontSizeGroup);
+
+    // Cambia tamaño de fuente
+    fontSize.addEventListener("input", function () {
+        element.style.fontSize = fontSize.value + "px";
+    });
+
+    // Reduce tamaño de fuente
+    decrease.addEventListener("click", function () {
+        fontSize.value = Math.max(1, Number(fontSize.value) - 1);
+        element.style.fontSize = fontSize.value + "px";
+    });
+
+    // Aumenta tamaño de fuente
+    increase.addEventListener("click", function () {
+        fontSize.value = Number(fontSize.value) + 1;
+        element.style.fontSize = fontSize.value + "px";
+    });
+}
+
+// Función para cambiar el color de fuente
+function fontColorProperty(element, editorBar) {
+
+    // Contenedor del color
+    const colorGroup = document.createElement("div");
+    colorGroup.classList.add("font-color-group");
+
+    // Botón de color
+    const colorButton = document.createElement("button");
+    colorButton.type = "button";
+    colorButton.classList.add("font-color-button");
+    colorButton.innerHTML = '<span>A</span><span class="font-color-line"></span>';
+    colorButton.title = "Color de fuente";
+
+    // Color actual
+    const currentColor = rgbToHex(window.getComputedStyle(element).color);
+    colorButton.querySelector(".font-color-line").style.backgroundColor = currentColor;
+
+    // Panel de colores
+    const colorPanel = document.createElement("div");
+    colorPanel.classList.add("font-color-panel");
+
+    // Colores disponibles
+    const colors = availableColors;
+
+    // Título
+    const themeTitle = document.createElement("p");
+    colorPanel.appendChild(themeTitle);
+
+    // Cuadrícula
+    const colorGrid = document.createElement("div");
+    colorGrid.classList.add("font-color-grid");
+
+    // Función para aplicar un color
+    function applyColor(color) {
+        element.style.color = color;
+        colorButton.querySelector(".font-color-line").style.backgroundColor = color;
+        colorPanel.classList.remove("show");
+    }
+
+    // Crear botones de colores
+    colors.forEach(function (color) {
+
+        const colorOption = document.createElement("button");
+        colorOption.type = "button";
+        colorOption.classList.add("font-color-option");
+        colorOption.style.backgroundColor = color;
+        colorOption.title = color;
+
+        colorOption.addEventListener("click", function () {
+            applyColor(color);
+        });
+
+        colorGrid.appendChild(colorOption);
+    });
+
+    colorPanel.appendChild(colorGrid);
+
+    // Botón de color personalizado
+    // Colores personalizados guardados
+    const customColors = JSON.parse(
+        localStorage.getItem("invoiceDesignerCustomColors") || "[]"
+    );
+
+    // Cuadrícula de colores personalizados
+    const customGrid = document.createElement("div");
+    customGrid.classList.add("font-color-grid");
+
+    // Función para añadir un color personalizado
+    function addCustomColor(color) {
+
+        // Evita colores duplicados
+        if (customColors.includes(color)) {
+            return;
+        }
+
+        customColors.push(color);
+
+        // Guarda los colores
+        localStorage.setItem(
+            "invoiceDesignerCustomColors",
+            JSON.stringify(customColors)
+        );
+
+        // Crea el botón del color
+        const colorOption = document.createElement("button");
+        colorOption.type = "button";
+        colorOption.classList.add("font-color-option");
+        colorOption.style.backgroundColor = color;
+        colorOption.title = color;
+
+        colorOption.addEventListener("click", function () {
+            applyColor(color);
+        });
+
+        customGrid.appendChild(colorOption);
+    }
+
+    // Recuperar colores guardados
+    customColors.forEach(function (color) {
+        addCustomColor(color);
+    });
+
+    // Botón de color personalizado
+    const customButton = document.createElement("button");
+    customButton.type = "button";
+    customButton.classList.add("font-color-custom");
+    customButton.textContent = "+ Color personalizado";
+
+    // Selector personalizado
+    const customColor = document.createElement("input");
+    customColor.type = "color";
+    customColor.value = currentColor;
+    customColor.classList.add("font-color-custom-input");
+
+    customButton.addEventListener("click", function () {
+        customColor.click();
+    });
+
+    // Guardar y aplicar el nuevo color
+    customColor.addEventListener("change", function () {
+        addCustomColor(customColor.value);
+        applyColor(customColor.value);
+    });
+
+    // Añadir elementos al panel
+    colorPanel.appendChild(customButton);
+    colorPanel.appendChild(customGrid);
+    colorPanel.appendChild(customColor);
+
+    // Añadir elementos
+    colorGroup.appendChild(colorButton);
+    colorGroup.appendChild(colorPanel);
+    editorBar.appendChild(colorGroup);
+
+    // Abrir y cerrar panel
+    colorButton.addEventListener("click", function () {
+        colorPanel.classList.toggle("show");
+    });
+}
+
+
+// Convierte RGB a hexadecimal
+function rgbToHex(rgb) {
+
+    const values = rgb.match(/\d+/g);
+
+    return "#" + values.slice(0, 3).map(function (value) {
+        return Number(value).toString(16).padStart(2, "0");
+    }).join("");
+}
+
+
+// Función para aplicar bold
+function fontBoldProperty(element, editorBar) {
+
+    // Boton Bold
+    const bold = document.createElement("button");
+    bold.textContent = "B";
+    bold.title = "Negrita";
+
+    //Comprobar si esta activo
+    if (window.getComputedStyle(element).fontWeight >= "700") {
+        bold.classList.add("active");
+    }
+
+    // Aplica negrita
+    bold.addEventListener("click", function () {
+        const isBold = window.getComputedStyle(element).fontWeight === "700";
+        element.style.fontWeight = isBold ? "normal" : "bold";
+
+        bold.classList.toggle("active");
+    });
+
+    // Añade boton a bar
+    editorBar.appendChild(bold);
+}
+
+
+// Función para aplicar italic
+function fontItalicProperty(element, editorBar) {
+
+    //Estilo de fuente
+    const italic = document.createElement("button");
+    italic.textContent = "I";
+    italic.title = "Cursiva"; // ToolTip
+
+    //Comprobar si esta activo
+    if (window.getComputedStyle(element).fontStyle === "italic") {
+        italic.classList.add("active");
+    }
+
+    // Cambia tamaño de fuente
+    italic.addEventListener("click", function () {
+        const isItalic = window.getComputedStyle(element).fontStyle === "italic";
+        element.style.fontStyle = isItalic ? "normal" : "italic";
+
+        italic.classList.toggle("active");
+    });
+
+    // Añade boton a bar
+    editorBar.appendChild(italic);
+}
+
+
+// Función para aplicar underline
+function fontUnderlineProperty(element, editorBar) {
+
+    //Estilo de fuente
+    const underline = document.createElement("button");
+    underline.textContent = "U";
+    underline.title = "Subrayado"; // ToolTip
+
+    //Comprobar si esta activo
+    if (window.getComputedStyle(element).textDecorationLine.includes("underline")) {
+        underline.classList.add("active");
+    }
+
+    // Cambia tamaño de fuente
+    underline.addEventListener("click", function () {
+        const isUnderline = window.getComputedStyle(element).textDecorationLine.includes("underline");
+        element.style.textDecoration = isUnderline ? "none" : "underline";
+
+        underline.classList.toggle("active");
+    });
+
+    // Añade boton a bar
+    editorBar.appendChild(underline);
+}
+
+
+// Función para cambiar la alineación del texto
+function textAlignProperty(element, editorBar) {
+
+    // Contenedor de alineación
+    const alignGroup = document.createElement("div");
+    alignGroup.classList.add("text-align-group");
+
+    // Botón principal
+    const alignButton = document.createElement("button");
+    alignButton.type = "button";
+    alignButton.title = "Alineación";
+
+    // Panel de alineación
+    const alignPanel = document.createElement("div");
+    alignPanel.classList.add("text-align-panel");
+
+    // Opciones de alineación
+    const alignments = [
+        { value: "left", icon: "bi-text-left", title: "Izquierda" },
+        { value: "center", icon: "bi-text-center", title: "Centrado" },
+        { value: "right", icon: "bi-text-right", title: "Derecha" },
+        { value: "justify", icon: "bi-justify", title: "Justificado" }
+    ];
+
+    // Alineación actual
+    let currentAlign = window.getComputedStyle(element).textAlign;
+
+    // Función para actualizar el botón principal
+    function updateAlignButton() {
+
+        const alignment = alignments.find(function (item) {
+            return item.value === currentAlign;
+        }) || alignments[0];
+
+        alignButton.innerHTML = `<i class="bi ${alignment.icon}"></i>`;
+    }
+
+    updateAlignButton();
+
+    // Crear botones de alineación
+    alignments.forEach(function (alignment) {
+
+        const button = document.createElement("button");
+        button.type = "button";
+        button.title = alignment.title;
+        button.innerHTML = `<i class="bi ${alignment.icon}"></i>`;
+
+        // Cambia la alineación
+        button.addEventListener("click", function () {
+
+            currentAlign = alignment.value;
+            element.style.textAlign = currentAlign;
+
+            updateAlignButton();
+
+            alignPanel.classList.remove("show");
+        });
+
+        alignPanel.appendChild(button);
+    });
+
+    // Añadir elementos
+    alignGroup.appendChild(alignButton);
+    alignGroup.appendChild(alignPanel);
+    editorBar.appendChild(alignGroup);
+
+    // Abrir y cerrar panel
+    alignButton.addEventListener("click", function () {
+        alignPanel.classList.toggle("show");
+    });
 }
