@@ -4,11 +4,36 @@ function initEditor() {
     // LLamada a la función de volver
     returnInvoices();
 
-    // LLamada a la función de añadir texto
-    addText();
-
     // LLamada a la función de añadir logo
     addLogo();
+
+    // LLamada a la función de añadir emisor
+    addIssuer();
+
+    // LLamada a la función de añadir cliente
+    addClient();
+
+    // LLamada a la función de añadir fecha
+    addDate();
+
+    // LLamada a la función de añadir numero
+    addNumber();
+
+    // LLamada a la función de añadir el separador
+    addDivider();
+
+    // LLamada a la función de añadir los conceptos
+    addConcepts();
+
+    // LLamada a la función de añadir el IVA
+    addTax();
+
+    // LLamada a la función de añadir los totales
+    addSummary();
+
+    // LLamada a la función de añadir una nota
+    addNotes();
+    
 }
 
 
