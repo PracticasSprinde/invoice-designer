@@ -1,12 +1,13 @@
 /* panel propiedades */
 .editor-properties {
-    width: min(100%, 63cqh);
+    width: fit-content;
+    max-width: 100%;
     height: 40px;
     min-height: 40px;
     flex-shrink: 0;
-    padding: 8px 20px;
+    padding: 6px;
     margin-top: 8px;
-    border-radius: 10px;
+    border-radius: 6px;
     display: flex;
     visibility: hidden;
     align-items: center;
@@ -202,16 +203,16 @@ justify-items: center;
 /* Botón color personalizado */
 .font-color-custom {
     padding: 7px;
-    border: none;
     border-radius: 5px;
-    background-color: var(--color-gradient-start);
+    border: 1px solid var(--color-gradient-start);
+    background-color: var(--color-card);
     color: var(--color-text);
     font-size: 12px;
     cursor: pointer;
 }
 
 .font-color-custom:hover {
-    background-color: var(--color-btn-hover);
+    background-color: var(--color-gradient-soft);
 }
 
 /* Selector personalizado */
