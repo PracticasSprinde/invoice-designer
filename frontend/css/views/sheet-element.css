@@ -16,3 +16,25 @@
     background-color: var(--color-accent-soft);
 }
 
+/* Guías de alineación */
+.alignment-guide {
+    position: absolute;
+    background-color: #ff0000;
+    pointer-events: none;
+    z-index: 100;
+}
+
+/* Guía vertical */
+.alignment-guide.vertical {
+    width: 1px;
+    height: 100%;
+    top: 0;
+}
+
+/* Guía horizontal */
+.alignment-guide.horizontal {
+    width: 100%;
+    height: 1px;
+    left: 0;
+}
+
