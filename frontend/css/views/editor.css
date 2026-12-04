@@ -123,6 +123,9 @@
     align-items: stretch;
     min-height: 0;
     min-width: 0;
+    position: relative;
+    container-type: size;
+    padding-left: 80px;
 }
 
 /* panel elementos */
@@ -130,7 +133,9 @@
     width: 130px;
     padding: 15px;
     margin-top: 60px;
-    margin-left: 15px;
+    position: absolute;
+left: max(0px, calc(50% - 31.5cqh - 145px));
+z-index: 10;
     border-radius: 10px;
     display: flex;
     flex-direction: column;
@@ -233,7 +238,7 @@
     border: 1px solid var(--color-primary-hover-2);
     border-radius: 8px;
     background-color: transparent;
-    color: var(--color-text-muted);
+    color: var(--color-primary-hover-2);
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
     cursor: pointer;
 }
@@ -241,5 +246,34 @@
 /* Botón añadir hoja (hover) */
 .btn-add-page:hover {
     background-color: var(--color-gradient-start);
+}
 
+/* Panel de elementos en ventanas pequeñas */
+@media (max-width: 1200px) {
+
+    .editor-elements {
+        width: 60px;
+        padding: 8px;
+        left: max(0px, calc(50% - 31.5cqh - 75px));
+    }
+
+    /* Ocultar título del panel */
+    .editor-elements h3 {
+        display: none;
+    }
+
+    /* Ocultar texto de los botones */
+    .element-button span {
+        display: none;
+    }
+
+    /* Botones de elementos */
+    .element-button {
+        padding: 10px;
+    }
+
+    /* Iconos de los elementos */
+    .element-button i {
+        font-size: 20px;
+    }
 }
