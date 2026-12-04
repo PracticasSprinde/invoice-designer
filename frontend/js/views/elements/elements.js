@@ -19,9 +19,6 @@ function addElement(buttonId, elementClass, text) {
         // Elemento mostrado al añadirse a la hoja
         element.textContent = text;
 
-        // Elemento mostrado al añadirse a la hoja
-        element.textContent = text;
-
         // Permite editar solamente los elementos de texto
         if (elementClass === "editor-title" || elementClass === "editor-notes") {
             element.contentEditable = true;
@@ -29,6 +26,9 @@ function addElement(buttonId, elementClass, text) {
 
         // Añade la linea dentro del HTML
         invoiceSheet.appendChild(element);
+
+        // Mueve el elemento
+        moveElement(element);
 
         // Evento click del elemento de la hoja
         element.addEventListener("click", function () {
@@ -76,3 +76,42 @@ document.addEventListener("keydown", function (event) {
         }
     }
 });
+
+// Mover elemento
+function moveElement(element){
+
+    // Evento al pulsar elemento
+    element.addEventListener("mousedown", function(e) {
+ 
+        // Psoción inicial del ratón
+        const startX = e.clientX;
+        const startY = e.clientY;
+
+        // Psoción inicial del elemento
+        const initialLeft = element.offsetLeft;
+        const initialTop = element.offsetTop;
+
+        // Función para mover el elemento
+        function move(e){
+
+            // Distancia del ratón
+            const moveX = e.clientX - startX;
+            const moveY = e.clientY - startY;
+
+            //Nueva posición del elemento
+            element.style.left = initialLeft + moveX + "px";
+            element.style.top = initialTop + moveY + "px";
+        }
+
+        // Función para soltar el elemento
+        function stopMove() {
+            document.removeEventListener("mousemove", move);
+            document.removeEventListener("mouseup", stopMove);
+        }
+
+        // Eventos del ratón
+        document.addEventListener("mousemove", move);
+        document.addEventListener("mouseup", stopMove);
+    });
+
+}
