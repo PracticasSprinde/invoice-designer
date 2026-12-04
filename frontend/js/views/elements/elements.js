@@ -80,6 +80,9 @@ document.addEventListener("keydown", function (event) {
 // Mover elemento
 function moveElement(element){
 
+    //Hoja
+    const invoiseSheet = element.parentElement;
+
     // Evento al pulsar elemento
     element.addEventListener("mousedown", function(e) {
  
@@ -99,8 +102,20 @@ function moveElement(element){
             const moveY = e.clientY - startY;
 
             //Nueva posición del elemento
-            element.style.left = initialLeft + moveX + "px";
-            element.style.top = initialTop + moveY + "px";
+            let newLeft = initialLeft + moveX;
+            let newTop = initialTop + moveY;
+
+            // Límites de la hoja
+            const maxLeft = invoiseSheet.clientWidth - element.offsetWidth;
+            const maxTop = invoiseSheet.clientHeight - element.offsetHeight;
+ 
+            // Impide que el elemento salga de la hoja
+            newLeft = Math.max(0, Math.min(newLeft, maxLeft));
+            newTop = Math.max(0, Math.min(newTop, maxTop));
+
+            // Nueva posición
+            element.style.left = newLeft + "px";
+            element.style.top = newTop + "px";
         }
 
         // Función para soltar el elemento
