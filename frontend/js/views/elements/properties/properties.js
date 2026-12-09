@@ -21,9 +21,10 @@ function showProperties(element) {
         colorProperty(element, editorBar, "color");
     }
 
-     // Colores
+    // Propiedades comúnes
     colorProperty(element, editorBar, "backgroundColor");
     colorProperty(element, editorBar, "borderColor")
+    borderStyleProperty(element, editorBar);
 }
 
 // ==================================================
@@ -478,7 +479,6 @@ function colorProperty(element, editorBar, property) {
     });
 }
 
-
 // Convierte RGB a hexadecimal
 function rgbToHex(rgb) {
 
@@ -503,8 +503,67 @@ function changeImageProperty(element, editorBar) {
 // Función para cambiar el tipo de borde
 function borderStyleProperty(element, editorBar) {
 
+    // Contenedor del tipo de borde
+    const borderGroup = document.createElement("div");
+    borderGroup.classList.add("border-style-group");
 
+    // Botón del tipo de borde
+    const borderButton = document.createElement("button");
+    borderButton.type = "button";
+    borderButton.classList.add("border-style-button");
+    borderButton.title = "Tipo de borde";
 
+    //Icono del botón
+    borderButton.innerHTML = '<i class="bi bi-list"></i>';
+
+    // Panel de tipos de borde
+    const borderPanel = document.createElement("div");
+    borderPanel.classList.add("border-style-panel");
+
+    // Tipos de borde disponibles
+    const borderStyles = ["none", "solid", "dashed", "dotted", "double"];
+
+    // Crear opciones
+    borderStyles.forEach(function (style) {
+
+        // Botón del tipo de borde
+        const borderOption = document.createElement("button");
+        borderOption.type = "button";
+        borderOption.classList.add("border-style-option");
+        borderOption.title = style;
+
+        // Línea borde
+        const borderLine = document.createElement("span");
+        borderLine.classList.add("border-style-line");
+        borderLine.style.borderTopStyle = style;
+
+        // Añadir la línea al botón
+        borderOption.appendChild(borderLine);
+
+        // Aplicar el tipo de borde seleccionado
+        borderOption.addEventListener("click", function () {
+
+            // Cambiar el tipo de borde del elemento
+            element.style.borderStyle = style;
+
+            // Cerrar el panel
+            borderPanel.classList.remove("show");
+        });
+
+        // Añadir el botón al panel
+        borderPanel.appendChild(borderOption);
+
+    });
+
+    // Añadir elementos a la barra de propiedades
+    borderGroup.appendChild(borderButton);
+    borderGroup.appendChild(borderPanel);
+    editorBar.appendChild(borderGroup);
+
+    // Abrir y cerrar el panel de tipos de borde
+    borderButton.addEventListener("click", function () {
+        borderPanel.classList.toggle("show");
+    });
 }
 
 
