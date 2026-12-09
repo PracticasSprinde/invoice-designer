@@ -137,6 +137,14 @@
     border-radius: 2px;
 }
 
+/* Indicador de color transparente */
+.font-color-line.is-transparent {
+    background: repeating-conic-gradient(
+        #cccccc 0% 25%,
+        #ffffff 0% 50%
+    ) 0 0 / 4px 4px;
+}
+
 /* Ocultar input de color */
 .font-color-group input[type="color"] {
     position: absolute;
@@ -176,11 +184,67 @@
     font-size: 12px;
 }
 
+/* Botones de color transparente y personalizado */
+.transparent-color-button,
+.font-color-custom {
+    width: 100%;
+    padding: 4px 2px;
+    border: none;
+    border-radius: 5px;
+    background-color: transparent;
+    color: var(--color-text);
+    font-size: 13px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Efecto hover de ambos botones */
+.transparent-color-button:hover,
+.font-color-custom:hover {
+    background-color: var(--color-gradient-soft);
+}
+
+/* Estilos comunes de los iconos */
+.transparent-color-icon,
+.custom-color-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    border-radius: 50%;
+}
+
+/* Icono de color transparente */
+.transparent-color-icon {
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    background: repeating-conic-gradient(
+        #cccccc 0% 25%,
+        #ffffff 0% 50%
+    ) 0 0 / 8px 8px;
+}
+
+/* Icono de color personalizado */
+.custom-color-icon {
+    border: 1px solid var(--color-text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+}
+
+/* Línea separadora de colores */
+.color-separator {
+    width: 100%;
+    height: 1px;
+    background-color: var(--color-primary-hover);
+}
+
 /* Cuadrícula de colores */
 .font-color-grid {
     display: grid;
     justify-content: center;
-justify-items: center;
+    justify-items: center;
     grid-template-columns: repeat(10, 1fr);
     gap: 3px;
 }
@@ -201,30 +265,6 @@ justify-items: center;
     outline-offset: 2px;
 }
 
-/* Botón color personalizado */
-.font-color-custom {
-    padding: 7px;
-    border-radius: 5px;
-    border: 1px solid var(--color-gradient-start);
-    background-color: var(--color-card);
-    color: var(--color-text);
-    font-size: 12px;
-    cursor: pointer;
-}
-
-.font-color-custom:hover {
-    background-color: var(--color-gradient-soft);
-}
-
-/* Selector personalizado */
-.font-color-custom-input {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    opacity: 0;
-    pointer-events: none;
-}
 
 /* Grupo de alineación */
 .text-align-group {
