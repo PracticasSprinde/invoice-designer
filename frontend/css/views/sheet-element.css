@@ -12,8 +12,8 @@
 
 /* Elemento seleccionado */
 .sheet-element.selected {
-    border: 1px solid var(--color-btn-hover);
-    background-color: var(--color-accent-soft);
+    outline: 1px solid var(--color-btn-hover);
+    outline-offset: 2px;
 }
 
 /* Guías de alineación */
@@ -47,7 +47,7 @@
     align-items: center;
     justify-content: center;
     gap: 5px;
-    border: 1px dashed var(--color-text-muted);
+    outline: 1px dashed var(--color-text-muted);
     font-size: 12px;
     text-align: center;
 }
