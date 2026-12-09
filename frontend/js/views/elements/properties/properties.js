@@ -25,6 +25,7 @@ function showProperties(element) {
     colorProperty(element, editorBar, "backgroundColor");
     colorProperty(element, editorBar, "borderColor")
     borderStyleProperty(element, editorBar);
+    borderWidthProperty(element, editorBar);
 }
 
 // ==================================================
@@ -333,6 +334,15 @@ function colorProperty(element, editorBar, property) {
 
         element.style[property] = color;
 
+        // Activar el borde al seleccionar un color
+        if (property === "borderColor" && color !== "transparent") {
+
+            // Comprobar si el elemento no tiene borde
+            if (window.getComputedStyle(element).borderStyle === "none") {
+                element.style.borderStyle = "solid";
+            }
+        }
+
         // Obtener la barra de color
         const colorLine = colorButton.querySelector(".font-color-line");
 
@@ -497,7 +507,6 @@ function rgbToHex(rgb) {
 // Función para cambiar la imagen del logo
 function changeImageProperty(element, editorBar) {
 
-
 }
 
 // Función para cambiar el tipo de borde
@@ -537,6 +546,11 @@ function borderStyleProperty(element, editorBar) {
         borderLine.classList.add("border-style-line");
         borderLine.style.borderTopStyle = style;
 
+        // Mostrar texto cuando no hay borde
+        if (style === "none") {
+            borderLine.textContent = "Sin borde";
+        }
+
         // Añadir la línea al botón
         borderOption.appendChild(borderLine);
 
@@ -544,10 +558,24 @@ function borderStyleProperty(element, editorBar) {
         borderOption.addEventListener("click", function () {
 
             // Cambiar el tipo de borde del elemento
-            element.style.borderStyle = style;
+            if (style === "none") {
+                element.style.borderStyle = "solid";
+                element.style.borderColor = "transparent";
+            } else {
+                element.style.borderStyle = style;
+
+                // Grosor mínimo para el borde doble
+                if (style === "double") {
+                    element.style.borderWidth = "3px";
+                    element.style.padding = "3px";
+                }
+            }
 
             // Cerrar el panel
             borderPanel.classList.remove("show");
+
+            // Actualizar la barra de propiedades
+            showProperties(element);
         });
 
         // Añadir el botón al panel
@@ -566,12 +594,82 @@ function borderStyleProperty(element, editorBar) {
     });
 }
 
-
-// Función para cambiar el ancho del borde
+// Función para cambiar el grosor del borde
 function borderWidthProperty(element, editorBar) {
 
+    // Contenedor del grosor del borde
+    const widthGroup = document.createElement("div");
+    widthGroup.classList.add("border-width-group");
 
+    // Botón del grosor del borde
+    const widthButton = document.createElement("button");
+    widthButton.type = "button";
+    widthButton.classList.add("border-width-button");
+    widthButton.title = "Grosor del borde";
 
+    // Icono del botón
+    widthButton.innerHTML = '<i class="bi bi-list"></i>';
+
+    // Panel de grosores
+    const widthPanel = document.createElement("div");
+    widthPanel.classList.add("border-width-panel");
+
+    // Grosores disponibles
+    const borderWidths = [1, 2, 3, 4, 5, 6];
+
+    // Crear opciones
+    borderWidths.forEach(function (width) {
+
+        // Botón del grosor
+        const widthOption = document.createElement("button");
+        widthOption.type = "button";
+        widthOption.classList.add("border-width-option");
+        widthOption.title = width + "px";
+
+        // Línea del grosor
+        const widthLine = document.createElement("span");
+        widthLine.classList.add("border-width-line");
+        widthLine.style.borderTopWidth = width + "px";
+
+        // Texto del grosor
+        const widthText = document.createElement("span");
+        widthText.textContent = width + " px";
+
+        // Añadir elementos al botón
+        widthOption.appendChild(widthLine);
+        widthOption.appendChild(widthText);
+
+        // Aplicar el grosor seleccionado
+        widthOption.addEventListener("click", function () {
+
+            // Comprobar el tipo de borde actual
+            const borderStyle = window.getComputedStyle(element).borderStyle;
+
+            // Evitar grosores inferiores a 3px en bordes dobles
+            if (borderStyle === "double" && width < 3) {
+                return;
+            }
+
+            // Cambiar el grosor del borde
+            element.style.borderWidth = width + "px";
+
+            // Cerrar el panel
+            widthPanel.classList.remove("show");
+        });
+
+        // Añadir opción al panel
+        widthPanel.appendChild(widthOption);
+    });
+
+    // Añadir elementos a la barra de propiedades
+    widthGroup.appendChild(widthButton);
+    widthGroup.appendChild(widthPanel);
+    editorBar.appendChild(widthGroup);
+
+    // Abrir y cerrar el panel
+    widthButton.addEventListener("click", function () {
+        widthPanel.classList.toggle("show");
+    });
 }
 
 // Función para cambiar redonde de esquinas del borde
