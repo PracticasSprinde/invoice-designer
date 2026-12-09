@@ -51,6 +51,9 @@ function selectLogoImage(element){
 
                 // Añadir imagen al elemento
                 element.appendChild(img);
+
+                // Redimensionamiento
+                resizeElement(element);
             }
 
             // leer archivo
@@ -62,14 +65,28 @@ function selectLogoImage(element){
 
         // Abre selector imagen
         logoInput.click();
-
     });
 
+    // Redimensionamiento
+    resizeElement(element);
 }
 
 // Función para redimensionar el elemento
 function resizeElement(element) {
 
-    
+    // Esquinas de redimensionamiento
+    const corners = ["top-left", "top-right", "bottom-left", "bottom-right"];
 
+    // Recorrer las esquinas
+    corners.forEach(function(corner) {
+
+        // Crear control de redimensionamiento
+        const handle = document.createElement("div");
+
+        // Control del CSS
+        handle.classList.add("resize-handle", corner);
+
+        // Añadir control al elemento
+        element.appendChild(handle);
+    })
 }
