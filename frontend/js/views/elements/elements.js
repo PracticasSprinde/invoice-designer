@@ -1,5 +1,5 @@
 // Elemento añadido a la hoja
-function addElement(buttonId, elementClass, text) {
+function addElement(buttonId, elementClass, text, callback = null) {
 
     // Botón elemento del menú
     const btnElement = document.getElementById(buttonId);
@@ -29,6 +29,11 @@ function addElement(buttonId, elementClass, text) {
 
         // Mueve el elemento
         moveElement(element);
+
+        // Ejecuta la funcionalidad específica del elemento
+        if(callback !== null){
+            callback(element);
+        }
 
         // Evento click del elemento de la hoja
         element.addEventListener("click", function () {
