@@ -65,3 +65,54 @@
     pointer-events: none;
 }
 
+/* Redimensionamiento logo */
+.resize-handle {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background-color: transparent;
+    border: 0 solid var(--color-gradient-start);
+    display: none;
+}
+
+/* controles al seleccionar el elemento */
+.sheet-element.selected .resize-handle {
+    display: block;
+}
+
+/* esquina superior izquierda */
+.resize-handle.top-left {
+    top: -4px;
+    left: -4px;
+    border-top-width: 3px;
+    border-left-width: 3px;
+    cursor: nwse-resize;
+}
+
+/* esquina superior derecha */
+.resize-handle.top-right {
+    top: -4px;
+    right: -4px;
+    border-top-width: 3px;
+    border-right-width: 3px;
+    cursor: nesw-resize;
+}
+
+/* esquina inferior izquierda */
+.resize-handle.bottom-left {
+    bottom: -4px;
+    left: -4px;
+    border-bottom-width: 3px;
+    border-left-width: 3px;
+    cursor: nesw-resize;
+}
+
+/* esquina inferior derecha */
+.resize-handle.bottom-right {
+    bottom: -4px;
+    right: -4px;
+    border-bottom-width: 3px;
+    border-right-width: 3px;
+    cursor: nwse-resize;
+}
+
