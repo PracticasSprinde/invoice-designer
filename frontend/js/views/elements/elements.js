@@ -189,7 +189,12 @@ function marginGuide(invoceSheet, element, newLeft, newTop) {
     const tolerance = 5;
 
     //Dimensiones del elemento
-    
+    const width = element.offsetWidth;
+    const height = element.offsetHeight;
+
+    // Bordes del elemento
+    const elementRight = newLeft + width;
+    const elementBottom = newTop + height;
 
     // Margen derecho e inferior
     const rightMargin = invoceSheet.clientWidth - margin;
@@ -202,8 +207,8 @@ function marginGuide(invoceSheet, element, newLeft, newTop) {
     }
 
     // Margen derecho
-    if (Math.abs(newLeft + element.offsetWidth - rightMargin) <= tolerance) {
-        element.style.left = rightMargin - element.offsetWidth + "px";
+    if (Math.abs(elementRight - rightMargin) <= tolerance) {
+        element.style.left = rightMargin - width + "px";
         guideSheet(invoceSheet, "vertical", rightMargin);
     }
 
@@ -214,8 +219,8 @@ function marginGuide(invoceSheet, element, newLeft, newTop) {
     }
 
     // Margen inferior
-    if (Math.abs(newTop + element.offsetHeight - bottomMargin) <= tolerance) {
-        element.style.top = bottomMargin - element.offsetHeight + "px";
+    if (Math.abs(elementBottom - bottomMargin) <= tolerance) {
+        element.style.top = bottomMargin - height + "px";
         guideSheet(invoceSheet, "horizontal", bottomMargin);
     }
 }
@@ -223,26 +228,31 @@ function marginGuide(invoceSheet, element, newLeft, newTop) {
 // Función para detectar proximidad en guia central de hoja
 function centerGuide(invoiceSheet, element, newLeft, newTop) {
 
+    // Distancia
+    const tolerance = 5;
+
+    // Dimensiones del elemento
+    const width = element.offsetWidth;
+    const height = element.offsetHeight;
+
     //Centro de la hoja
     const centerX = invoiceSheet.clientWidth / 2;
     const centerY = invoiceSheet.clientHeight / 2;
 
-    //Centro del elemento seleccionado
-    const elementCenterX = newLeft + element.offsetWidth / 2;
-    const elementCenterY = newTop + element.offsetHeight / 2;
+    // Centro del elemento seleccionado
+    const elementCenterX = newLeft + (width / 2);
+    const elementCenterY = newTop + (height / 2);
 
-    // Distancia
-    const tolerance = 5;
 
     //Guia vertical
     if (Math.abs(elementCenterX - centerX) <= tolerance) {
-        element.style.left = centerX - (element.offsetWidth / 2) + "px";
+        element.style.left = centerX - (width / 2) + "px";
         guideSheet(invoiceSheet, "vertical", centerX);
     }
 
     // Guia horizontal
     if (Math.abs(elementCenterY - centerY) <= tolerance) {
-        element.style.top = centerY - (element.offsetHeight / 2) + "px";
+        element.style.top = centerY - (height / 2) + "px";
         guideSheet(invoiceSheet, "horizontal", centerY);
     }
 
@@ -316,13 +326,13 @@ function elementGuide(invoiceSheet, element, newLeft, newTop) {
             }
 
             // Guia central vertical del elemento
-            if(Math.abs(elementCenterX - otherCenterX) <= tolerance) {
+            if (Math.abs(elementCenterX - otherCenterX) <= tolerance) {
                 element.style.left = otherCenterX - (width / 2) + "px";
                 guideSheet(invoiceSheet, "vertical", otherCenterX);
             }
 
             // Guia central horizontal del elemento
-            if(Math.abs(elementCenterY - otherCenterY) <= tolerance) {
+            if (Math.abs(elementCenterY - otherCenterY) <= tolerance) {
                 element.style.top = otherCenterY - (height / 2) + "px";
                 guideSheet(invoiceSheet, "horizontal", otherCenterY);
             }
