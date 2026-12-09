@@ -36,7 +36,18 @@ function initEditor() {
 
     // Botón mostrar cuadrícula
     document.querySelector(".btn-grid").addEventListener("click", toggleGrid);
-    
+
+    // Hoja factura
+    const invoiceSheet = document.querySelector(".invoice-sheet");
+
+    // Deseleccionar elemento al pulsar hoja
+    invoiceSheet.addEventListener("click", function(e) {
+
+        // Comprueba si se ha pulsado directamente sobre la hoja
+        if(e.target === invoiceSheet){
+            deselectElement();
+        }
+    });
 }
 
 // Mostrar u ocultar cuadrícula
