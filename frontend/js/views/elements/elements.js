@@ -22,7 +22,7 @@ function addElement(buttonId, elementClass, text, callback = null) {
         // Permite editar solamente los elementos de texto
         if (elementClass === "editor-title" || elementClass === "editor-notes") {
 
-            //Permitir edición con docle clic
+            // Permitir edición con doble clic
             element.addEventListener("dblclick", function () {
                 element.contentEditable = true;
                 element.focus();
@@ -45,13 +45,17 @@ function addElement(buttonId, elementClass, text, callback = null) {
             callback(element);
         }
 
+        // Selecciona automáticamente el elemento añadido
+        selectedElement(element);
+
         // Evento click del elemento de la hoja
         element.addEventListener("click", function () {
 
             // Selecciona el elemento
             selectedElement(element);
-        })
-    })
+        });
+
+    });
 }
 
 // Elemento seleccionado de la hoja
