@@ -12,7 +12,7 @@
 
 /* Elemento seleccionado */
 .sheet-element.selected {
-    outline: 1px solid var(--color-btn-hover);
+    outline: 2px dashed var(--color-btn-hover);
     outline-offset: 2px;
 }
 
