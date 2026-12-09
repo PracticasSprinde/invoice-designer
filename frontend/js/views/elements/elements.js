@@ -21,7 +21,17 @@ function addElement(buttonId, elementClass, text, callback = null) {
 
         // Permite editar solamente los elementos de texto
         if (elementClass === "editor-title" || elementClass === "editor-notes") {
-            element.contentEditable = true;
+
+            //Permitir edición con docle clic
+            element.addEventListener("dblclick", function () {
+                element.contentEditable = true;
+                element.focus();
+            });
+
+            // Desactivar la edición al perder el foco
+            element.addEventListener("blur", function () {
+                element.contentEditable = false;
+            });
         }
 
         // Añade la linea dentro del HTML
@@ -31,7 +41,7 @@ function addElement(buttonId, elementClass, text, callback = null) {
         moveElement(element);
 
         // Ejecuta la funcionalidad específica del elemento
-        if(callback !== null){
+        if (callback !== null) {
             callback(element);
         }
 
@@ -65,8 +75,30 @@ function selectedElement(element) {
     showProperties(element);
 }
 
+// Función para deseleccionar los elementos
+function deselectElement() {
+
+    // Obtener los elementos seleccionados
+    const elements = document.querySelectorAll(".sheet-element.selected");
+
+    // Eliminar la selección
+    elements.forEach(function (element) {
+        element.classList.remove("selected");
+    });
+
+    // Ocultar la barra de propiedades
+    const editorBar = document.getElementById("editor-bar");
+    editorBar.style.visibility = "hidden";
+}
+
 // Eliminar elemento seleccionado con Suprimir
 document.addEventListener("keydown", function (event) {
+
+    // Evitar eliminar elementos mientras se utiliza un campo
+    if (event.target.matches("input, textarea, select") ||
+        event.target.isContentEditable) {
+        return;
+    }
 
     // Comprueba si se ha pulsado Suprimir
     if (event.key === "Delete") {
@@ -76,7 +108,17 @@ document.addEventListener("keydown", function (event) {
 
         // Si existe, lo elimina
         if (element) {
+
+            // Evitar eliminar el elemento mientras se edita
+            if (element.isContentEditable) {
+                return;
+            }
+
+            // Eliemina elemento
             element.remove();
+
+            // Ocultar barra de propiedades
+            deselectElement();
         }
     }
 });
@@ -89,6 +131,11 @@ function moveElement(element) {
 
     // Evento al pulsar elemento
     element.addEventListener("mousedown", function (e) {
+
+        // Evitar mover el elemento mientras se edita
+        if (element.isContentEditable) {
+            return;
+        }
 
         // Psoción inicial del ratón
         const startX = e.clientX;
