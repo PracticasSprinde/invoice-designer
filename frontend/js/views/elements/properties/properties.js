@@ -10,25 +10,29 @@ function showProperties(element) {
     // Panel de propiedades
     editorBar.innerHTML = "";
 
-    // Muestra tipo de fuente
+    // Propiedades comunes
+    colorProperty(element, editorBar, "backgroundColor");
+    colorProperty(element, editorBar, "borderColor")
+
+    // Prpiedades para el logo
+    if (element.classList.contains("editor-logo")) {
+        return;
+    }
+
+    // Propiedades texto
     fontFamilyProperty(element, editorBar);
-    // Muestra tamaño de fuente
     fontSizeProperty(element, editorBar);
-    // Muestra color de fuente
-    fontColorProperty(element, editorBar);
-
-    // Muestra tipo bold
     fontBoldProperty(element, editorBar);
-    // Muestra tipo italic
     fontItalicProperty(element, editorBar);
-    // Muestra tipo underline
     fontUnderlineProperty(element, editorBar);
-
-    // Muestra alineación de fuente
     textAlignProperty(element, editorBar);
+    colorProperty(element, editorBar, "color");
 
 }
 
+// ==================================================
+// FUNCIONES DE TEXTO
+// ==================================================
 
 // Función para cambiar el tipo de fuente
 function fontFamilyProperty(element, editorBar) {
@@ -62,7 +66,6 @@ function fontFamilyProperty(element, editorBar) {
         element.style.fontFamily = fontFamily.value;
     });
 }
-
 
 // Función para cambiar el tamaño de fuente
 function fontSizeProperty(element, editorBar) {
@@ -114,8 +117,160 @@ function fontSizeProperty(element, editorBar) {
     });
 }
 
-// Función para cambiar el color de fuente
-function fontColorProperty(element, editorBar) {
+// Función para aplicar bold
+function fontBoldProperty(element, editorBar) {
+
+    // Boton Bold
+    const bold = document.createElement("button");
+    bold.textContent = "B";
+    bold.title = "Negrita";
+
+    //Comprobar si esta activo
+    if (window.getComputedStyle(element).fontWeight >= "700") {
+        bold.classList.add("active");
+    }
+
+    // Aplica negrita
+    bold.addEventListener("click", function () {
+        const isBold = window.getComputedStyle(element).fontWeight === "700";
+        element.style.fontWeight = isBold ? "normal" : "bold";
+
+        bold.classList.toggle("active");
+    });
+
+    // Añade boton a bar
+    editorBar.appendChild(bold);
+}
+
+// Función para aplicar italic
+function fontItalicProperty(element, editorBar) {
+
+    //Estilo de fuente
+    const italic = document.createElement("button");
+    italic.textContent = "I";
+    italic.title = "Cursiva"; // ToolTip
+
+    //Comprobar si esta activo
+    if (window.getComputedStyle(element).fontStyle === "italic") {
+        italic.classList.add("active");
+    }
+
+    // Cambia tamaño de fuente
+    italic.addEventListener("click", function () {
+        const isItalic = window.getComputedStyle(element).fontStyle === "italic";
+        element.style.fontStyle = isItalic ? "normal" : "italic";
+
+        italic.classList.toggle("active");
+    });
+
+    // Añade boton a bar
+    editorBar.appendChild(italic);
+}
+
+// Función para aplicar underline
+function fontUnderlineProperty(element, editorBar) {
+
+    //Estilo de fuente
+    const underline = document.createElement("button");
+    underline.textContent = "U";
+    underline.title = "Subrayado"; // ToolTip
+
+    //Comprobar si esta activo
+    if (window.getComputedStyle(element).textDecorationLine.includes("underline")) {
+        underline.classList.add("active");
+    }
+
+    // Cambia tamaño de fuente
+    underline.addEventListener("click", function () {
+        const isUnderline = window.getComputedStyle(element).textDecorationLine.includes("underline");
+        element.style.textDecoration = isUnderline ? "none" : "underline";
+
+        underline.classList.toggle("active");
+    });
+
+    // Añade boton a bar
+    editorBar.appendChild(underline);
+}
+
+// Función para cambiar la alineación del texto
+function textAlignProperty(element, editorBar) {
+
+    // Contenedor de alineación
+    const alignGroup = document.createElement("div");
+    alignGroup.classList.add("text-align-group");
+
+    // Botón principal
+    const alignButton = document.createElement("button");
+    alignButton.type = "button";
+    alignButton.title = "Alineación";
+
+    // Panel de alineación
+    const alignPanel = document.createElement("div");
+    alignPanel.classList.add("text-align-panel");
+
+    // Opciones de alineación
+    const alignments = [
+        { value: "left", icon: "bi-text-left", title: "Izquierda" },
+        { value: "center", icon: "bi-text-center", title: "Centrado" },
+        { value: "right", icon: "bi-text-right", title: "Derecha" },
+        { value: "justify", icon: "bi-justify", title: "Justificado" }
+    ];
+
+    // Alineación actual
+    let currentAlign = window.getComputedStyle(element).textAlign;
+
+    // Función para actualizar el botón principal
+    function updateAlignButton() {
+
+        const alignment = alignments.find(function (item) {
+            return item.value === currentAlign;
+        }) || alignments[0];
+
+        alignButton.innerHTML = `<i class="bi ${alignment.icon}"></i>`;
+    }
+
+    updateAlignButton();
+
+    // Crear botones de alineación
+    alignments.forEach(function (alignment) {
+
+        const button = document.createElement("button");
+        button.type = "button";
+        button.title = alignment.title;
+        button.innerHTML = `<i class="bi ${alignment.icon}"></i>`;
+
+        // Cambia la alineación
+        button.addEventListener("click", function () {
+
+            currentAlign = alignment.value;
+            element.style.textAlign = currentAlign;
+
+            updateAlignButton();
+
+            alignPanel.classList.remove("show");
+        });
+
+        alignPanel.appendChild(button);
+    });
+
+    // Añadir elementos
+    alignGroup.appendChild(alignButton);
+    alignGroup.appendChild(alignPanel);
+    editorBar.appendChild(alignGroup);
+
+    // Abrir y cerrar panel
+    alignButton.addEventListener("click", function () {
+        alignPanel.classList.toggle("show");
+    });
+}
+
+
+// ==================================================
+// FUNCIONES DE COMUNES
+// ==================================================
+
+// Función para cambiar las propiedades de color
+function colorProperty(element, editorBar, property) {
 
     // Contenedor del color
     const colorGroup = document.createElement("div");
@@ -125,11 +280,23 @@ function fontColorProperty(element, editorBar) {
     const colorButton = document.createElement("button");
     colorButton.type = "button";
     colorButton.classList.add("font-color-button");
-    colorButton.innerHTML = '<span>A</span><span class="font-color-line"></span>';
-    colorButton.title = "Color de fuente";
+
+    // Botón según la propiedad de color
+    if (property === "color") {
+        colorButton.innerHTML = '<span>A</span><span class="font-color-line"></span>';
+        colorButton.title = "Color de fuente";
+
+    } else if (property === "backgroundColor") {
+        colorButton.innerHTML = '<i class="bi bi-paint-bucket"></i><span class="font-color-line"></span>';
+        colorButton.title = "Color de fondo";
+
+    } else if (property === "borderColor") {
+        colorButton.innerHTML = '<i class="bi bi-pencil"></i><span class="font-color-line"></span>';
+        colorButton.title = "Color del borde";
+    }
 
     // Color actual
-    const currentColor = rgbToHex(window.getComputedStyle(element).color);
+    const currentColor = rgbToHex(window.getComputedStyle(element)[property]);
     colorButton.querySelector(".font-color-line").style.backgroundColor = currentColor;
 
     // Panel de colores
@@ -149,10 +316,24 @@ function fontColorProperty(element, editorBar) {
 
     // Función para aplicar un color
     function applyColor(color) {
-        element.style.color = color;
+        element.style[property] = color;
         colorButton.querySelector(".font-color-line").style.backgroundColor = color;
         colorPanel.classList.remove("show");
     }
+
+    // Botón de color transparente
+    const transparentButton = document.createElement("button");
+    transparentButton.type = "button";
+    transparentButton.classList.add("transparent-color-button");
+    transparentButton.textContent = "Transparente";
+
+    // Aplicar color transparente
+    transparentButton.addEventListener("click", function () {
+        applyColor("transparent");
+    });
+
+    // Añadir botón al panel
+    colorPanel.appendChild(transparentButton);
 
     // Crear botones de colores
     colors.forEach(function (color) {
@@ -172,7 +353,6 @@ function fontColorProperty(element, editorBar) {
 
     colorPanel.appendChild(colorGrid);
 
-    // Botón de color personalizado
     // Colores personalizados guardados
     const customColors = JSON.parse(
         localStorage.getItem("invoiceDesignerCustomColors") || "[]"
@@ -267,152 +447,37 @@ function rgbToHex(rgb) {
 }
 
 
-// Función para aplicar bold
-function fontBoldProperty(element, editorBar) {
+// ==================================================
+// FUNCIONES DE LOGO
+// ==================================================
 
-    // Boton Bold
-    const bold = document.createElement("button");
-    bold.textContent = "B";
-    bold.title = "Negrita";
+// Función para cambiar la imagen del logo
+function changeImageProperty(element, editorBar) {
 
-    //Comprobar si esta activo
-    if (window.getComputedStyle(element).fontWeight >= "700") {
-        bold.classList.add("active");
-    }
 
-    // Aplica negrita
-    bold.addEventListener("click", function () {
-        const isBold = window.getComputedStyle(element).fontWeight === "700";
-        element.style.fontWeight = isBold ? "normal" : "bold";
+}
 
-        bold.classList.toggle("active");
-    });
+// Función para cambiar el tipo de borde
+function borderStyleProperty(element, editorBar) {
 
-    // Añade boton a bar
-    editorBar.appendChild(bold);
+
+
 }
 
 
-// Función para aplicar italic
-function fontItalicProperty(element, editorBar) {
+// Función para cambiar el ancho del borde
+function borderWidthProperty(element, editorBar) {
 
-    //Estilo de fuente
-    const italic = document.createElement("button");
-    italic.textContent = "I";
-    italic.title = "Cursiva"; // ToolTip
 
-    //Comprobar si esta activo
-    if (window.getComputedStyle(element).fontStyle === "italic") {
-        italic.classList.add("active");
-    }
 
-    // Cambia tamaño de fuente
-    italic.addEventListener("click", function () {
-        const isItalic = window.getComputedStyle(element).fontStyle === "italic";
-        element.style.fontStyle = isItalic ? "normal" : "italic";
+}
 
-        italic.classList.toggle("active");
-    });
+// Función para cambiar redonde de esquinas del borde
+function borderRadiusProperty(element, editorBar) {
 
-    // Añade boton a bar
-    editorBar.appendChild(italic);
+
+
 }
 
 
-// Función para aplicar underline
-function fontUnderlineProperty(element, editorBar) {
 
-    //Estilo de fuente
-    const underline = document.createElement("button");
-    underline.textContent = "U";
-    underline.title = "Subrayado"; // ToolTip
-
-    //Comprobar si esta activo
-    if (window.getComputedStyle(element).textDecorationLine.includes("underline")) {
-        underline.classList.add("active");
-    }
-
-    // Cambia tamaño de fuente
-    underline.addEventListener("click", function () {
-        const isUnderline = window.getComputedStyle(element).textDecorationLine.includes("underline");
-        element.style.textDecoration = isUnderline ? "none" : "underline";
-
-        underline.classList.toggle("active");
-    });
-
-    // Añade boton a bar
-    editorBar.appendChild(underline);
-}
-
-
-// Función para cambiar la alineación del texto
-function textAlignProperty(element, editorBar) {
-
-    // Contenedor de alineación
-    const alignGroup = document.createElement("div");
-    alignGroup.classList.add("text-align-group");
-
-    // Botón principal
-    const alignButton = document.createElement("button");
-    alignButton.type = "button";
-    alignButton.title = "Alineación";
-
-    // Panel de alineación
-    const alignPanel = document.createElement("div");
-    alignPanel.classList.add("text-align-panel");
-
-    // Opciones de alineación
-    const alignments = [
-        { value: "left", icon: "bi-text-left", title: "Izquierda" },
-        { value: "center", icon: "bi-text-center", title: "Centrado" },
-        { value: "right", icon: "bi-text-right", title: "Derecha" },
-        { value: "justify", icon: "bi-justify", title: "Justificado" }
-    ];
-
-    // Alineación actual
-    let currentAlign = window.getComputedStyle(element).textAlign;
-
-    // Función para actualizar el botón principal
-    function updateAlignButton() {
-
-        const alignment = alignments.find(function (item) {
-            return item.value === currentAlign;
-        }) || alignments[0];
-
-        alignButton.innerHTML = `<i class="bi ${alignment.icon}"></i>`;
-    }
-
-    updateAlignButton();
-
-    // Crear botones de alineación
-    alignments.forEach(function (alignment) {
-
-        const button = document.createElement("button");
-        button.type = "button";
-        button.title = alignment.title;
-        button.innerHTML = `<i class="bi ${alignment.icon}"></i>`;
-
-        // Cambia la alineación
-        button.addEventListener("click", function () {
-
-            currentAlign = alignment.value;
-            element.style.textAlign = currentAlign;
-
-            updateAlignButton();
-
-            alignPanel.classList.remove("show");
-        });
-
-        alignPanel.appendChild(button);
-    });
-
-    // Añadir elementos
-    alignGroup.appendChild(alignButton);
-    alignGroup.appendChild(alignPanel);
-    editorBar.appendChild(alignGroup);
-
-    // Abrir y cerrar panel
-    alignButton.addEventListener("click", function () {
-        alignPanel.classList.toggle("show");
-    });
-}
