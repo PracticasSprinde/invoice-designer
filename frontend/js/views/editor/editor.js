@@ -56,7 +56,19 @@ function toggleGrid() {
     // Hoja de factura
     const invoiceSheet = document.querySelector(".invoice-sheet");
 
+    // Botón de cuadrícula
+    const btnGrid = document.querySelector(".btn-grid");
+
     // Cambia el estado de la cuadrícula
-    invoiceSheet.classList.toggle("show-grid");
+    const gridActive = invoiceSheet.classList.toggle("show-grid");
+
+    // Cambia el estado visual del botón
+    btnGrid.classList.toggle("active", gridActive);
+
+    // Actualiza el tooltip
+    btnGrid.title = gridActive ? "Ocultar cuadrícula" : "Mostrar cuadrícula";
+
+    // Actualiza el estado de accesibilidad
+    btnGrid.setAttribute("aria-pressed", gridActive);
 }
 
