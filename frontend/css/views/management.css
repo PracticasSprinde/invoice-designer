@@ -27,13 +27,36 @@
     font-weight: bold;
     border-radius: 10px;
     background-color: var(--color-btn-hover);
-    color: #262626;
+    color: var(--color-btn-text);
     border: 2px solid transparent;
     box-shadow: var(--shadow-btn);
     cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
 }
 
 /* Hover botón añadir */
 .view-management .btn-new:hover {
     background-color: color-mix(in srgb, var(--color-btn-hover) 85%, black);
+}
+
+/* Botones de cabecera en ventanas estrechas */
+@media (max-width: 1000px) {
+
+    .view-management .btn-new span {
+        display: none;
+    }
+
+    .view-management .btn-new {
+        width: 45px;
+        height: 45px;
+        padding: 0;
+        flex-shrink: 0;
+    }
+
+    .view-management .btn-new i {
+        font-size: 24px;
+    }
 }
