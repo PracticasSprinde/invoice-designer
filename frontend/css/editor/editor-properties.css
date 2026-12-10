@@ -144,6 +144,19 @@
     cursor: pointer;
 }
 
+/* Iconos de tipo y grosor del borde */
+.border-style-button i,
+.border-width-button i {
+    font-size: 20px;
+    line-height: 1;
+    transform: scaleY(1.3);
+}
+
+/* Invertir icono del grosor del borde */
+.border-width-button i {
+    transform: scaleY(-1.3);
+}
+
 /* Efecto hover */
 .editor-properties > button:hover,
 .font-color-button:hover,
