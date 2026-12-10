@@ -6,10 +6,10 @@
     --color-primary-hover: #CBD5E1;
     --color-primary-hover-2: #94A3B8;
     --color-card: #FFFFFF;
-    --color-hover-row:#F4F4F5;
+    --color-hover-row: #F4F4F5;
 
     /* Títulos y texto */
-    --color-text:#27272A;
+    --color-text: #27272A;
     --color-text-muted: #64748B;
 
     /* Bordes */
@@ -26,6 +26,10 @@
     --color-btn-edit-hover: #7C9CEB;
     --color-btn-delete-hover: #D47E7E;
     --color-btn-pdf-hover: #6FB99A;
+
+    /* Formularios */
+    --color-input-focus: var(--color-btn-hover);
+    --color-input-shadow: color-mix(in srgb, var(--color-input-focus) 20%, transparent);
 
     /* Hoja */
     --color-sheet: #FFFFFF;
@@ -47,8 +51,10 @@ body {
 
 /*configuracion de app*/
 .app {
-    display: flex; /*coloca los hijos uno al alado del otro*/
-    min-height: 100vh;/*alto completo de ventana del navegador*/
+    display: flex;
+    /*coloca los hijos uno al alado del otro*/
+    min-height: 100vh;
+    /*alto completo de ventana del navegador*/
     background: linear-gradient(135deg,
             var(--color-gradient-end) 0%,
             var(--color-gradient-end) 25%,
