@@ -523,7 +523,7 @@ function borderStyleProperty(element, editorBar) {
     borderButton.title = "Tipo de borde";
 
     //Icono del botón
-    borderButton.innerHTML = '<i class="bi bi-list"></i>';
+    borderButton.innerHTML = '<i class="bi bi-border-style"></i>';
 
     // Panel de tipos de borde
     const borderPanel = document.createElement("div");
@@ -608,14 +608,14 @@ function borderWidthProperty(element, editorBar) {
     widthButton.title = "Grosor del borde";
 
     // Icono del botón
-    widthButton.innerHTML = '<i class="bi bi-list"></i>';
+    widthButton.innerHTML = '<i class="bi bi-border-width"></i>';
 
     // Panel de grosores
     const widthPanel = document.createElement("div");
     widthPanel.classList.add("border-width-panel");
 
     // Grosores disponibles
-    const borderWidths = [1, 2, 3, 4, 5, 6];
+    const borderWidths = [1, 2, 3, 4, 5, 6, 8, 10, 12];
 
     // Crear opciones
     borderWidths.forEach(function (width) {
