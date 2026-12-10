@@ -125,3 +125,46 @@
     cursor: nwse-resize;
 }
 
+/* elemento separador */
+.editor-divider {
+    width: 150px;
+    height: 0;
+    padding: 0;
+    border: none;
+    border-top: 2px solid var(--color-text-muted);
+    background-color: transparent;
+}
+
+/* Puntos de ajuste del separador */
+.divider-handle {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    border-radius: 50%;
+    background-color: color-mix(in srgb, var(--color-btn-hover) 80%, black);
+    cursor: ew-resize;
+    display: none;
+}
+
+/* Ocultar recuadro de selección del separador */
+.editor-divider.selected {
+    outline: none;
+}
+
+/* Mostrar puntos de ajuste al seleccionar */
+.editor-divider.selected .divider-handle {
+    display: block;
+}
+
+/* Punto izquierdo */
+.divider-handle.left {
+    left: -12px;
+}
+
+/* Punto derecho */
+.divider-handle.right {
+    right: -12px;
+}
+
