@@ -1,136 +1,89 @@
-/* vista de plantillas */
-.view-templates {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-}
-
-/*cabecera plantillas*/
-.templates-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 20px;
-    background: transparent;
-    border-bottom: 3px solid var(--color-gradient-start);
-}
-
-/*titulo plantillas*/
-.view-templates h1 {
-    font-size: 30px;
-    color: var(--color-text);
-}
-
-/*boton crear plantilla*/
-.new-template {
-    border: none;
-    padding: 20px;
-    font-size: 18px;
-    font-weight: bold;
-    border-radius: 10px;
-    background-color: var(--color-card);
-    color: var(--color-text);
-    border: 2px solid var(--color-btn-hover);
-    box-shadow: 0 6px 5px var(--color-btn-hover);
-    cursor: pointer;
-}
-
-
-/*hover del boton crear plantilla*/
-.new-template:hover {
-    background-color: var(--color-btn-hover);
-}
-
-/*boton crear plantilla*/
-[data-theme="dark"] .new-template:hover {
-    color: var(--color-primary);
-}
-
-/* cuadricula de las tajetas */
+/* Cuadrícula de las tarjetas */
 .templates-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(150px, 280px));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 280px));
     gap: 20px;
 }
 
-/* tarjeta de plantilla */
+/* Tarjeta de plantilla */
 .template-card {
     display: flex;
     flex-direction: column;
     gap: 15px;
     padding: 20px;
+    min-width: 0;
     border-radius: 15px;
     background-color: var(--color-gradient-soft);
-    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--color-separate-border);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
 }
 
-/* informacion plantilla*/
+/* Información plantilla */
 .template-info {
     display: flex;
     flex-direction: column;
     gap: 5px;
 }
 
-/* nombre plantilla */
+/* Nombre plantilla */
 .template-info h4 {
     font-size: 18px;
     color: var(--color-text);
     margin: 0;
+    overflow-wrap: anywhere;
 }
 
-/* estado plantilla */
+/* Estado plantilla */
 .template-info span {
     font-size: 13px;
     color: var(--color-text-muted);
 }
 
-
-/* acciones de la plantilla */
+/* Acciones de la plantilla */
 .template-actions {
     display: flex;
     justify-content: flex-end;
     gap: 10px;
 }
 
-/* botones de acciones */
+/* Botones de acciones */
 .template-actions button {
-    border: none;
     padding: 8px 12px;
     font-size: 16px;
-    border-radius: 8px;
+    border: none;
+    border-radius: 5px;
     cursor: pointer;
-    color: var(--color-text);
     border: 1px solid var(--color-btn-hover);
-    background-color: var(--color-small-background);
+    color: var(--color-text-muted);
+    background-color: transparent;
 }
 
-/* boton de editar (hover) */
+/* Botón de editar (hover) */
 .template-actions button.btn-edit-template:hover {
     color: var(--color-text-hover);
-    border-color: transparent;
     background-color: var(--color-btn-edit-hover);
 }
 
-/* boton de eliminar (hover) */
+/* Botón de eliminar (hover) */
 .template-actions button.btn-delete-template:hover {
     color: var(--color-text-hover);
-    border-color: transparent;
     background-color: var(--color-btn-delete-hover);
 }
 
-/* hoja miniatura */
+/* Hoja miniatura */
 .template-sheet {
     width: 70%;
-    height: 90%;
+    height: auto;
     margin: 0 auto;
     aspect-ratio: 210 / 297;
     padding: 15px;
+    box-sizing: border-box;
     border-radius: 3px;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-    background-color: var(--color-text-hover);
+    background-color: var(--color-sheet);
 }
 
-/* titulo miniatura */
+/* Título miniatura */
 .template-sheet h5 {
     font-size: 12px;
     font-weight: bold;
@@ -138,7 +91,7 @@
     color: var(--color-primary-hover-2);
 }
 
-/* lineas miniatura */
+/* Líneas miniatura */
 .template-sheet-line {
     width: 100%;
     height: 5px;
@@ -146,4 +99,3 @@
     border-radius: 5px;
     background-color: var(--color-primary-hover-2);
 }
-
