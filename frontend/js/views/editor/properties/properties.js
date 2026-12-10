@@ -10,6 +10,12 @@ function showProperties(element) {
     // Panel de propiedades
     editorBar.innerHTML = "";
 
+    //propiedades separador
+    if (element.classList.contains("editor-divider")) {
+        dividerProperties(element, editorBar);
+        return;
+    }
+
     // Propiedades de texto
     if (!element.classList.contains("editor-logo")) {
 
@@ -52,7 +58,7 @@ function showProperties(element) {
     borderStyleProperty(element, editorBar);
     borderWidthProperty(element, editorBar);
     borderRadiusProperty(element, editorBar);
-    
+
 }
 
 // ==================================================
@@ -318,6 +324,7 @@ function colorProperty(element, editorBar, property) {
     } else if (property === "borderColor") {
         colorButton.innerHTML = '<i class="bi bi-border-outer"></i><span class="font-color-line"></span>';
         colorButton.title = "Color del borde";
+
     }
 
 
@@ -613,7 +620,7 @@ function imageProperty(element, editorBar) {
 }
 
 // Función para cambiar el tipo de borde
-function borderStyleProperty(element, editorBar) {
+function borderStyleProperty(element, editorBar, property = "borderStyle") {
 
     // Contenedor del tipo de borde
     const borderGroup = document.createElement("div");
@@ -662,15 +669,26 @@ function borderStyleProperty(element, editorBar) {
 
             // Cambiar el tipo de borde del elemento
             if (style === "none") {
-                element.style.borderStyle = "solid";
+                element.style[property] = "solid";
                 element.style.borderColor = "transparent";
             } else {
-                element.style.borderStyle = style;
+                element.style[property] = style;
 
                 // Grosor mínimo para el borde doble
                 if (style === "double") {
-                    element.style.borderWidth = "3px";
-                    element.style.padding = "3px";
+
+                    // Obtener la propiedad del grosor
+                    const widthProperty = property === "borderTopStyle"
+                        ? "borderTopWidth"
+                        : "borderWidth";
+
+                    // Obtener el grosor actual
+                    const currentWidth = parseFloat(window.getComputedStyle(element)[widthProperty]);
+
+                    // Ajustar el grosor únicamente si es inferior a 3px
+                    if (currentWidth < 3) {
+                        element.style[widthProperty] = "3px";
+                    }
                 }
             }
 
@@ -698,7 +716,7 @@ function borderStyleProperty(element, editorBar) {
 }
 
 // Función para cambiar el grosor del borde
-function borderWidthProperty(element, editorBar) {
+function borderWidthProperty(element, editorBar, property = "borderWidth") {
 
     // Contenedor del grosor del borde
     const widthGroup = document.createElement("div");
@@ -745,8 +763,12 @@ function borderWidthProperty(element, editorBar) {
         // Aplicar el grosor seleccionado
         widthOption.addEventListener("click", function () {
 
-            // Comprobar el tipo de borde actual
-            const borderStyle = window.getComputedStyle(element).borderStyle;
+            // Obtener el tipo de borde correspondiente
+            const styleProperty = property === "borderTopWidth"
+                ? "borderTopStyle"
+                : "borderStyle";
+
+            const borderStyle = window.getComputedStyle(element)[styleProperty];
 
             // Evitar grosores inferiores a 3px en bordes dobles
             if (borderStyle === "double" && width < 3) {
@@ -754,7 +776,7 @@ function borderWidthProperty(element, editorBar) {
             }
 
             // Cambiar el grosor del borde
-            element.style.borderWidth = width + "px";
+            element.style[property] = width + "px";
 
             // Cerrar el panel
             widthPanel.classList.remove("show");
@@ -799,7 +821,7 @@ function borderRadiusProperty(element, editorBar) {
     const borderRadius = ["0px", "2px", "4px", "6px", "8px", "10px", "15px", "20px", "30px", "50%"];
 
     // Opciones
-    borderRadius.forEach(function(radius){
+    borderRadius.forEach(function (radius) {
 
         // Botón 
         const radiusOption = document.createElement("button");
@@ -821,13 +843,13 @@ function borderRadiusProperty(element, editorBar) {
         radiusOption.appendChild(radiusText);
 
         // Aplicar redondeo seleccionado
-        radiusOption.addEventListener("click", function() {
+        radiusOption.addEventListener("click", function () {
 
             // Cambiar redondeo
             element.style.borderRadius = radius;
 
             //Cerrar el panel
-           radiusPanel.classList.remove("show");
+            radiusPanel.classList.remove("show");
         });
 
         // Añadir opción a panel
@@ -840,11 +862,27 @@ function borderRadiusProperty(element, editorBar) {
     editorBar.appendChild(radiusGroup);
 
     // Abrir y cerrar panel
-    radiusButton.addEventListener("click", function() {
+    radiusButton.addEventListener("click", function () {
         togglePropertyPanel(radiusPanel, editorBar);
 
     });
 }
 
+
+// ==================================================
+// FUNCIONES DE DIVIDER
+// ==================================================
+
+function dividerProperties(element, editorBar) {
+
+    // Color del separador
+    colorProperty(element, editorBar, "borderColor");
+
+    // Tipo de línea
+    borderStyleProperty(element, editorBar, "borderTopStyle");
+
+    // Grosor de la línea
+    borderWidthProperty(element, editorBar, "borderTopWidth");
+}
 
 
