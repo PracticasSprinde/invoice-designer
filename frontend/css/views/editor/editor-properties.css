@@ -102,6 +102,7 @@
 .font-color-button,
 .border-style-button,
 .border-width-button,
+.border-radius-button,
 .text-align-group > button {
     width: clamp(26px, 2.5vw, 32px);
     height: 32px;
@@ -123,6 +124,7 @@
 .font-color-button:hover,
 .border-style-button:hover,
 .border-width-button:hover,
+.border-radius-button:hover,
 .text-align-group > button:hover {
     color: var(--color-btn-text);
     background-color: var(--color-gradient-start);
@@ -135,12 +137,27 @@
     background-color: var(--color-btn-hover);
 }
 
+/* Botón selector de imagen */
+.editor-properties > .image-property-button {
+    width: auto;
+    padding: 0 10px;
+    gap: 8px;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+/* Icono del selector de imagen */
+.image-property-button i {
+    font-size: 18px;
+}
+
 
 /* Grupos de propiedades */
 .font-color-group,
 .text-align-group,
 .border-style-group,
-.border-width-group {
+.border-width-group,
+.border-radius-group {
     position: relative;
     flex-shrink: 0;
 }
@@ -150,7 +167,8 @@
 .text-align-panel,
 .font-color-panel,
 .border-style-panel,
-.border-width-panel {
+.border-width-panel,
+.border-radius-panel {
     position: absolute;
     top: 40px;
     left: 0;
@@ -168,7 +186,8 @@
 .text-align-panel.show,
 .font-color-panel.show,
 .border-style-panel.show,
-.border-width-panel.show {
+.border-width-panel.show,
+.border-radius-panel.show {
     display: flex;
 }
 
@@ -416,3 +435,46 @@
     flex-shrink: 0;
     background-color: var(--color-separate-border);
 }
+
+/* Icono del redondeado del borde */
+.border-radius-button i {
+    font-size: 20px;
+    line-height: 1;
+}
+
+/* Panel de redondeado */
+.border-radius-panel {
+    width: 110px;
+    gap: 5px;
+}
+
+/* Opciones de redondeado */
+.border-radius-option {
+    width: 100%;
+    height: 32px;
+    padding: 4px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border: none;
+    border-radius: 5px;
+    background-color: transparent;
+    color: var(--color-text);
+    font-size: 13px;
+    cursor: pointer;
+}
+
+/* Opción al pasar el ratón */
+.border-radius-option:hover {
+    background-color: var(--color-gradient-soft);
+}
+
+/* Figura del redondeado */
+.border-radius-shape {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    border: 2px solid var(--color-text);
+}
+
