@@ -1,0 +1,232 @@
+/* Formulario */
+.view-management .management-form {
+    display: flex;
+    flex-direction: column;
+    border-radius: 20px;
+    padding: 10px;
+    width: 80%;
+    max-width: 900px;
+    max-height: 90%;
+    overflow-y: auto;
+    background-color: var(--color-gradient-end);
+}
+
+/* Formulario en tema oscuro */
+[data-theme="dark"] .view-management .management-form {
+    background-color: var(--color-form-background);
+}
+
+/* Cabecera formulario */
+.view-management .management-form .form-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 10px;
+    font-size: 20px;
+    color: var(--color-text);
+    border-bottom: 1px solid var(--color-primary-hover-2);
+}
+
+/* Botón cabecera formulario */
+.view-management .management-form .form-header button {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid var(--color-primary-hover-2);
+    background-color: var(--color-card);
+    color: var(--color-text);
+}
+
+/* Hover botón cerrar formulario */
+.view-management .management-form .form-header button:hover {
+    color: var(--color-text-hover);
+    border-color: transparent;
+    background-color: var(--color-btn-edit-hover);
+}
+
+/* Body del formulario */
+.view-management .management-form .form-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 10px;
+    gap: 15px;
+    color: var(--color-text);
+    font-weight: 500;
+}
+
+/* Labels e inputs del formulario */
+.view-management .management-form .form-group {
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+/* Estilos de los inputs y selects */
+.view-management .management-form .form-group input,
+.view-management .management-form .form-group select {
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid var(--color-primary-hover);
+    outline: none;
+    font-size: 15px;
+}
+
+/* Inputs y selects en tema oscuro */
+[data-theme="dark"] .view-management .management-form .form-group input,
+[data-theme="dark"] .view-management .management-form .form-group select {
+    background-color: var(--color-input-background);
+    border-color: var(--color-input-border);
+    color: var(--color-input-text);
+    color-scheme: dark;
+}
+
+/* Focus de los inputs y selects */
+.view-management .management-form .form-group input:focus,
+.view-management .management-form .form-group select:focus {
+    border-color: var(--color-input-focus);
+    box-shadow: 0 0 0 3px var(--color-input-shadow);
+    outline: none;
+}
+
+/* Pie del formulario */
+.view-management .management-form .form-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 20px 10px;
+    border-top: 1px solid var(--color-primary-hover-2);
+}
+
+/* Botones del formulario */
+.view-management .management-form .form-footer button {
+    padding: 14px;
+    border-radius: 10px;
+}
+
+/* Botón cancelar del formulario */
+.view-management .management-form .form-footer button.btn-cancel {
+    font-size: 13px;
+    font-style: italic;
+    padding: 10px;
+    border: 1px solid var(--color-primary-hover-2);
+    color: var(--color-text);
+    background-color: var(--color-gradient-end);
+}
+
+/* Botón cancelar en tema oscuro */
+[data-theme="dark"] .view-management .management-form .form-footer button.btn-cancel {
+    background-color: transparent;
+}
+
+/* Hover botón cancelar del formulario */
+.view-management .management-form .form-footer button.btn-cancel:hover {
+    color: var(--color-card);
+    border-color: transparent;
+    background-color: var(--color-btn-delete-hover);
+}
+
+/* Botón guardar del formulario */
+.view-management .management-form .form-footer button.btn-save {
+    font-size: 16px;
+    font-weight: bold;
+    padding: 12px 24px;
+    border: 2px solid var(--color-btn-hover);
+    color: var(--color-text);
+    background-color: var(--color-card);
+}
+
+/* Hover botón guardar del formulario */
+.view-management .management-form .form-footer button.btn-save:hover {
+    border-color: transparent;
+    background-color: var(--color-btn-hover);
+}
+
+/* Hover botón guardar en tema oscuro */
+[data-theme="dark"] .view-management .management-form .form-footer button.btn-save:hover {
+    color: var(--color-primary);
+}
+
+/* Fondo para el modal */
+.view-management .management-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+
+/* ========================================
+   FORMULARIO DE DATOS FISCALES
+   ======================================== */
+
+/* Formulario de datos fiscales */
+.view-issuer .management-form {
+    margin: 0 auto;
+    border-radius: 15px;
+    color: var(--color-text);
+}
+
+/* Pie del formulario de datos fiscales */
+.view-issuer .management-form .form-footer {
+    margin-top: 20px;
+}
+
+
+/* ========================================
+   FORMULARIO DE CONFIGURACIÓN
+   ======================================== */
+
+/* Formulario de configuración */
+.view-settings .management-form {
+    padding: 35px;
+    margin: 0 auto;
+    color: var(--color-text);
+}
+
+/* Body del formulario de configuración */
+.view-settings .management-form .form-body {
+    grid-template-columns: 1fr;
+    padding: 0;
+    gap: 0;
+    font-weight: normal;
+}
+
+/* Grupos del formulario de configuración */
+.view-settings .management-form .form-group {
+    padding: 0;
+    gap: 0;
+}
+
+/* Estilos de los labels */
+.view-settings .management-form .form-group label {
+    font-weight: bold;
+    font-size: 20px;
+}
+
+/* Estilos de los párrafos */
+.view-settings .management-form .form-group p {
+    font-size: 13px;
+    color: var(--color-text-muted);
+    margin: 5px 0 10px;
+}
+
+/* Estilos de los selects */
+.view-settings .management-form .form-group select {
+    width: 250px;
+    max-width: 100%;
+}
+
+/* Separación entre grupos */
+.view-settings .management-form .form-group:not(:last-child) {
+    border-bottom: 1px solid var(--color-primary-hover-2);
+    margin-bottom: 25px;
+    padding-bottom: 25px;
+}
