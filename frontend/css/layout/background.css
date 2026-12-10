@@ -50,3 +50,15 @@
         close
     );
 }
+
+/* Primera onda en tema oscuro */
+[data-theme="dark"] .content:not(:has(.view-editor))::before {
+    background: var(--color-gradient-start);
+    opacity: 0.20;
+}
+
+/* Segunda onda en tema oscuro */
+[data-theme="dark"] .content:not(:has(.view-editor))::after {
+    background: var(--color-gradient-start);
+    opacity: 0.25;
+}
