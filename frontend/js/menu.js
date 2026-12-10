@@ -60,6 +60,9 @@ document.querySelectorAll("nav a").forEach((link) => {
   });
 });
 
+// Cargar el tema seleccionado
+loadTheme();
+
 // Ejecuta la función
 loadView("invoices");
 document.querySelector('[data-view="invoices"]').classList.add("active");
