@@ -1,0 +1,52 @@
+/* Contenedor principal con fondo decorativo */
+.content:not(:has(.view-editor)) {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+/* Ondas decorativas */
+.content:not(:has(.view-editor))::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 100%;
+    height: 45%;
+    pointer-events: none;
+    z-index: -1;
+
+    background: var(--color-gradient-start);
+    opacity: 0.40;
+
+    clip-path: shape(
+        from 0% 100%,
+        curve to 55% 40% with 25% 100% / 35% 20%,
+        curve to 100% 0% with 75% 60% / 90% 30%,
+        line to 100% 100%,
+        close
+    );
+}
+
+/* Segunda onda decorativa */
+.content:not(:has(.view-editor))::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 100%;
+    height: 30%;
+    pointer-events: none;
+    z-index: -1;
+
+    background: var(--color-primary-hover-2);
+    opacity: 0.20;
+
+    clip-path: shape(
+        from 0% 100%,
+        curve to 65% 45% with 35% 100% / 45% 25%,
+        curve to 100% 0% with 80% 60% / 95% 20%,
+        line to 100% 100%,
+        close
+    );
+}
