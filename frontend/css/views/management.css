@@ -15,7 +15,7 @@
 }
 
 /* Título */
-.view-management h1 {
+.view-management .management-header h1 {
     font-size: 30px;
     color: var(--color-text);
 }
@@ -38,6 +38,11 @@
     background-color: var(--color-btn-hover);
 }
 
+/* Hover botón añadir */
+[data-theme="dark"] .view-management .btn-new:hover {
+    color: var(--color-primary);
+}
+
 /* Contenedor de la tabla */
 .view-management .management-table {
     border-radius: 10px;
@@ -50,7 +55,7 @@
 }
 
 /* Tabla */
-.view-management table {
+.view-management .management-table table {
     width: 100%;
     border-collapse: collapse;
 }
@@ -62,6 +67,11 @@
     background: var(--color-primary-hover);
 }
 
+/* Cabecera tabla en tema oscuro */
+[data-theme="dark"] .view-management table th {
+    background-color: var(--color-table-header);
+}
+
 /* Celdas tabla */
 .view-management table td {
     padding: 5px 10px;
@@ -69,9 +79,19 @@
     background: var(--color-card);
 }
 
+/* Celdas tabla en tema oscuro */
+[data-theme="dark"] .view-management table td {
+    background-color: var(--color-table-row);
+}
+
 /* Línea de separación */
 .view-management table tbody tr:not(:last-child) td {
     border-bottom: 1px solid var(--color-primary-hover);
+}
+
+/* Línea de separación en tema oscuro */
+[data-theme="dark"] .view-management table tbody tr:not(:last-child) td {
+    border-color: var(--color-table-border);
 }
 
 /* Hover para la fila seleccionada */
@@ -79,9 +99,15 @@
     background-color: var(--color-hover-row);
 }
 
+/* Hover de las filas en tema oscuro */
+[data-theme="dark"] .view-management table tbody tr:hover td {
+    background-color: var(--color-table-hover);
+}
+
 /* Botones editar y eliminar de tabla */
-.view-management table tbody button.btn-edit,
-.view-management table tbody button.btn-delete {
+.view-management .management-table table tbody button.btn-edit,
+.view-management .management-table table tbody button.btn-delete,
+.view-management .management-table table tbody button.btn-pdf {
     padding: 8px 12px;
     font-size: 16px;
     font-weight: normal;
@@ -105,6 +131,12 @@
     background-color: var(--color-btn-delete-hover);
 }
 
+/* Hover botón descargar PDF */
+.view-management .management-table table tbody button.btn-pdf:hover {
+    color: var(--color-card);
+    background-color: var(--color-btn-pdf-hover);
+}
+
 /* Formulario */
 .view-management .management-form {
     display: flex;
@@ -116,6 +148,11 @@
     max-height: 90%;
     overflow-y: auto;
     background-color: var(--color-gradient-end);
+}
+
+/* Formulario en tema oscuro */
+[data-theme="dark"] .view-management .management-form {
+    background-color: var(--color-form-background);
 }
 
 /* Cabecera formulario */
@@ -138,7 +175,9 @@
     border-radius: 5px;
     border: 1px solid var(--color-primary-hover-2);
     background-color: var(--color-card);
+    color: var(--color-text);
 }
+
 
 /* Hover botón cerrar formulario */
 .view-management .form-header button:hover {
@@ -175,13 +214,23 @@
     font-size: 15px;
 }
 
+/* Inputs y selects en tema oscuro */
+[data-theme="dark"] .view-management .form-group input,
+[data-theme="dark"] .view-management .form-group select {
+    background-color: var(--color-input-background);
+    border-color: var(--color-input-border);
+    color: var(--color-input-text);
+    color-scheme: dark;
+}
+
 /* Focus de los inputs y selects */
 .view-management .form-group input:focus,
 .view-management .form-group select:focus {
-    border-color: var(--color-primary-hover);
-    box-shadow: 0 0 0 3px rgba(161, 126, 255, 0.20);
+    border-color: var(--color-input-focus);
+    box-shadow: 0 0 0 3px var(--color-input-shadow);
     outline: none;
 }
+
 
 /* Línea de separación entre campos y botones */
 .view-management .form-footer {
@@ -208,6 +257,11 @@
     background-color: var(--color-gradient-end);
 }
 
+/* Botón cancelar en tema oscuro */
+[data-theme="dark"] .view-management .form-footer button.btn-cancel {
+    background-color: transparent;
+}
+
 /* Hover botón cancelar del formulario */
 .view-management .form-footer button.btn-cancel:hover {
     color: var(--color-card);
@@ -229,6 +283,11 @@
 .view-management .form-footer button.btn-save:hover {
     border-color: transparent;
     background-color: var(--color-btn-hover);
+}
+
+/* Hover botón guardar del formulario */
+[data-theme="dark"] .view-management .form-footer button.btn-save:hover {
+    color: var(--color-primary);
 }
 
 /* Fondo para el modal */
