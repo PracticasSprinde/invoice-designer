@@ -1,4 +1,3 @@
-
 /* Tema oscuro */
 [data-theme="dark"] {
     /* Fondo general */
@@ -7,7 +6,7 @@
     --color-primary-hover-2: #555555;
     --color-card: #262626;
     --color-hover-row: #333333;
-    
+
     /* Títulos y texto */
     --color-text: #D3D4DE;
     --color-text-muted: #AAAAAA;
@@ -21,11 +20,27 @@
     /* Botones */
     --color-btn-hover: #6277B3;
     --color-text-hover: #FFFFFF;
+    --color-editor-hover: color-mix(in srgb, var(--color-btn-hover) 35%, var(--color-card));
 
     /* Botones tabla */
     --color-btn-edit-hover: #7898ED;
     --color-btn-delete-hover: #D47E7E;
     --color-btn-pdf-hover: #6FB99A;
+
+    /* Formularios */
+    --color-form-background: #303030;
+    --color-input-background: #424242;
+    --color-input-border: #606060;
+    --color-input-text: #EEEEEE;
+    --color-input-focus: var(--color-btn-hover);
+    --color-input-shadow: color-mix(in srgb, var(--color-input-focus) 20%, transparent);
+
+    /* Tablas */
+    --color-table-header: color-mix(in srgb, var(--color-btn-hover) 30%, var(--color-card));
+    --color-table-row: #303030;
+    --color-table-border: #454545;
+    --color-table-hover: color-mix(in srgb, var(--color-btn-hover) 10%, var(--color-table-row));
+
 
     /* Hoja */
     --color-sheet: #FFFFFF;
