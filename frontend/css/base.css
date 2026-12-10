@@ -20,7 +20,9 @@
 
     /* Botónes */
     --color-btn-hover: #C4AEFF;
+    --color-btn-text: #262626;
     --color-text-hover: #FFFFFF;
+    --shadow-btn: 0 4px 8px color-mix(in srgb, var(--color-btn-hover) 45%, transparent);
 
     /* Botones tabla */
     --color-btn-edit-hover: #7C9CEB;
@@ -33,6 +35,12 @@
 
     /* Hoja */
     --color-sheet: #FFFFFF;
+
+    /* Logo */
+    --color-logo: color-mix(in srgb, var(--color-btn-hover) 45%, var(--color-text));
+
+    /* Línea separación */
+    --color-separate-border: color-mix(in srgb, var(--color-btn-hover) 40%, var(--color-primary-hover));
 
     /* tipo de fuente de la app */
     --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;

@@ -41,9 +41,14 @@
     --color-table-border: #454545;
     --color-table-hover: color-mix(in srgb, var(--color-btn-hover) 10%, var(--color-table-row));
 
-
     /* Hoja */
     --color-sheet: #FFFFFF;
+
+    /* Logo */
+    --color-logo: color-mix(in srgb, var(--color-btn-hover) 75%, var(--color-text));
+
+    /* Separación de filas */
+    --color-separate-border: color-mix(in srgb, var(--color-btn-hover) 35%, var(--color-card));
 }
 
 
