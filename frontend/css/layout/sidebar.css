@@ -31,21 +31,38 @@
     font-size: 20px;
 }
 
-/*oculta el logo pequeño*/
+/* Estilos comunes de los logos */
+.logo-full,
 .logo-small {
-    display: none;
+    background-color: var(--color-logo);
+    mask-size: contain;
+    mask-repeat: no-repeat;
+    mask-position: center;
+    margin-bottom: 30px;
 }
 
-/*muestra el logo pequeño en sidebar reducido*/
-.app.editor-active .logo-small {
-    display: block;
+/* Logo normal */
+.logo-full {
+    width: 100%;
+    height: 80px;
+    mask-image: url("../../assets/logo.png");
+}
+
+/* Logo pequeño */
+.logo-small {
+    display: none;
     width: 60px;
     height: 60px;
-    object-fit: contain;
+    mask-image: url("../../assets/logo_small.png");
+}
+
+/* Muestra el logo pequeño en sidebar reducido */
+.app.editor-active .logo-small {
+    display: block;
     margin: 0 auto 30px auto;
 }
 
-/*oculta el logo normal*/
+/* Oculta el logo normal en sidebar reducido */
 .app.editor-active .logo-full {
     display: none;
 }
@@ -55,11 +72,6 @@
     display: flex; /*organiza elementos*/
     flex-direction: column; /*elementos en columna*/
     flex: 1; /*ocupa espacio vertical*/
-}
-
-/*logo sidebar*/
-.sidebar img {
-    margin-bottom: 30px; /*margen inferior*/
 }
 
 /*enlaces superiores de navegacion*/
@@ -85,7 +97,7 @@
 .sidebar nav a.active {
     background-color: var(--color-card);
     font-weight: 600;
-    box-shadow: 0 6px 5px var(--color-btn-hover);
+    box-shadow: 0 4px 8px color-mix(in srgb, var(--color-btn-hover) 45%, transparent);
 }
 
 /*estilo al pasar el raton encima*/
@@ -100,7 +112,7 @@
     margin: auto 0 15px 0; /*margenes, solo el inferior tiene 15px*/
     border: 0; /*elimina el borde predeterminado*/
     flex: 0 0 auto; /*ni crece ni reduce*/
-    border-top: 1px solid var(--color-text);
+    border-top: 1px solid var(--color-logo);
 }
 
 /*enlaces inferiores de navegacion*/

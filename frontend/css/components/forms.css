@@ -8,7 +8,7 @@
     max-width: 900px;
     max-height: 90%;
     overflow-y: auto;
-    background-color: var(--color-gradient-end);
+    background-color: color-mix(in srgb, var(--color-btn-hover) 15%, var(--color-gradient-end));
 }
 
 /* Formulario en tema oscuro */
@@ -24,10 +24,10 @@
     padding: 0 10px;
     font-size: 20px;
     color: var(--color-text);
-    border-bottom: 1px solid var(--color-primary-hover-2);
+    border-bottom: 1px solid var(--color-separate-border);
 }
 
-/* Botón cabecera formulario */
+/* Botón cerrar formulario */
 .view-management .management-form .form-header button {
     display: flex;
     justify-content: space-between;
@@ -37,13 +37,14 @@
     border: 1px solid var(--color-primary-hover-2);
     background-color: var(--color-card);
     color: var(--color-text);
+    cursor: pointer;
 }
 
 /* Hover botón cerrar formulario */
 .view-management .management-form .form-header button:hover {
-    color: var(--color-text-hover);
+    color: var(--color-btn-text);
     border-color: transparent;
-    background-color: var(--color-btn-edit-hover);
+    background-color: var(--color-btn-hover);
 }
 
 /* Body del formulario */
@@ -97,7 +98,7 @@
     justify-content: flex-end;
     gap: 10px;
     padding: 20px 10px;
-    border-top: 1px solid var(--color-primary-hover-2);
+    border-top: 1px solid var(--color-separate-border);
 }
 
 /* Botones del formulario */
@@ -109,11 +110,11 @@
 /* Botón cancelar del formulario */
 .view-management .management-form .form-footer button.btn-cancel {
     font-size: 13px;
-    font-style: italic;
     padding: 10px;
     border: 1px solid var(--color-primary-hover-2);
     color: var(--color-text);
     background-color: var(--color-gradient-end);
+    cursor: pointer;
 }
 
 /* Botón cancelar en tema oscuro */
@@ -133,20 +134,15 @@
     font-size: 16px;
     font-weight: bold;
     padding: 12px 24px;
-    border: 2px solid var(--color-btn-hover);
-    color: var(--color-text);
-    background-color: var(--color-card);
+    border: 2px solid transparent;
+    color: var(--color-btn-text);
+    background-color: var(--color-btn-hover);
+    cursor: pointer;
 }
 
 /* Hover botón guardar del formulario */
 .view-management .management-form .form-footer button.btn-save:hover {
-    border-color: transparent;
-    background-color: var(--color-btn-hover);
-}
-
-/* Hover botón guardar en tema oscuro */
-[data-theme="dark"] .view-management .management-form .form-footer button.btn-save:hover {
-    color: var(--color-primary);
+    background-color: color-mix(in srgb, var(--color-btn-hover) 85%, black);
 }
 
 /* Fondo para el modal */
@@ -226,7 +222,7 @@
 
 /* Separación entre grupos */
 .view-settings .management-form .form-group:not(:last-child) {
-    border-bottom: 1px solid var(--color-primary-hover-2);
+    border-bottom: 1px solid var(--color-separate-border);
     margin-bottom: 25px;
     padding-bottom: 25px;
 }

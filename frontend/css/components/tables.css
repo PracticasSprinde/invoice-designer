@@ -41,7 +41,7 @@
 
 /* Línea de separación */
 .view-management .management-table table tbody tr:not(:last-child) td {
-    border-bottom: 1px solid var(--color-primary-hover);
+    border-bottom: 1px solid var(--color-separate-border);
 }
 
 /* Línea de separación en tema oscuro */

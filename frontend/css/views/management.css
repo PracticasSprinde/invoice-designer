@@ -26,19 +26,14 @@
     font-size: 18px;
     font-weight: bold;
     border-radius: 10px;
-    background-color: var(--color-card);
-    color: var(--color-text);
-    border: 2px solid var(--color-btn-hover);
-    box-shadow: 0 6px 5px var(--color-btn-hover);
+    background-color: var(--color-btn-hover);
+    color: #262626;
+    border: 2px solid transparent;
+    box-shadow: var(--shadow-btn);
     cursor: pointer;
 }
 
 /* Hover botón añadir */
 .view-management .btn-new:hover {
-    background-color: var(--color-btn-hover);
-}
-
-/* Hover botón añadir en tema oscuro */
-[data-theme="dark"] .view-management .btn-new:hover {
-    color: var(--color-primary);
+    background-color: color-mix(in srgb, var(--color-btn-hover) 85%, black);
 }
