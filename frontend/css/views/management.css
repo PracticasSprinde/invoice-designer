@@ -1,12 +1,12 @@
-/*productos*/
-.view-products {
+/* Vista de gestión */
+.view-management {
     display: flex;
     flex-direction: column;
     gap: 20px;
 }
 
-/*cabecera productos*/
-.products-header {
+/* Cabecera */
+.view-management .management-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -14,15 +14,14 @@
     border-bottom: 3px solid var(--color-gradient-start);
 }
 
-/*titulo productos*/
-.view-products h1 {
+/* Título */
+.view-management h1 {
     font-size: 30px;
     color: var(--color-text);
 }
 
-/*boton nuevo producto*/
-.view-products .new-product {
-    border: none;
+/* Botón añadir */
+.view-management .btn-new {
     padding: 20px;
     font-size: 18px;
     font-weight: bold;
@@ -34,13 +33,13 @@
     cursor: pointer;
 }
 
-/*hover boton añadir producto*/
-.view-products .new-product:hover {
+/* Hover botón añadir */
+.view-management .btn-new:hover {
     background-color: var(--color-btn-hover);
 }
 
-/*contenedor tabla*/
-.view-products .table-products {
+/* Contenedor de la tabla */
+.view-management .management-table {
     border-radius: 10px;
     overflow: auto;
     margin-left: -15px;
@@ -50,39 +49,39 @@
     background-color: var(--color-card);
 }
 
-/*tabla*/
-.view-products table {
+/* Tabla */
+.view-management table {
     width: 100%;
     border-collapse: collapse;
 }
 
-/*cabecera tabla*/
-.view-products table th {
+/* Cabecera tabla */
+.view-management table th {
     padding: 20px;
     text-align: center;
     background: var(--color-primary-hover);
 }
 
-/*celdas tabla*/
-.view-products table td {
+/* Celdas tabla */
+.view-management table td {
     padding: 5px 10px;
     text-align: center;
     background: var(--color-card);
 }
 
-/*linea de separacion*/
-.view-products table tbody tr:not(:last-child) td {
+/* Línea de separación */
+.view-management table tbody tr:not(:last-child) td {
     border-bottom: 1px solid var(--color-primary-hover);
 }
 
-/*hover para la fila seleccionada*/
-.view-products table tbody tr:hover td {
+/* Hover para la fila seleccionada */
+.view-management table tbody tr:hover td {
     background-color: var(--color-hover-row);
 }
 
-/*boton editar de tabla*/
-.view-products table tbody button.btn-edit,
-.view-products table tbody button.btn-delete {
+/* Botones editar y eliminar de tabla */
+.view-management table tbody button.btn-edit,
+.view-management table tbody button.btn-delete {
     padding: 8px 12px;
     font-size: 16px;
     font-weight: normal;
@@ -94,20 +93,20 @@
     cursor: pointer;
 }
 
-/*boton editar de tabla (hover)*/
-.view-products table tbody button.btn-edit:hover {
+/* Hover botón editar */
+.view-management table tbody button.btn-edit:hover {
     color: var(--color-card);
     background-color: var(--color-btn-edit-hover);
 }
 
-/*boton eliminar de tabla (hover)*/
-.view-products table tbody button.btn-delete:hover {
+/* Hover botón eliminar */
+.view-management table tbody button.btn-delete:hover {
     color: var(--color-card);
     background-color: var(--color-btn-delete-hover);
 }
 
-/*fomulario*/
-.view-products .form-products {
+/* Formulario */
+.view-management .management-form {
     display: flex;
     flex-direction: column;
     border-radius: 20px;
@@ -119,8 +118,8 @@
     background-color: var(--color-gradient-end);
 }
 
-/*cabecera formulario*/
-.view-products .form-header {
+/* Cabecera formulario */
+.view-management .form-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -130,8 +129,8 @@
     border-bottom: 1px solid var(--color-primary-hover-2);
 }
 
-/*boton cabecera formulario*/
-.view-products .form-header button {
+/* Botón cabecera formulario */
+.view-management .form-header button {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -141,48 +140,51 @@
     background-color: var(--color-card);
 }
 
-/*boton cerrar formulario hover*/
-.view-products .form-header button:hover {
+/* Hover botón cerrar formulario */
+.view-management .form-header button:hover {
     color: var(--color-text-hover);
     border-color: transparent;
     background-color: var(--color-btn-edit-hover);
 }
 
-/*body del formulario*/
-.view-products .form-body {
+/* Body del formulario */
+.view-management .form-body {
     display: grid;
     grid-template-columns: 1fr 1fr;
     padding: 10px;
     gap: 15px;
-    color: var(--color-text-muted)
+    color: var(--color-text);
+    font-weight: 500;
 }
 
-/*labels e inputs del formulario*/
-.view-products .form-group {
+/* Labels e inputs del formulario */
+.view-management .form-group {
     padding: 8px;
     display: flex;
     flex-direction: column;
+    gap: 5px;
 }
 
 /* Estilos de los inputs y selects */
-.view-products .form-group input,
-.view-products .form-group select {
+.view-management .form-group input,
+.view-management .form-group select {
     padding: 10px;
     border-radius: 10px;
     border: 1px solid var(--color-primary-hover);
     outline: none;
+    font-size: 15px;
 }
 
 /* Focus de los inputs y selects */
-.view-products .form-group input:focus,
-.view-products .form-group select:focus {
+.view-management .form-group input:focus,
+.view-management .form-group select:focus {
     border-color: var(--color-primary-hover);
     box-shadow: 0 0 0 3px rgba(161, 126, 255, 0.20);
     outline: none;
 }
 
-/*linea de separacion entre campos y botones*/
-.view-products .form-footer {
+/* Línea de separación entre campos y botones */
+.view-management .form-footer {
     display: flex;
     justify-content: flex-end;
     gap: 10px;
@@ -190,14 +192,14 @@
     border-top: 1px solid var(--color-primary-hover-2);
 }
 
-/*botones del formulario*/
-.view-products .form-footer button {
+/* Botones del formulario */
+.view-management .form-footer button {
     padding: 14px;
     border-radius: 10px;
 }
 
-/*boton cancelar del formulario */
-.view-products .form-footer button.btn-cancel {
+/* Botón cancelar del formulario */
+.view-management .form-footer button.btn-cancel {
     font-size: 13px;
     font-style: italic;
     padding: 10px 10px;
@@ -206,15 +208,15 @@
     background-color: var(--color-gradient-end);
 }
 
-/*boton cancel del formulario (hover)*/
-.view-products .form-footer button.btn-cancel:hover {
+/* Hover botón cancelar del formulario */
+.view-management .form-footer button.btn-cancel:hover {
     color: var(--color-card);
     border-color: transparent;
     background-color: var(--color-btn-delete-hover);
 }
 
-/* boton guardar del formulario*/
-.view-products .form-footer button.btn-save {
+/* Botón guardar del formulario */
+.view-management .form-footer button.btn-save {
     font-size: 16px;
     font-weight: bold;
     padding: 12px 24px;
@@ -223,14 +225,14 @@
     background-color: var(--color-card);
 }
 
-/*boton save del formulario (hover)*/
-.view-products .form-footer button.btn-save:hover {
+/* Hover botón guardar del formulario */
+.view-management .form-footer button.btn-save:hover {
     border-color: transparent;
     background-color: var(--color-btn-hover);
 }
 
-/*fondo para el modal*/
-.view-products .modal-products {
+/* Fondo para el modal */
+.view-management .management-modal {
     display: none;
     position: fixed;
     top: 0;
