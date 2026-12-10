@@ -35,9 +35,15 @@
     cursor: pointer;
 }
 
+
 /*hover del boton crear plantilla*/
 .new-template:hover {
     background-color: var(--color-btn-hover);
+}
+
+/*boton crear plantilla*/
+[data-theme="dark"] .new-template:hover {
+    color: var(--color-primary);
 }
 
 /* cuadricula de las tajetas */
