@@ -12,20 +12,31 @@ function showProperties(element) {
 
     // Propiedades de texto
     if (!element.classList.contains("editor-logo")) {
+
         fontFamilyProperty(element, editorBar);
         fontSizeProperty(element, editorBar);
+
+        propertySeparator(editorBar);
+
         fontBoldProperty(element, editorBar);
         fontItalicProperty(element, editorBar);
         fontUnderlineProperty(element, editorBar);
         textAlignProperty(element, editorBar);
+
+        propertySeparator(editorBar);
+
         colorProperty(element, editorBar, "color");
     }
 
     // Propiedades comúnes
     colorProperty(element, editorBar, "backgroundColor");
+
+    propertySeparator(editorBar);
+
     colorProperty(element, editorBar, "borderColor")
     borderStyleProperty(element, editorBar);
     borderWidthProperty(element, editorBar);
+    
 }
 
 // ==================================================
@@ -497,6 +508,16 @@ function rgbToHex(rgb) {
     return "#" + values.slice(0, 3).map(function (value) {
         return Number(value).toString(16).padStart(2, "0");
     }).join("");
+}
+
+// Añadir separador de propiedades
+function propertySeparator(editorBar) {
+
+    const separator = document.createElement("div");
+
+    separator.classList.add("property-separator");
+
+    editorBar.appendChild(separator);
 }
 
 
