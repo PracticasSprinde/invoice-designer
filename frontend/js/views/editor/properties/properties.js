@@ -13,29 +13,45 @@ function showProperties(element) {
     // Propiedades de texto
     if (!element.classList.contains("editor-logo")) {
 
+        // Propiedades del texto
         fontFamilyProperty(element, editorBar);
         fontSizeProperty(element, editorBar);
 
+        // Propiedades del separador
         propertySeparator(editorBar);
 
+        // Propiedades de fuente
         fontBoldProperty(element, editorBar);
         fontItalicProperty(element, editorBar);
         fontUnderlineProperty(element, editorBar);
         textAlignProperty(element, editorBar);
 
+        // Propiedades del separador
         propertySeparator(editorBar);
 
+        // Propiedades comúnes
         colorProperty(element, editorBar, "color");
+
+    } else {
+
+        // Propiedades del selector de imagen
+        imageProperty(element, editorBar);
+
+        // Propiedades del separador
+        propertySeparator(editorBar);
     }
 
     // Propiedades comúnes
     colorProperty(element, editorBar, "backgroundColor");
 
+    // Propiedades del separador
     propertySeparator(editorBar);
 
+    // Propiedades de borde
     colorProperty(element, editorBar, "borderColor")
     borderStyleProperty(element, editorBar);
     borderWidthProperty(element, editorBar);
+    borderRadiusProperty(element, editorBar);
     
 }
 
@@ -269,7 +285,7 @@ function textAlignProperty(element, editorBar) {
 
     // Abrir y cerrar panel
     alignButton.addEventListener("click", function () {
-        alignPanel.classList.toggle("show");
+        togglePropertyPanel(alignPanel, editorBar);
     });
 }
 
@@ -496,7 +512,7 @@ function colorProperty(element, editorBar, property) {
 
     // Abrir y cerrar panel
     colorButton.addEventListener("click", function () {
-        colorPanel.classList.toggle("show");
+        togglePropertyPanel(colorPanel, editorBar);
     });
 }
 
@@ -520,13 +536,79 @@ function propertySeparator(editorBar) {
     editorBar.appendChild(separator);
 }
 
+// Función para abrir y cerrar paneles de propiedades
+function togglePropertyPanel(panel, editorBar) {
+
+    // Comprobar si el panel está abierto
+    const isOpen = panel.classList.contains("show");
+
+    // Obtener todos los paneles abiertos
+    const openPanels = editorBar.querySelectorAll(".show");
+
+    // Cerrar todos los paneles
+    openPanels.forEach(function (openPanel) {
+        openPanel.classList.remove("show");
+    });
+
+    // Abrir el panel seleccionado si estaba cerrado
+    if (!isOpen) {
+        panel.classList.add("show");
+    }
+}
+
+// Cerrar los paneles al pulsar fuera de su grupo
+document.addEventListener("click", function (event) {
+
+    // Obtener la barra de propiedades
+    const editorBar = document.getElementById("editor-bar");
+
+    // Comprobar si existe la barra
+    if (!editorBar) {
+        return;
+    }
+
+    // Obtener los paneles abiertos
+    const openPanels = editorBar.querySelectorAll(".show");
+
+    // Recorrer los paneles abiertos
+    openPanels.forEach(function (panel) {
+
+        // Obtener el grupo al que pertenece el panel
+        const group = panel.parentElement;
+
+        // Cerrar el panel si se pulsa fuera de su grupo
+        if (!group.contains(event.target)) {
+            panel.classList.remove("show");
+        }
+    });
+});
+
 
 // ==================================================
 // FUNCIONES DE LOGO
 // ==================================================
 
 // Función para cambiar la imagen del logo
-function changeImageProperty(element, editorBar) {
+function imageProperty(element, editorBar) {
+
+    // Botón selector de imagen
+    const imageButton = document.createElement("button");
+
+    imageButton.type = "button";
+    imageButton.classList.add("image-property-button");
+    imageButton.title = "Seleccionar imagen";
+
+    // Icono y texto del botón
+    imageButton.innerHTML = `<i class="bi bi-image"></i><span>Seleccionar imagen</span>`;
+
+    // Añadir botón a la barra
+    editorBar.appendChild(imageButton);
+
+    // Abrir selector de imagen
+    imageButton.addEventListener("click", function () {
+
+        openLogoImage(element);
+    });
 
 }
 
@@ -611,7 +693,7 @@ function borderStyleProperty(element, editorBar) {
 
     // Abrir y cerrar el panel de tipos de borde
     borderButton.addEventListener("click", function () {
-        borderPanel.classList.toggle("show");
+        togglePropertyPanel(borderPanel, editorBar);
     });
 }
 
@@ -689,15 +771,79 @@ function borderWidthProperty(element, editorBar) {
 
     // Abrir y cerrar el panel
     widthButton.addEventListener("click", function () {
-        widthPanel.classList.toggle("show");
+        togglePropertyPanel(widthPanel, editorBar);
     });
 }
 
 // Función para cambiar redonde de esquinas del borde
 function borderRadiusProperty(element, editorBar) {
 
+    // Contenedor del redondeo del borde
+    const radiusGroup = document.createElement("div");
+    radiusGroup.classList.add("border-radius-group");
 
+    // Botón del redondeo
+    const radiusButton = document.createElement("button");
+    radiusButton.type = "button";
+    radiusButton.classList.add("border-radius-button");
+    radiusButton.title = "Redondeado del borde";
 
+    //Icono del botón
+    radiusButton.innerHTML = '<i class="bi bi-app"></i>';
+
+    // panel del redondeo
+    const radiusPanel = document.createElement("div");
+    radiusPanel.classList.add("border-radius-panel");
+
+    // Radius
+    const borderRadius = ["0px", "2px", "4px", "6px", "8px", "10px", "15px", "20px", "30px", "50%"];
+
+    // Opciones
+    borderRadius.forEach(function(radius){
+
+        // Botón 
+        const radiusOption = document.createElement("button");
+        radiusOption.type = "button";
+        radiusOption.classList.add("border-radius-option");
+        radiusOption.title = radius;
+
+        // Figura
+        const radiusShape = document.createElement("span");
+        radiusShape.classList.add("border-radius-shape");
+        radiusShape.style.borderRadius = radius;
+
+        // Texto
+        const radiusText = document.createElement("span");
+        radiusText.textContent = radius;
+
+        //Añadir elementos
+        radiusOption.appendChild(radiusShape);
+        radiusOption.appendChild(radiusText);
+
+        // Aplicar redondeo seleccionado
+        radiusOption.addEventListener("click", function() {
+
+            // Cambiar redondeo
+            element.style.borderRadius = radius;
+
+            //Cerrar el panel
+           radiusPanel.classList.remove("show");
+        });
+
+        // Añadir opción a panel
+        radiusPanel.appendChild(radiusOption);
+    });
+
+    // Añadir elementos a properties-bar
+    radiusGroup.appendChild(radiusButton);
+    radiusGroup.appendChild(radiusPanel);
+    editorBar.appendChild(radiusGroup);
+
+    // Abrir y cerrar panel
+    radiusButton.addEventListener("click", function() {
+        togglePropertyPanel(radiusPanel, editorBar);
+
+    });
 }
 
 
