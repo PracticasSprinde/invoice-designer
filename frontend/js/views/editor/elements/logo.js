@@ -9,100 +9,119 @@ function addLogo() {
 // Función para seleccionar la imagen del logo
 function selectLogoImage(element) {
 
+    // Obtener texto del elemento
+    const text = element.textContent;
+
+    // Vaciar contenido
+    element.innerHTML = "";
+
     // Icono del logo
     const icon = document.createElement("i");
     icon.classList.add("bi", "bi-image");
-    element.prepend(icon);
 
-    // Id del selector de imagen del HTML
-    const logoInput = document.getElementById("logo-input");
+    // Texto del logo
+    const span = document.createElement("span");
+    span.classList.add("logo-text");
+    span.textContent = text;
 
-    // Función para abrir selector de imagen 
+    // Añadir icono y texto
+    element.appendChild(icon);
+    element.appendChild(span);
+
+    // Abrir selector de imagen con doble clic
     element.addEventListener("dblclick", function () {
 
-        // Función para obtener imagen seleccionada
-        logoInput.onchange = function () {
-
-            // obtener imagen seleccionada
-            const file = logoInput.files[0];
-
-            // Comprobar que se seleccionó una imagen
-            if (!file) {
-                return;
-            }
-
-            // Leer contenido del archivo
-            const reader = new FileReader();
-
-            // leer imagen
-            reader.onload = function () {
-
-                // Crear elemento imagen
-                const img = document.createElement("img");
-
-                // Obtener dimensiones imagen
-                img.onload = function () {
-
-                    // Obtener tamaños
-                    const imgWidth = img.naturalWidth;
-                    const imgHeight = img.naturalHeight;
-
-                    // Proporcion original
-                    const imgRatio = imgWidth / imgHeight;
-
-                    // Hoja que contiene el elemento
-                    const invoiceSheet = element.parentElement;
-
-                    // Ancho máximo disponible
-                    const maxWidth = invoiceSheet.clientWidth - element.offsetLeft;
-
-                    // Alto máximo disponible
-                    const maxHeight = invoiceSheet.clientHeight - element.offsetTop;
-
-                    // Ancho actual contenedor
-                    const currentWidth = element.offsetWidth;
-
-                    // Calcular el ancho respetando los límites de la hoja
-                    const newWidth = Math.min(currentWidth, maxWidth, maxHeight * imgRatio);
-
-                    // Calcular alto proporcional
-                    const newHeight = newWidth / imgRatio;
-
-                    // Actualizar dimensiones contenedor
-                    element.style.width = newWidth + "px";
-                    element.style.height = newHeight + "px";
-
-                }
-
-                // Imagen obtenida
-                img.src = reader.result;
-
-                // Desactivar movimiento
-                img.draggable = false;
-
-                // Vaciar contenido principal
-                element.innerHTML = "";
-
-                // Añadir imagen al elemento
-                element.appendChild(img);
-
-                // Redimensionamiento
-                resizeElement(element);
-            }
-
-            // leer archivo
-            reader.readAsDataURL(file);
-        }
-
-        // Reiniciar selector de imagen
-        logoInput.value = "";
-
-        // Abre selector imagen
-        logoInput.click();
+        openLogoImage(element);
     });
 
     // Redimensionamiento
     resizeElement(element);
+}
+
+// Función para abrir el selector de imagen
+function openLogoImage(element) {
+
+    // Id del selector de imagen del HTML
+    const logoInput = document.getElementById("logo-input");
+
+    // Función para obtener imagen seleccionada
+    logoInput.onchange = function () {
+
+        // Obtener imagen seleccionada
+        const file = logoInput.files[0];
+
+        // Comprobar que se seleccionó una imagen
+        if (!file) {
+            return;
+        }
+
+        // Leer contenido del archivo
+        const reader = new FileReader();
+
+        // Leer imagen
+        reader.onload = function () {
+
+            // Crear elemento imagen
+            const img = document.createElement("img");
+
+            // Obtener dimensiones imagen
+            img.onload = function () {
+
+                // Obtener tamaños
+                const imgWidth = img.naturalWidth;
+                const imgHeight = img.naturalHeight;
+
+                // Proporción original
+                const imgRatio = imgWidth / imgHeight;
+
+                // Hoja que contiene el elemento
+                const invoiceSheet = element.parentElement;
+
+                // Ancho máximo disponible
+                const maxWidth = invoiceSheet.clientWidth - element.offsetLeft;
+
+                // Alto máximo disponible
+                const maxHeight = invoiceSheet.clientHeight - element.offsetTop;
+
+                // Ancho actual contenedor
+                const currentWidth = element.offsetWidth;
+
+                // Calcular ancho respetando los límites de la hoja
+                const newWidth = Math.min(currentWidth, maxWidth, maxHeight * imgRatio);
+
+                // Calcular alto proporcional
+                const newHeight = newWidth / imgRatio;
+
+                // Actualizar dimensiones contenedor
+                element.style.width = newWidth + "px";
+                element.style.height = newHeight + "px";
+            };
+
+            // Imagen obtenida
+            img.src = reader.result;
+
+            // Desactivar movimiento
+            img.draggable = false;
+
+            // Vaciar contenido principal
+            element.innerHTML = "";
+
+            // Añadir imagen al elemento
+            element.appendChild(img);
+
+            // Redimensionamiento
+            resizeElement(element);
+        };
+
+        // Leer archivo
+        reader.readAsDataURL(file);
+    };
+
+    // Reiniciar selector de imagen
+    logoInput.value = "";
+
+    // Abrir selector de imagen
+    logoInput.click();
 }
 
 // Función para redimensionar el elemento
