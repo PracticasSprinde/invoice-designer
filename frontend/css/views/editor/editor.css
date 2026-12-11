@@ -224,8 +224,8 @@
     overflow: hidden;
 }
 
-/* Mostrar elementos completos durante la selección */
-.editor-workspace .invoice-sheet:has(.sheet-element.selected) {
+/* Mostrar separador completo durante su selección */
+.editor-workspace .invoice-sheet:has(.editor-divider.selected) {
     overflow: visible;
 }
 
