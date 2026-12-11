@@ -63,8 +63,13 @@
 .view-management .management-table table tbody button.btn-edit,
 .view-management .management-table table tbody button.btn-delete,
 .view-management .management-table table tbody button.btn-pdf {
-    padding: 8px 12px;
-    font-size: 16px;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
     font-weight: normal;
     border: none;
     border-radius: 5px;
