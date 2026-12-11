@@ -424,25 +424,29 @@ function colorProperty(element, editorBar, property, existingButton = null) {
         colorPanel.classList.remove("show");
     }
 
-    // Botón de color transparente
-    const transparentButton = document.createElement("button");
-    transparentButton.type = "button";
-    transparentButton.classList.add("transparent-color-button");
-    transparentButton.dataset.color = "transparent";
-    transparentButton.innerHTML = `<span class="transparent-color-icon"></span><span>Transparente</span>`;
+    // Mostrar la opción transparente excepto para la hoja
+    if (!element.classList.contains("invoice-sheet")) {
 
-    // Aplicar color transparente
-    transparentButton.addEventListener("click", function () {
-        applyColor("transparent");
-    });
+        // Botón de color transparente
+        const transparentButton = document.createElement("button");
+        transparentButton.type = "button";
+        transparentButton.classList.add("transparent-color-button");
+        transparentButton.dataset.color = "transparent";
+        transparentButton.innerHTML = `<span class="transparent-color-icon"></span><span>Transparente</span>`;
 
-    // Añadir botón al panel
-    colorPanel.appendChild(transparentButton);
+        // Aplicar color transparente
+        transparentButton.addEventListener("click", function () {
+            applyColor("transparent");
+        });
 
-    // Línea separadora de colores
-    const colorSeparator = document.createElement("div");
-    colorSeparator.classList.add("color-separator");
-    colorPanel.appendChild(colorSeparator);
+        // Añadir botón al panel
+        colorPanel.appendChild(transparentButton);
+
+        // Línea separadora de colores
+        const colorSeparator = document.createElement("div");
+        colorSeparator.classList.add("color-separator");
+        colorPanel.appendChild(colorSeparator);
+    }
 
     // Crear botones de colores
     colors.forEach(function (color) {
