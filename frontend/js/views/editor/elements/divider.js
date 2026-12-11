@@ -193,6 +193,9 @@ function startRotateDivider(e, element) {
         // Guardar rotación
         element.dataset.rotation = rotation;
 
+        // Actualizar cursor de los extremos
+        updateDividerCursor(element);
+
     }
 
     // Finalizar rotación
@@ -207,5 +210,35 @@ function startRotateDivider(e, element) {
     document.addEventListener("mousemove", rotate);
     document.addEventListener("mouseup", stopRotate);
 
+}
+
+// Actualizar cursor según la rotación del separador
+function updateDividerCursor(element) {
+
+    // Rotación actual del separador
+    const rotation = Number(element.dataset.rotation || 0);
+
+    // Normalizar el ángulo entre 0 y 180 grados
+    const angle = ((rotation % 180) + 180) % 180;
+
+    // Cursor por defecto
+    let cursor = "ew-resize";
+
+    // Cursor según el ángulo
+    if (angle >= 22.5 && angle < 67.5) {
+        cursor = "nwse-resize";
+    } else if (angle >= 67.5 && angle < 112.5) {
+        cursor = "ns-resize";
+    } else if (angle >= 112.5 && angle < 157.5) {
+        cursor = "nesw-resize";
+    }
+
+    // Obtener los puntos de ajuste
+    const handles = element.querySelectorAll(".divider-handle");
+
+    // Actualizar cursor de ambos extremos
+    handles.forEach(function (handle) {
+        handle.style.cursor = cursor;
+    });
 }
 
