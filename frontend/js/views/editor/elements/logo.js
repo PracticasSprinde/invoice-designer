@@ -366,3 +366,27 @@ function stopResize(resize, stop) {
     document.removeEventListener("mouseup", stop);
 
 }
+
+// Función para cambiar la imagen del logo
+function imageProperty(element, editorBar) {
+
+    // Botón selector de imagen
+    const imageButton = document.createElement("button");
+
+    imageButton.type = "button";
+    imageButton.classList.add("image-property-button");
+    imageButton.title = "Seleccionar imagen";
+
+    // Icono y texto del botón
+    imageButton.innerHTML = `<i class="bi bi-image"></i><span>Seleccionar imagen</span>`;
+
+    // Añadir botón a la barra
+    editorBar.appendChild(imageButton);
+
+    // Abrir selector de imagen
+    imageButton.addEventListener("click", function () {
+
+        openLogoImage(element);
+    });
+
+}
