@@ -46,7 +46,8 @@
 /* boton rehacer, deshacer y eliminar cabecera*/
 .editor-history .btn-undo,
 .editor-history .btn-redo,
-.editor-history .btn-grid {
+.editor-history .btn-grid,
+.editor-history .btn-color-sheet {
     font-size: 21px;
     line-height: 0;
     padding: clamp(4px, 0.6vw, 8px);
@@ -60,7 +61,8 @@
 /* boton rehacer, deshacer y eliminar cabecera (hover)*/
 .editor-history .btn-undo:hover,
 .editor-history .btn-redo:hover,
-.editor-history .btn-grid:hover {
+.editor-history .btn-grid:hover,
+.editor-history .btn-color-sheet:hover {
     color: var(--color-btn-text);
     background-color: var(--color-gradient-start);
 }
@@ -70,6 +72,16 @@
 .editor-history .btn-grid.active:hover {
     color: var(--color-btn-text);
     background-color: var(--color-btn-hover);
+}
+
+/* Indicador de color de la hoja */
+.sheet-color-circle {
+    display: block;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: var(--color-sheet);
+    border: 1px solid var(--color-text-muted);
 }
 
 /* Contenedor botones acción */
