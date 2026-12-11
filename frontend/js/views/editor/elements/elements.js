@@ -165,8 +165,11 @@ function moveElement(element) {
             const maxTop = invoiceSheet.clientHeight - element.offsetHeight;
 
             // Impide que el elemento salga de la hoja
-            newLeft = Math.max(0, Math.min(newLeft, maxLeft));
-            newTop = Math.max(0, Math.min(newTop, maxTop));
+            if (!element.classList.contains("editor-divider")) {
+
+                newLeft = Math.max(0, Math.min(newLeft, maxLeft));
+                newTop = Math.max(0, Math.min(newTop, maxTop));
+            }
 
             // Nueva posición
             element.style.left = newLeft + "px";
@@ -188,6 +191,7 @@ function moveElement(element) {
         // Función para soltar el elemento
         function stopMove() {
 
+            // Eventos del ratón
             document.removeEventListener("mousemove", move);
             document.removeEventListener("mouseup", stopMove);
 
@@ -197,7 +201,6 @@ function moveElement(element) {
         // Eventos del ratón
         document.addEventListener("mousemove", move);
         document.addEventListener("mouseup", stopMove);
-
 
     });
 
