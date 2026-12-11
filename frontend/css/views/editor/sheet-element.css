@@ -133,6 +133,7 @@
     border: none;
     border-top: 2px solid var(--color-text-muted);
     background-color: transparent;
+    box-sizing: border-box;
 }
 
 /* Puntos de ajuste del separador */
@@ -166,5 +167,45 @@
 /* Punto derecho */
 .divider-handle.right {
     right: -12px;
+}
+
+/* Punto de rotación del separador */
+.divider-rotate-handle {
+    position: absolute;
+    top: -35px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background-color: var(--color-btn-hover);
+    color: var(--color-text);
+    font-size: 14px;
+    cursor: grab;
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Mostrar punto de rotación al seleccionar */
+.editor-divider.selected .divider-rotate-handle {
+    display: flex;
+}
+
+/* Cursor durante la rotación */
+.divider-rotate-handle:active {
+    cursor: grabbing;
+}
+
+/* Línea de conexión del punto de rotación */
+.divider-rotate-handle::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    width: 1px;
+    height: 13px;
+    background-color: var(--color-btn-hover);
+    pointer-events: none;
 }
 
