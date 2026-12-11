@@ -70,10 +70,18 @@ function selectedElement(element) {
         // Elimina la selección de cada uno
         item.classList.remove("selected");
 
+        // Recortar separadores no seleccionados
+        if (item.classList.contains("editor-divider")) {
+            clipDivider(item);
+        }
+
     });
 
     // Deja la selección en el elemento
     element.classList.add("selected");
+
+    // Eliminar el recorte del elemento seleccionado
+    element.style.clipPath = "none";
 
     //Llamada a la función para mostrar sus propiedades
     showProperties(element);
@@ -88,11 +96,59 @@ function deselectElement() {
     // Eliminar la selección
     elements.forEach(function (element) {
         element.classList.remove("selected");
+
+        // Recortar el separador
+        if (element.classList.contains("editor-divider")) {
+            clipDivider(element);
+        }
     });
 
     // Ocultar la barra de propiedades
     const editorBar = document.getElementById("editor-bar");
     editorBar.style.visibility = "hidden";
+}
+
+// Recortar separador según los límites de la hoja
+function clipDivider(element) {
+
+    // Hoja de factura
+    const invoiceSheet = element.parentElement;
+
+    // Rotación del separador en radianes
+    const rotation = Number(element.dataset.rotation || 0);
+    const angle = rotation * Math.PI / 180;
+
+    // Centro del separador
+    const centerX = element.offsetWidth / 2;
+    const centerY = element.offsetHeight / 2;
+
+    // Esquinas de la hoja
+    const corners = [
+        [0, 0],
+        [invoiceSheet.clientWidth, 0],
+        [invoiceSheet.clientWidth, invoiceSheet.clientHeight],
+        [0, invoiceSheet.clientHeight]
+    ];
+
+    // Calcular los puntos de recorte
+    const points = corners.map(function (corner) {
+
+        // Distancia respecto al centro del separador
+        const x = corner[0] - element.offsetLeft - centerX;
+        const y = corner[1] - element.offsetTop - centerY;
+
+        // Compensar la rotación
+        const clipX = x * Math.cos(angle) +
+            y * Math.sin(angle) + centerX;
+
+        const clipY = -x * Math.sin(angle) +
+            y * Math.cos(angle) + centerY;
+
+        return clipX + "px " + clipY + "px";
+    });
+
+    // Aplicar recorte visual
+    element.style.clipPath = "polygon(" + points.join(", ") + ")";
 }
 
 // Eliminar elemento seleccionado con Suprimir
@@ -247,39 +303,44 @@ function marginGuide(invoceSheet, element, newLeft, newTop) {
     // Distancia
     const tolerance = 5;
 
-    //Dimensiones del elemento
-    const width = element.offsetWidth;
-    const height = element.offsetHeight;
+    // Dimensiones visuales elemento
+    const rect = element.getBoundingClientRect();
 
-    // Bordes del elemento
-    const elementRight = newLeft + width;
-    const elementBottom = newTop + height;
+    //Dimensiones del elemento
+    const offsetX = (element.offsetWidth - rect.width) / 2;
+    const offsetY = (element.offsetHeight - rect.height) / 2;
+
+    // Bordes visueles elemento
+    const elementLeft = newLeft + offsetX;
+    const elementTop = newTop + offsetY;
+    const elementRight = elementLeft + rect.width;
+    const elementBottom = elementTop + rect.height;
 
     // Margen derecho e inferior
     const rightMargin = invoceSheet.clientWidth - margin;
     const bottomMargin = invoceSheet.clientHeight - margin;
 
     // Margen izquierdo
-    if (Math.abs(newLeft - margin) <= tolerance) {
-        element.style.left = margin + "px";
+    if (Math.abs(elementLeft - margin) <= tolerance) {
+        element.style.left = margin - offsetX + "px";
         guideSheet(invoceSheet, "vertical", margin);
     }
 
     // Margen derecho
     if (Math.abs(elementRight - rightMargin) <= tolerance) {
-        element.style.left = rightMargin - width + "px";
+        element.style.left = rightMargin - rect.width - offsetX + "px";
         guideSheet(invoceSheet, "vertical", rightMargin);
     }
 
     // Margen superior
-    if (Math.abs(newTop - margin) <= tolerance) {
-        element.style.top = margin + "px";
+    if (Math.abs(elementTop - margin) <= tolerance) {
+        element.style.top = margin - offsetY + "px";
         guideSheet(invoceSheet, "horizontal", margin);
     }
 
     // Margen inferior
     if (Math.abs(elementBottom - bottomMargin) <= tolerance) {
-        element.style.top = bottomMargin - height + "px";
+        element.style.top = bottomMargin - rect.height - offsetY + "px";
         guideSheet(invoceSheet, "horizontal", bottomMargin);
     }
 }
@@ -326,17 +387,25 @@ function elementGuide(invoiceSheet, element, newLeft, newTop) {
     // Obtener elementos de la hoja
     const elements = invoiceSheet.querySelectorAll(".sheet-element");
 
-    // Dimensiones del elemento
-    const width = element.offsetWidth;
-    const height = element.offsetHeight;
+    // Dimensiones visuales elemento
+    const rect = element.getBoundingClientRect();
 
-    // Bordes del elemento seleccionado
-    const elementRight = newLeft + width;
-    const elementBottom = newTop + height;
+    const width = rect.width;
+    const height = rect.height;
+
+    // Diferencia entre dimensiones originales y visuales
+    const offsetX = (element.offsetWidth - width) / 2;
+    const offsetY = (element.offsetHeight - height) / 2;
+
+    // Bordes visuales  elemento seleccionado
+    const elementLeft = newLeft + offsetX;
+    const elementTop = newTop + offsetY;
+    const elementRight = elementLeft + width;
+    const elementBottom = elementTop + height;
 
     // Centros del elemento seleccionado
-    const elementCenterX = newLeft + width / 2;
-    const elementCenterY = newTop + height / 2;
+    const elementCenterX = elementLeft + width / 2;
+    const elementCenterY = elementTop + height / 2;
 
     // Recorrer los elementos
     elements.forEach(function (otherElement) {
@@ -344,13 +413,19 @@ function elementGuide(invoiceSheet, element, newLeft, newTop) {
         // Diferenciar elemento seleccionado del no seleccionado
         if (otherElement !== element) {
 
-            // Posición del otro elemento
-            const otherLeft = otherElement.offsetLeft;
-            const otherTop = otherElement.offsetTop;
+            // Dimensiones visuales del otro elemento
+            const otherRect = otherElement.getBoundingClientRect();
 
-            // Dimensiones del otro elemento
-            const otherWidth = otherElement.offsetWidth;
-            const otherHeight = otherElement.offsetHeight;
+            const otherWidth = otherRect.width;
+            const otherHeight = otherRect.height;
+
+            // Diferencia entre dimensiones originales y visuales
+            const otherOffsetX = (otherElement.offsetWidth - otherWidth) / 2;
+            const otherOffsetY = (otherElement.offsetHeight - otherHeight) / 2;
+
+            // Posición visual del otro elemento
+            const otherLeft = otherElement.offsetLeft + otherOffsetX;
+            const otherTop = otherElement.offsetTop + otherOffsetY;
 
             // Bordes del otro elemento
             const otherRight = otherLeft + otherWidth;
@@ -360,44 +435,41 @@ function elementGuide(invoiceSheet, element, newLeft, newTop) {
             const otherCenterX = otherLeft + otherWidth / 2;
             const otherCenterY = otherTop + otherHeight / 2;
 
-            // Guia izquierda del elemento
-            if (Math.abs(newLeft - otherLeft) <= tolerance) {
-                element.style.left = otherLeft + "px";
+            // Guía izquierda del elemento
+            if (Math.abs(elementLeft - otherLeft) <= tolerance) {
+                element.style.left = otherLeft - offsetX + "px";
                 guideSheet(invoiceSheet, "vertical", otherLeft);
             }
 
-            // Guia superior del elemento
-            if (Math.abs(newTop - otherTop) <= tolerance) {
-                element.style.top = otherTop + "px";
+            // Guía superior del elemento
+            if (Math.abs(elementTop - otherTop) <= tolerance) {
+                element.style.top = otherTop - offsetY + "px";
                 guideSheet(invoiceSheet, "horizontal", otherTop);
             }
 
-            // Guia derecha del elemento
+            // Guía derecha del elemento
             if (Math.abs(elementRight - otherRight) <= tolerance) {
-                element.style.left = otherRight - width + "px";
+                element.style.left = otherRight - width - offsetX + "px";
                 guideSheet(invoiceSheet, "vertical", otherRight);
             }
 
-            // Guia inferior del elemento
+            // Guía inferior del elemento
             if (Math.abs(elementBottom - otherBottom) <= tolerance) {
-                element.style.top = otherBottom - height + "px";
+                element.style.top = otherBottom - height - offsetY + "px";
                 guideSheet(invoiceSheet, "horizontal", otherBottom);
             }
 
-            // Guia central vertical del elemento
+            // Guía central vertical del elemento
             if (Math.abs(elementCenterX - otherCenterX) <= tolerance) {
-                element.style.left = otherCenterX - (width / 2) + "px";
+                element.style.left = otherCenterX - width / 2 - offsetX + "px";
                 guideSheet(invoiceSheet, "vertical", otherCenterX);
             }
 
-            // Guia central horizontal del elemento
+            // Guía central horizontal del elemento
             if (Math.abs(elementCenterY - otherCenterY) <= tolerance) {
-                element.style.top = otherCenterY - (height / 2) + "px";
+                element.style.top = otherCenterY - height / 2 - offsetY + "px";
                 guideSheet(invoiceSheet, "horizontal", otherCenterY);
             }
         }
     });
 }
-
-
-
