@@ -301,32 +301,35 @@ function textAlignProperty(element, editorBar) {
 // ==================================================
 
 // Función para cambiar las propiedades de color
-function colorProperty(element, editorBar, property) {
+function colorProperty(element, editorBar, property, existingButton = null) {
 
     // Contenedor del color
     const colorGroup = document.createElement("div");
     colorGroup.classList.add("font-color-group");
 
     // Botón de color
-    const colorButton = document.createElement("button");
-    colorButton.type = "button";
-    colorButton.classList.add("font-color-button");
+    const colorButton = existingButton || document.createElement("button");
 
-    // Botón según la propiedad de color
-    if (property === "color") {
-        colorButton.innerHTML = '<span>A</span><span class="font-color-line"></span>';
-        colorButton.title = "Color de fuente";
+    // Configurar el botón si no existe previamente
+    if (!existingButton) {
 
-    } else if (property === "backgroundColor") {
-        colorButton.innerHTML = '<i class="bi bi-paint-bucket"></i><span class="font-color-line"></span>';
-        colorButton.title = "Color de fondo";
+        colorButton.type = "button";
+        colorButton.classList.add("font-color-button");
 
-    } else if (property === "borderColor") {
-        colorButton.innerHTML = '<i class="bi bi-border-outer"></i><span class="font-color-line"></span>';
-        colorButton.title = "Color del borde";
+        // Botón según la propiedad de color
+        if (property === "color") {
+            colorButton.innerHTML = '<span>A</span><span class="font-color-line"></span>';
+            colorButton.title = "Color de fuente";
 
+        } else if (property === "backgroundColor") {
+            colorButton.innerHTML = '<i class="bi bi-paint-bucket"></i><span class="font-color-line"></span>';
+            colorButton.title = "Color de fondo";
+
+        } else if (property === "borderColor") {
+            colorButton.innerHTML = '<i class="bi bi-border-outer"></i><span class="font-color-line"></span>';
+            colorButton.title = "Color del borde";
+        }
     }
-
 
     // Color actual de la propiedad
     const computedColor = window.getComputedStyle(element)[property];
@@ -336,17 +339,21 @@ function colorProperty(element, editorBar, property) {
 
     // Obtener el color actual
     const currentColor = isTransparent ? "transparent" : rgbToHex(computedColor);
-    // Obtener la barra de color
-    const colorLine = colorButton.querySelector(".font-color-line");
 
-    // Mostrar el color actual
-    colorLine.style.backgroundColor = currentColor;
+    // Obtener el indicador de color
+    const colorLine = colorButton.querySelector(".font-color-line, .sheet-color-circle");
 
-    // Comprobar si el color actual es transparente
-    if (currentColor === "transparent") {
-        colorLine.classList.add("is-transparent");
+    // Comprobar si existe el indicador de color
+    if (colorLine) {
+
+        // Mostrar el color actual
+        colorLine.style.backgroundColor = currentColor;
+
+        // Comprobar si el color actual es transparente
+        if (currentColor === "transparent") {
+            colorLine.classList.add("is-transparent");
+        }
     }
-
 
     // Panel de colores
     const colorPanel = document.createElement("div");
@@ -363,6 +370,25 @@ function colorProperty(element, editorBar, property) {
     const colorGrid = document.createElement("div");
     colorGrid.classList.add("font-color-grid");
 
+    // Función para marcar el color seleccionado
+    function updateSelectedColor(color) {
+
+        // Obtener todos los botones de colores
+        const colorOptions = colorPanel.querySelectorAll("[data-color]");
+
+        // Recorrer los botones de colores
+        colorOptions.forEach(function (option) {
+
+            // Eliminar la selección anterior
+            option.classList.remove("selected-color");
+
+            // Comprobar si coincide con el color actual
+            if (option.dataset.color.toLowerCase() === color.toLowerCase()) {
+                option.classList.add("selected-color");
+            }
+        });
+    }
+
     // Función para aplicar un color
     function applyColor(color) {
 
@@ -377,18 +403,22 @@ function colorProperty(element, editorBar, property) {
             }
         }
 
-        // Obtener la barra de color
-        const colorLine = colorButton.querySelector(".font-color-line");
+        // Comprobar si existe el indicador de color
+        if (colorLine) {
 
-        // Actualizar el color de la barra
-        colorLine.style.backgroundColor = color;
+            // Actualizar el indicador de color
+            colorLine.style.backgroundColor = color;
 
-        // Comprobar si el color es transparente
-        if (color === "transparent") {
-            colorLine.classList.add("is-transparent");
-        } else {
-            colorLine.classList.remove("is-transparent");
+            // Comprobar si el color es transparente
+            if (color === "transparent") {
+                colorLine.classList.add("is-transparent");
+            } else {
+                colorLine.classList.remove("is-transparent");
+            }
         }
+
+        // Actualizar el color seleccionado
+        updateSelectedColor(color);
 
         // Cerrar el panel
         colorPanel.classList.remove("show");
@@ -398,6 +428,7 @@ function colorProperty(element, editorBar, property) {
     const transparentButton = document.createElement("button");
     transparentButton.type = "button";
     transparentButton.classList.add("transparent-color-button");
+    transparentButton.dataset.color = "transparent";
     transparentButton.innerHTML = `<span class="transparent-color-icon"></span><span>Transparente</span>`;
 
     // Aplicar color transparente
@@ -420,6 +451,7 @@ function colorProperty(element, editorBar, property) {
         colorOption.type = "button";
         colorOption.classList.add("font-color-option");
         colorOption.style.backgroundColor = color;
+        colorOption.dataset.color = color;
         colorOption.title = color;
 
         colorOption.addEventListener("click", function () {
@@ -440,12 +472,15 @@ function colorProperty(element, editorBar, property) {
     const customGrid = document.createElement("div");
     customGrid.classList.add("font-color-grid");
 
+    // Función para crear un botón de color personalizado
     function createCustomColor(color) {
+
         // Crea el botón del color
         const colorOption = document.createElement("button");
         colorOption.type = "button";
         colorOption.classList.add("font-color-option");
         colorOption.style.backgroundColor = color;
+        colorOption.dataset.color = color;
         colorOption.title = color;
 
         colorOption.addEventListener("click", function () {
@@ -492,6 +527,7 @@ function colorProperty(element, editorBar, property) {
     customColor.value = isTransparent ? "#000000" : currentColor;
     customColor.classList.add("font-color-custom-input");
 
+    // Abrir selector de color personalizado
     customButton.addEventListener("click", function () {
         customColor.click();
     });
@@ -513,12 +549,36 @@ function colorProperty(element, editorBar, property) {
     colorPanel.appendChild(customColor);
 
     // Añadir elementos
-    colorGroup.appendChild(colorButton);
-    colorGroup.appendChild(colorPanel);
-    editorBar.appendChild(colorGroup);
+    if (existingButton) {
+
+        // Colocar el panel junto al botón existente
+        existingButton.after(colorGroup);
+        colorGroup.appendChild(colorButton);
+        colorGroup.appendChild(colorPanel);
+
+    } else {
+
+        // Añadir el selector a la barra de propiedades
+        colorGroup.appendChild(colorButton);
+        colorGroup.appendChild(colorPanel);
+        editorBar.appendChild(colorGroup);
+    }
 
     // Abrir y cerrar panel
     colorButton.addEventListener("click", function () {
+
+        // Obtener el color actual de la propiedad
+        const computedColor = window.getComputedStyle(element)[property];
+
+        // Comprobar si el color es transparente
+        const color = computedColor === "rgba(0, 0, 0, 0)"
+            ? "transparent"
+            : rgbToHex(computedColor);
+
+        // Marcar el color seleccionado
+        updateSelectedColor(color);
+
+        // Abrir o cerrar el panel
         togglePropertyPanel(colorPanel, editorBar);
     });
 }
