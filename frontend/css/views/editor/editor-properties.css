@@ -353,6 +353,31 @@
     outline-offset: 2px;
 }
 
+/* Color seleccionado */
+.font-color-option.selected-color {
+    position: relative;
+}
+
+/* Marca de verificación del color seleccionado */
+.font-color-option.selected-color::after {
+    content: "\F633";
+    font-family: "bootstrap-icons";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 14px;
+    color: white;
+    mix-blend-mode: difference;
+}
+
+/* Opción transparente seleccionada */
+.transparent-color-button.selected-color::after {
+    content: "\F633";
+    font-family: "bootstrap-icons";
+    margin-left: auto;
+}
+
 
 /* Iconos de tipo y grosor del borde */
 .border-style-button i,
