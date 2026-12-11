@@ -36,6 +36,9 @@ function initEditor() {
 
     // Botón mostrar cuadrícula
     document.querySelector(".btn-grid").addEventListener("click", toggleGrid);
+    
+    // Inicializar selector de color de hoja
+    sheetColorProperty();
 
     // Hoja factura
     const invoiceSheet = document.querySelector(".invoice-sheet");
@@ -48,6 +51,8 @@ function initEditor() {
             deselectElement();
         }
     });
+
+
 }
 
 // Mostrar u ocultar cuadrícula
@@ -70,5 +75,21 @@ function toggleGrid() {
 
     // Actualiza el estado de accesibilidad
     btnGrid.setAttribute("aria-pressed", gridActive);
+}
+
+// Función para cambiar el color de la hoja
+function sheetColorProperty() {
+
+    // Hoja de factura
+    const invoiceSheet = document.querySelector(".invoice-sheet");
+
+    // Botón de color de hoja
+    const colorButton = document.querySelector(".btn-color-sheet");
+
+    // Contenedor del botón
+    const editorHistory = document.querySelector(".editor-history");
+
+    // Mostrar selector de colores
+    colorProperty(invoiceSheet, editorHistory, "backgroundColor", colorButton);
 }
 
