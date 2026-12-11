@@ -1,0 +1,248 @@
+// Función para cambiar el tipo de borde
+function borderStyleProperty(element, editorBar, property = "borderStyle") {
+
+    // Contenedor del tipo de borde
+    const borderGroup = document.createElement("div");
+    borderGroup.classList.add("border-style-group");
+
+    // Botón del tipo de borde
+    const borderButton = document.createElement("button");
+    borderButton.type = "button";
+    borderButton.classList.add("border-style-button");
+    borderButton.title = "Tipo de borde";
+
+    //Icono del botón
+    borderButton.innerHTML = '<i class="bi bi-border-style"></i>';
+
+    // Panel de tipos de borde
+    const borderPanel = document.createElement("div");
+    borderPanel.classList.add("border-style-panel");
+
+    // Tipos de borde disponibles
+    const borderStyles = ["none", "solid", "dashed", "dotted", "double"];
+
+    // Crear opciones
+    borderStyles.forEach(function (style) {
+
+        // Botón del tipo de borde
+        const borderOption = document.createElement("button");
+        borderOption.type = "button";
+        borderOption.classList.add("border-style-option");
+        borderOption.title = style;
+
+        // Línea borde
+        const borderLine = document.createElement("span");
+        borderLine.classList.add("border-style-line");
+        borderLine.style.borderTopStyle = style;
+
+        // Mostrar texto cuando no hay borde
+        if (style === "none") {
+            borderLine.textContent = "Sin borde";
+        }
+
+        // Añadir la línea al botón
+        borderOption.appendChild(borderLine);
+
+        // Aplicar el tipo de borde seleccionado
+        borderOption.addEventListener("click", function () {
+
+            // Cambiar el tipo de borde del elemento
+            if (style === "none") {
+                element.style[property] = "solid";
+                element.style.borderColor = "transparent";
+            } else {
+                element.style[property] = style;
+
+                // Grosor mínimo para el borde doble
+                if (style === "double") {
+
+                    // Obtener la propiedad del grosor
+                    const widthProperty = property === "borderTopStyle"
+                        ? "borderTopWidth"
+                        : "borderWidth";
+
+                    // Obtener el grosor actual
+                    const currentWidth = parseFloat(window.getComputedStyle(element)[widthProperty]);
+
+                    // Ajustar el grosor únicamente si es inferior a 3px
+                    if (currentWidth < 3) {
+                        element.style[widthProperty] = "3px";
+                    }
+                }
+            }
+
+            // Cerrar el panel
+            borderPanel.classList.remove("show");
+
+            // Actualizar la barra de propiedades
+            showProperties(element);
+        });
+
+        // Añadir el botón al panel
+        borderPanel.appendChild(borderOption);
+
+    });
+
+    // Añadir elementos a la barra de propiedades
+    borderGroup.appendChild(borderButton);
+    borderGroup.appendChild(borderPanel);
+    editorBar.appendChild(borderGroup);
+
+    // Abrir y cerrar el panel de tipos de borde
+    borderButton.addEventListener("click", function () {
+        togglePropertyPanel(borderPanel, editorBar);
+    });
+}
+
+// Función para cambiar el grosor del borde
+function borderWidthProperty(element, editorBar, property = "borderWidth") {
+
+    // Contenedor del grosor del borde
+    const widthGroup = document.createElement("div");
+    widthGroup.classList.add("border-width-group");
+
+    // Botón del grosor del borde
+    const widthButton = document.createElement("button");
+    widthButton.type = "button";
+    widthButton.classList.add("border-width-button");
+    widthButton.title = "Grosor del borde";
+
+    // Icono del botón
+    widthButton.innerHTML = '<i class="bi bi-border-width"></i>';
+
+    // Panel de grosores
+    const widthPanel = document.createElement("div");
+    widthPanel.classList.add("border-width-panel");
+
+    // Grosores disponibles
+    const borderWidths = [1, 2, 3, 4, 5, 6, 8, 10, 12];
+
+    // Crear opciones
+    borderWidths.forEach(function (width) {
+
+        // Botón del grosor
+        const widthOption = document.createElement("button");
+        widthOption.type = "button";
+        widthOption.classList.add("border-width-option");
+        widthOption.title = width + "px";
+
+        // Línea del grosor
+        const widthLine = document.createElement("span");
+        widthLine.classList.add("border-width-line");
+        widthLine.style.borderTopWidth = width + "px";
+
+        // Texto del grosor
+        const widthText = document.createElement("span");
+        widthText.textContent = width + " px";
+
+        // Añadir elementos al botón
+        widthOption.appendChild(widthLine);
+        widthOption.appendChild(widthText);
+
+        // Aplicar el grosor seleccionado
+        widthOption.addEventListener("click", function () {
+
+            // Obtener el tipo de borde correspondiente
+            const styleProperty = property === "borderTopWidth"
+                ? "borderTopStyle"
+                : "borderStyle";
+
+            const borderStyle = window.getComputedStyle(element)[styleProperty];
+
+            // Evitar grosores inferiores a 3px en bordes dobles
+            if (borderStyle === "double" && width < 3) {
+                return;
+            }
+
+            // Cambiar el grosor del borde
+            element.style[property] = width + "px";
+
+            // Cerrar el panel
+            widthPanel.classList.remove("show");
+        });
+
+        // Añadir opción al panel
+        widthPanel.appendChild(widthOption);
+    });
+
+    // Añadir elementos a la barra de propiedades
+    widthGroup.appendChild(widthButton);
+    widthGroup.appendChild(widthPanel);
+    editorBar.appendChild(widthGroup);
+
+    // Abrir y cerrar el panel
+    widthButton.addEventListener("click", function () {
+        togglePropertyPanel(widthPanel, editorBar);
+    });
+}
+
+// Función para cambiar redonde de esquinas del borde
+function borderRadiusProperty(element, editorBar) {
+
+    // Contenedor del redondeo del borde
+    const radiusGroup = document.createElement("div");
+    radiusGroup.classList.add("border-radius-group");
+
+    // Botón del redondeo
+    const radiusButton = document.createElement("button");
+    radiusButton.type = "button";
+    radiusButton.classList.add("border-radius-button");
+    radiusButton.title = "Redondeado del borde";
+
+    //Icono del botón
+    radiusButton.innerHTML = '<i class="bi bi-app"></i>';
+
+    // panel del redondeo
+    const radiusPanel = document.createElement("div");
+    radiusPanel.classList.add("border-radius-panel");
+
+    // Radius
+    const borderRadius = ["0px", "2px", "4px", "6px", "8px", "10px", "15px", "20px", "30px", "50%"];
+
+    // Opciones
+    borderRadius.forEach(function (radius) {
+
+        // Botón 
+        const radiusOption = document.createElement("button");
+        radiusOption.type = "button";
+        radiusOption.classList.add("border-radius-option");
+        radiusOption.title = radius;
+
+        // Figura
+        const radiusShape = document.createElement("span");
+        radiusShape.classList.add("border-radius-shape");
+        radiusShape.style.borderRadius = radius;
+
+        // Texto
+        const radiusText = document.createElement("span");
+        radiusText.textContent = radius;
+
+        //Añadir elementos
+        radiusOption.appendChild(radiusShape);
+        radiusOption.appendChild(radiusText);
+
+        // Aplicar redondeo seleccionado
+        radiusOption.addEventListener("click", function () {
+
+            // Cambiar redondeo
+            element.style.borderRadius = radius;
+
+            //Cerrar el panel
+            radiusPanel.classList.remove("show");
+        });
+
+        // Añadir opción a panel
+        radiusPanel.appendChild(radiusOption);
+    });
+
+    // Añadir elementos a properties-bar
+    radiusGroup.appendChild(radiusButton);
+    radiusGroup.appendChild(radiusPanel);
+    editorBar.appendChild(radiusGroup);
+
+    // Abrir y cerrar panel
+    radiusButton.addEventListener("click", function () {
+        togglePropertyPanel(radiusPanel, editorBar);
+
+    });
+}
