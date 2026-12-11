@@ -221,6 +221,12 @@
     padding: 15px;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
     background-color: var(--color-sheet);
+    overflow: hidden;
+}
+
+/* Mostrar elementos completos durante la selección */
+.editor-workspace .invoice-sheet:has(.sheet-element.selected) {
+    overflow: visible;
 }
 
 /* Mostrar cuadrícula */
@@ -264,6 +270,12 @@
 /* Botón añadir hoja (hover) */
 .btn-add-page:hover {
     background-color: var(--color-gradient-start);
+}
+
+/*  Botón añadir hoja (hover) tema oscuro */
+[data-theme="dark"] .btn-add-page:hover {
+    background-color: var(--color-gradient-start);
+    color: var(--color-btn-text);
 }
 
 /* Editor en ventanas pequeñas */
