@@ -108,48 +108,7 @@ function deselectElement() {
     editorBar.style.visibility = "hidden";
 }
 
-// Recortar separador según los límites de la hoja
-function clipDivider(element) {
 
-    // Hoja de factura
-    const invoiceSheet = element.parentElement;
-
-    // Rotación del separador en radianes
-    const rotation = Number(element.dataset.rotation || 0);
-    const angle = rotation * Math.PI / 180;
-
-    // Centro del separador
-    const centerX = element.offsetWidth / 2;
-    const centerY = element.offsetHeight / 2;
-
-    // Esquinas de la hoja
-    const corners = [
-        [0, 0],
-        [invoiceSheet.clientWidth, 0],
-        [invoiceSheet.clientWidth, invoiceSheet.clientHeight],
-        [0, invoiceSheet.clientHeight]
-    ];
-
-    // Calcular los puntos de recorte
-    const points = corners.map(function (corner) {
-
-        // Distancia respecto al centro del separador
-        const x = corner[0] - element.offsetLeft - centerX;
-        const y = corner[1] - element.offsetTop - centerY;
-
-        // Compensar la rotación
-        const clipX = x * Math.cos(angle) +
-            y * Math.sin(angle) + centerX;
-
-        const clipY = -x * Math.sin(angle) +
-            y * Math.cos(angle) + centerY;
-
-        return clipX + "px " + clipY + "px";
-    });
-
-    // Aplicar recorte visual
-    element.style.clipPath = "polygon(" + points.join(", ") + ")";
-}
 
 // Eliminar elemento seleccionado con Suprimir
 document.addEventListener("keydown", function (event) {
