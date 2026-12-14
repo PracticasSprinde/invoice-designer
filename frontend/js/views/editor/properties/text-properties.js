@@ -1,36 +1,3 @@
-// // Función para cambiar el tipo de fuente
-// function fontFamilyProperty(element, editorBar) {
-
-//     //Tipo de fuente
-//     const fontFamily = document.createElement("select");
-
-//     // Opciones de fuentes
-//     const fonts = availableFonts;
-
-//     fonts.forEach(function (font) {
-
-//         const option = document.createElement("option");
-//         option.value = font;
-//         option.textContent = font;
-
-//         fontFamily.appendChild(option);
-
-//     });
-
-//     // Fuente actual
-//     fontFamily.value = window.getComputedStyle(element).fontFamily.split(",")[0].replace(/['"]/g, "");
-
-//     fontFamily.title = "Fuente"; // ToolTip
-
-//     // Añade input a bar
-//     editorBar.appendChild(fontFamily);
-
-//     // Cambia tamaño de fuente
-//     fontFamily.addEventListener("change", function () {
-//         element.style.fontFamily = fontFamily.value;
-//     });
-// }
-
 // Función para cambiar el tipo de fuente
 function fontFamilyProperty(element, editorBar) {
 
