@@ -166,6 +166,7 @@ function textAlignProperty(element, editorBar) {
     // Botón principal
     const alignButton = document.createElement("button");
     alignButton.type = "button";
+    alignButton.classList.add("text-align-button");
     alignButton.title = "Alineación";
 
     // Panel de alineación
