@@ -90,12 +90,6 @@
     margin: 0;
 }
 
-/* Hover botones + y - */
-.font-size-group button:hover {
-    color: var(--color-btn-text);
-    background-color: var(--color-gradient-start);
-}
-
 
 /* Botones de propiedades */
 .editor-properties > button,
@@ -121,6 +115,7 @@
 }
 
 /* Hover botones de propiedades */
+.font-size-group button:hover,
 .editor-properties > button:hover,
 .font-color-button:hover,
 .border-style-button:hover,
@@ -129,12 +124,26 @@
 .text-align-button:hover,
 .date-format-button:hover {
     color: var(--color-btn-text);
-    background-color: var(--color-gradient-start);
+    background-color: var(--color-btn-hover);
+}
+
+/* Hover botones de propiedades en tema oscuro */
+[data-theme="dark"] .font-size-group button:hover,
+[data-theme="dark"] .editor-properties > button:hover,
+[data-theme="dark"] .font-color-button:hover,
+[data-theme="dark"] .border-style-button:hover,
+[data-theme="dark"] .border-width-button:hover,
+[data-theme="dark"] .border-radius-button:hover,
+[data-theme="dark"] .text-align-button:hover,
+[data-theme="dark"] .date-format-button:hover {
+    color: var(--color-text);
+    background-color: var(--color-editor-hover);
 }
 
 /* Botones activos */
 .editor-properties button.active,
-.editor-properties button.active:hover {
+.editor-properties button.active:hover,
+[data-theme="dark"] .editor-properties button.active:hover {
     color: var(--color-btn-text);
     background-color: var(--color-btn-hover);
 }
@@ -193,6 +202,18 @@
 .border-radius-option:hover,
 .date-format-option:hover {
     background-color: var(--color-gradient-soft);
+}
+
+/* Hover opciones de los paneles en tema oscuro */
+[data-theme="dark"] .text-align-panel button:hover,
+[data-theme="dark"] .transparent-color-button:hover,
+[data-theme="dark"] .font-color-custom:hover,
+[data-theme="dark"] .border-style-option:hover,
+[data-theme="dark"] .border-width-option:hover,
+[data-theme="dark"] .border-radius-option:hover,
+[data-theme="dark"] .date-format-option:hover {
+    color: var(--color-text);
+    background-color: var(--color-editor-hover);
 }
 
 /* Botón selector de imagen */
@@ -450,8 +471,6 @@
     width: 180px;
 }
 
-
-
 /* Opciones de tipo y grosor del borde y fecha */
 .border-style-option,
 .border-width-option,
@@ -466,7 +485,7 @@
 .border-style-line {
     width: 100%;
     border-top-width: 3px;
-    border-top-color: var(--color-text);
+    border-top-color: currentColor;
     font-size: 13px;
     text-align: center;
 }
@@ -480,7 +499,7 @@
 .border-width-line {
     flex: 1;
     border-top-style: solid;
-    border-top-color: var(--color-text);
+    border-top-color: currentColor;
 }
 
 
@@ -498,7 +517,7 @@
     width: 24px;
     height: 24px;
     flex-shrink: 0;
-    border: 2px solid var(--color-text);
+    border: 2px solid currentColor;
 }
 
 /* Botón de formato de fecha */
