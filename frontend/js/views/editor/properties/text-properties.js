@@ -295,6 +295,11 @@ function textAlignProperty(element, editorBar) {
     // Alineación actual
     let currentAlign = window.getComputedStyle(element).textAlign;
 
+    // Ajustar la alineación inicial
+    if (currentAlign === "start") {
+        currentAlign = "left";
+    }
+
     // Función para actualizar el botón principal
     function updateAlignButton() {
 
@@ -315,14 +320,32 @@ function textAlignProperty(element, editorBar) {
         button.title = alignment.title;
         button.innerHTML = `<i class="bi ${alignment.icon}"></i>`;
 
+        // Marcar como activa la alineación actual
+        if (alignment.value === currentAlign) {
+            button.classList.add("active");
+        }
+
         // Cambia la alineación
         button.addEventListener("click", function () {
 
             currentAlign = alignment.value;
             element.style.textAlign = currentAlign;
 
+            // Actualizar el botón principal
             updateAlignButton();
 
+            // Obtener todas las opciones de alineación
+            const options = alignPanel.querySelectorAll("button");
+
+            // Eliminar el estado activo de todas las opciones
+            options.forEach(function (option) {
+                option.classList.remove("active");
+            });
+
+            // Marcar como activa la opción seleccionada
+            button.classList.add("active");
+
+            // Cerrar el panel
             alignPanel.classList.remove("show");
         });
 
