@@ -1,33 +1,144 @@
+// // Función para cambiar el tipo de fuente
+// function fontFamilyProperty(element, editorBar) {
+
+//     //Tipo de fuente
+//     const fontFamily = document.createElement("select");
+
+//     // Opciones de fuentes
+//     const fonts = availableFonts;
+
+//     fonts.forEach(function (font) {
+
+//         const option = document.createElement("option");
+//         option.value = font;
+//         option.textContent = font;
+
+//         fontFamily.appendChild(option);
+
+//     });
+
+//     // Fuente actual
+//     fontFamily.value = window.getComputedStyle(element).fontFamily.split(",")[0].replace(/['"]/g, "");
+
+//     fontFamily.title = "Fuente"; // ToolTip
+
+//     // Añade input a bar
+//     editorBar.appendChild(fontFamily);
+
+//     // Cambia tamaño de fuente
+//     fontFamily.addEventListener("change", function () {
+//         element.style.fontFamily = fontFamily.value;
+//     });
+// }
+
 // Función para cambiar el tipo de fuente
 function fontFamilyProperty(element, editorBar) {
 
-    //Tipo de fuente
-    const fontFamily = document.createElement("select");
+    // Contenedor del selector de fuente
+    const fontGroup = document.createElement("div");
+    fontGroup.classList.add("font-family-group");
 
-    // Opciones de fuentes
-    const fonts = availableFonts;
+    // Botón del selector de fuente
+    const fontButton = document.createElement("button");
+    fontButton.type = "button";
+    fontButton.classList.add("font-family-button");
+    fontButton.title = "Fuente";
 
-    fonts.forEach(function (font) {
+    // Obtener la fuente actual
+    const currentFont = window.getComputedStyle(element).fontFamily.split(",")[0].replace(/['"]/g, "");
 
-        const option = document.createElement("option");
-        option.value = font;
-        option.textContent = font;
+    // Mostrar la fuente actual y el icono
+    fontButton.innerHTML = '<span class="font-family-name">' + currentFont + '</span><i class="bi bi-chevron-down"></i>';
 
-        fontFamily.appendChild(option);
+    // Panel de fuentes
+    const fontPanel = document.createElement("div");
+    fontPanel.classList.add("font-family-panel");
 
+    // Buscador de fuentes
+    const fontSearch = document.createElement("input");
+    fontSearch.type = "text";
+    fontSearch.classList.add("font-family-search");
+    fontSearch.placeholder = "Buscar fuente...";
+    fontSearch.autocomplete = "off";
+
+    // Añadir buscador al panel
+    fontPanel.appendChild(fontSearch);
+
+    // Crear opciones de fuentes
+    availableFonts.forEach(function (font) {
+
+        // Botón de la fuente
+        const fontOption = document.createElement("button");
+        fontOption.type = "button";
+        fontOption.classList.add("font-family-option");
+        fontOption.textContent = font;
+
+        // Mostrar cada fuente con su propia tipografía
+        fontOption.style.fontFamily = font;
+
+        // Marcar como activa la fuente actual
+        if (font === currentFont) {
+            fontOption.classList.add("active");
+        }
+
+        // Cambiar la fuente seleccionada
+        fontOption.addEventListener("click", function () {
+
+            // Aplicar la fuente al elemento
+            element.style.fontFamily = font;
+
+            // Actualizar el botón principal
+            fontButton.querySelector(".font-family-name").textContent = font;
+
+            // Obtener todas las opciones de fuentes
+            const options = fontPanel.querySelectorAll(".font-family-option");
+
+            // Eliminar el estado activo de todas las opciones
+            options.forEach(function (option) {
+                option.classList.remove("active");
+            });
+
+            // Marcar como activa la fuente seleccionada
+            fontOption.classList.add("active");
+
+            // Cerrar el panel
+            fontPanel.classList.remove("show");
+        });
+
+        // Añadir la opción al panel
+        fontPanel.appendChild(fontOption);
     });
 
-    // Fuente actual
-    fontFamily.value = window.getComputedStyle(element).fontFamily.split(",")[0].replace(/['"]/g, "");
+    // Filtrar las fuentes mientras se escribe
+    fontSearch.addEventListener("input", function () {
 
-    fontFamily.title = "Fuente"; // ToolTip
+        // Obtener el texto de búsqueda
+        const search = fontSearch.value.toLowerCase().trim();
 
-    // Añade input a bar
-    editorBar.appendChild(fontFamily);
+        // Obtener todas las opciones de fuentes
+        const options = fontPanel.querySelectorAll(".font-family-option");
 
-    // Cambia tamaño de fuente
-    fontFamily.addEventListener("change", function () {
-        element.style.fontFamily = fontFamily.value;
+        // Filtrar las opciones
+        options.forEach(function (option) {
+
+            const fontName = option.textContent.toLowerCase();
+
+            if (fontName.includes(search)) {
+                option.style.display = "";
+            } else {
+                option.style.display = "none";
+            }
+        });
+    });
+
+    // Añadir elementos a la barra de propiedades
+    fontGroup.appendChild(fontButton);
+    fontGroup.appendChild(fontPanel);
+    editorBar.appendChild(fontGroup);
+
+    // Abrir y cerrar el panel de fuentes
+    fontButton.addEventListener("click", function () {
+        togglePropertyPanel(fontPanel, editorBar);
     });
 }
 
