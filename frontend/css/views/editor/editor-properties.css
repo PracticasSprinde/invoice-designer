@@ -103,7 +103,8 @@
 .border-style-button,
 .border-width-button,
 .border-radius-button,
-.text-align-group > button {
+.text-align-button,
+.date-format-button {
     width: clamp(26px, 2.5vw, 32px);
     height: 32px;
     padding: 0;
@@ -125,7 +126,8 @@
 .border-style-button:hover,
 .border-width-button:hover,
 .border-radius-button:hover,
-.text-align-group > button:hover {
+.text-align-button:hover,
+.date-format-button:hover {
     color: var(--color-btn-text);
     background-color: var(--color-gradient-start);
 }
@@ -135,6 +137,62 @@
 .editor-properties button.active:hover {
     color: var(--color-btn-text);
     background-color: var(--color-btn-hover);
+}
+
+/* Estilos comunes de los separadores */
+.color-separator,
+.property-separator {
+    background-color: var(--color-separate-border);
+}
+
+/* Separador horizontal */
+.color-separator {
+    width: 100%;
+    height: 1px;
+}
+
+/* Separador vertical */
+.property-separator {
+    width: 1px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+/* Estilos comunes de las opciones de los paneles */
+.text-align-panel button,
+.transparent-color-button,
+.font-color-custom,
+.border-style-option,
+.border-width-option,
+.border-radius-option,
+.date-format-option {
+    display: flex;
+    align-items: center;
+    border: none;
+    border-radius: 5px;
+    background-color: transparent;
+    color: var(--color-text);
+    cursor: pointer;
+}
+
+/* Tamaño de fuente de las opciones */
+.transparent-color-button,
+.font-color-custom,
+.border-width-option,
+.border-radius-option,
+.date-format-option {
+    font-size: 13px;
+}
+
+/* Hover opciones de los paneles */
+.text-align-panel button:hover,
+.transparent-color-button:hover,
+.font-color-custom:hover,
+.border-style-option:hover,
+.border-width-option:hover,
+.border-radius-option:hover,
+.date-format-option:hover {
+    background-color: var(--color-gradient-soft);
 }
 
 /* Botón selector de imagen */
@@ -157,7 +215,8 @@
 .text-align-group,
 .border-style-group,
 .border-width-group,
-.border-radius-group {
+.border-radius-group,
+.date-format-group {
     position: relative;
     flex-shrink: 0;
 }
@@ -168,7 +227,8 @@
 .font-color-panel,
 .border-style-panel,
 .border-width-panel,
-.border-radius-panel {
+.border-radius-panel,
+.date-format-panel {
     position: absolute;
     top: 40px;
     left: 0;
@@ -187,7 +247,8 @@
 .font-color-panel.show,
 .border-style-panel.show,
 .border-width-panel.show,
-.border-radius-panel.show {
+.border-radius-panel.show,
+.date-format-panel.show {
     display: flex;
 }
 
@@ -201,21 +262,8 @@
 .text-align-panel button {
     width: 32px;
     height: 32px;
-    display: flex;
-    align-items: center;
     justify-content: center;
-    border: none;
-    border-radius: 5px;
-    background-color: transparent;
-    color: var(--color-text);
     font-size: 15px;
-    cursor: pointer;
-}
-
-/* Hover botones de alineación */
-.text-align-panel button:hover {
-    color: var(--color-btn-text);
-    background-color: var(--color-gradient-start);
 }
 
 
@@ -277,21 +325,7 @@
 .font-color-custom {
     width: 100%;
     padding: 4px 2px;
-    border: none;
-    border-radius: 5px;
-    background-color: transparent;
-    color: var(--color-text);
-    font-size: 13px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
     gap: 8px;
-}
-
-/* Hover botones de color */
-.transparent-color-button:hover,
-.font-color-custom:hover {
-    background-color: var(--color-gradient-soft);
 }
 
 /* Estilos comunes de los iconos */
@@ -319,13 +353,6 @@
     align-items: center;
     justify-content: center;
     font-size: 16px;
-}
-
-/* Línea separadora de colores */
-.color-separator {
-    width: 100%;
-    height: 1px;
-    background-color: var(--color-separate-border);
 }
 
 /* Cuadrícula de colores */
@@ -379,11 +406,16 @@
 }
 
 
-/* Iconos de tipo y grosor del borde */
+/* Iconos de las propiedades de borde */
 .border-style-button i,
-.border-width-button i {
+.border-width-button i,
+.border-radius-button i {
     font-size: 20px;
     line-height: 1;
+}
+
+/* Escala del icono del tipo de borde */
+.border-style-button i {
     transform: scaleY(1.3);
 }
 
@@ -393,42 +425,41 @@
 }
 
 
-/* Paneles de tipo y grosor del borde */
+/* Separación de opciones de los paneles */
 .border-style-panel,
-.border-width-panel {
+.border-width-panel,
+.border-radius-panel,
+.date-format-panel {
     gap: 5px;
 }
 
-/* Panel tipo de borde */
+/* Ancho de los paneles desplegables */
 .border-style-panel {
     width: 120px;
 }
 
-/* Panel grosor del borde */
 .border-width-panel {
     width: 145px;
 }
 
-/* Opciones de tipo y grosor del borde */
+.border-radius-panel {
+    width: 110px;
+}
+
+.date-format-panel {
+    width: 180px;
+}
+
+
+
+/* Opciones de tipo y grosor del borde y fecha */
 .border-style-option,
-.border-width-option {
+.border-width-option,
+.date-format-option {
     width: 100%;
     height: 28px;
     padding: 6px 10px;
-    border: none;
-    border-radius: 5px;
-    background-color: transparent;
-    color: var(--color-text);
-    cursor: pointer;
-    display: flex;
-    align-items: center;
     justify-content: center;
-}
-
-/* Hover opciones de borde */
-.border-style-option:hover,
-.border-width-option:hover {
-    background-color: var(--color-gradient-soft);
 }
 
 /* Línea del tipo de borde */
@@ -443,7 +474,6 @@
 /* Opciones de grosor */
 .border-width-option {
     gap: 10px;
-    font-size: 13px;
 }
 
 /* Línea del grosor */
@@ -453,46 +483,14 @@
     border-top-color: var(--color-text);
 }
 
-/* Separador de propiedades */
-.property-separator {
-    width: 1px;
-    height: 24px;
-    flex-shrink: 0;
-    background-color: var(--color-separate-border);
-}
-
-/* Icono del redondeado del borde */
-.border-radius-button i {
-    font-size: 20px;
-    line-height: 1;
-}
-
-/* Panel de redondeado */
-.border-radius-panel {
-    width: 110px;
-    gap: 5px;
-}
 
 /* Opciones de redondeado */
 .border-radius-option {
     width: 100%;
     height: 32px;
     padding: 4px 10px;
-    display: flex;
-    align-items: center;
     justify-content: space-between;
     gap: 10px;
-    border: none;
-    border-radius: 5px;
-    background-color: transparent;
-    color: var(--color-text);
-    font-size: 13px;
-    cursor: pointer;
-}
-
-/* Opción al pasar el ratón */
-.border-radius-option:hover {
-    background-color: var(--color-gradient-soft);
 }
 
 /* Figura del redondeado */
@@ -501,5 +499,22 @@
     height: 24px;
     flex-shrink: 0;
     border: 2px solid var(--color-text);
+}
+
+/* Botón de formato de fecha */
+.date-format-button {
+    width: auto;
+    padding: 0 8px;
+    gap: 5px;
+}
+
+/* Flecha del desplegable */
+.date-format-button .bi-chevron-down {
+    font-size: 10px;
+}
+
+/* Opciones de formato de fecha */
+.date-format-option {
+    white-space: nowrap;
 }
 
