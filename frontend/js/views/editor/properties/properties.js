@@ -10,7 +10,13 @@ function showProperties(element) {
     // Panel de propiedades
     editorBar.innerHTML = "";
 
-    //propiedades separador
+    // Propiedades de la fecha
+    if(element.classList.contains("editor-date")) {
+        dateFormatproperty(element, editorBar);
+        propertySeparator(editorBar);
+    }
+
+    // Propiedades separador
     if (element.classList.contains("editor-divider")) {
         dividerProperties(element, editorBar);
         return;
