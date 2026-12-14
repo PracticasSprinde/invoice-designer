@@ -10,8 +10,20 @@ function showProperties(element) {
     // Panel de propiedades
     editorBar.innerHTML = "";
 
+    // Propiedades titulo
+    if (element.classList.contains("editor-title")) {
+        titleProperties(element, editorBar);
+        return;
+    }
+
+    // Propiedades del logo
+    if (element.classList.contains("editor-logo")) {
+        logoProperties(element, editorBar);
+        return;
+    }
+
     // Propiedades de la fecha
-    if(element.classList.contains("editor-date")) {
+    if (element.classList.contains("editor-date")) {
         dateFormatproperty(element, editorBar);
         propertySeparator(editorBar);
     }
@@ -22,49 +34,17 @@ function showProperties(element) {
         return;
     }
 
-    // Propiedades de texto
-    if (!element.classList.contains("editor-logo")) {
-
-        // Propiedades del texto
-        fontFamilyProperty(element, editorBar);
-        fontSizeProperty(element, editorBar);
-
-        // Propiedades del separador
-        propertySeparator(editorBar);
-
-        // Propiedades de fuente
-        fontBoldProperty(element, editorBar);
-        fontItalicProperty(element, editorBar);
-        fontUnderlineProperty(element, editorBar);
-        textAlignProperty(element, editorBar);
-
-        // Propiedades del separador
-        propertySeparator(editorBar);
-
-        // Propiedades comúnes
-        colorProperty(element, editorBar, "color");
-
-    } else {
-
-        // Propiedades del selector de imagen
-        imageProperty(element, editorBar);
-
-        // Propiedades del separador
-        propertySeparator(editorBar);
+    // Propiedades resumen
+    if (element.classList.contains("editor-summary")) {
+        summaryProperties(element, editorBar);
+        return;
     }
 
-    // Propiedades comúnes
-    colorProperty(element, editorBar, "backgroundColor");
-
-    // Propiedades del separador
-    propertySeparator(editorBar);
-
-    // Propiedades de borde
-    colorProperty(element, editorBar, "borderColor")
-    borderStyleProperty(element, editorBar);
-    borderWidthProperty(element, editorBar);
-    borderRadiusProperty(element, editorBar);
-
+        // Propiedades titulo
+    if (element.classList.contains("editor-notes")) {
+        notesProperties(element, editorBar);
+        return;
+    }
 }
 
 // Añadir separador de propiedades
