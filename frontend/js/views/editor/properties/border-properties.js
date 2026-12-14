@@ -21,6 +21,17 @@ function borderStyleProperty(element, editorBar, property = "borderStyle") {
     // Tipos de borde disponibles
     const borderStyles = ["none", "solid", "dashed", "dotted", "double"];
 
+    // Obtener los estilos actuales del elemento
+    const styles = window.getComputedStyle(element);
+
+    // Obtener el tipo de borde actual
+    let currentStyle = styles[property];
+
+    // Comprobar si el borde es transparente
+    if (styles.borderTopColor === "rgba(0, 0, 0, 0)") {
+        currentStyle = "none";
+    }
+
     // Crear opciones
     borderStyles.forEach(function (style) {
 
@@ -29,6 +40,11 @@ function borderStyleProperty(element, editorBar, property = "borderStyle") {
         borderOption.type = "button";
         borderOption.classList.add("border-style-option");
         borderOption.title = style;
+
+        // Marcar como activo el tipo de borde actual
+        if (style === currentStyle) {
+            borderOption.classList.add("active");
+        }
 
         // Línea borde
         const borderLine = document.createElement("span");
@@ -52,6 +68,11 @@ function borderStyleProperty(element, editorBar, property = "borderStyle") {
                 element.style.borderColor = "transparent";
             } else {
                 element.style[property] = style;
+
+                // Recuperar el color si el borde es transparente
+                if (window.getComputedStyle(element).borderTopColor === "rgba(0, 0, 0, 0)") {
+                    element.style.borderColor = "#000000";
+                }
 
                 // Grosor mínimo para el borde doble
                 if (style === "double") {
@@ -117,6 +138,9 @@ function borderWidthProperty(element, editorBar, property = "borderWidth") {
     // Grosores disponibles
     const borderWidths = [1, 2, 3, 4, 5, 6, 8, 10, 12];
 
+    // Obtener el grosor actual del borde
+    const currentWidth = parseFloat(window.getComputedStyle(element)[property]);
+
     // Crear opciones
     borderWidths.forEach(function (width) {
 
@@ -125,6 +149,11 @@ function borderWidthProperty(element, editorBar, property = "borderWidth") {
         widthOption.type = "button";
         widthOption.classList.add("border-width-option");
         widthOption.title = width + "px";
+
+        // Marcar como activo el grosor actual
+        if (width === currentWidth) {
+            widthOption.classList.add("active");
+        }
 
         // Línea del grosor
         const widthLine = document.createElement("span");
@@ -156,6 +185,17 @@ function borderWidthProperty(element, editorBar, property = "borderWidth") {
 
             // Cambiar el grosor del borde
             element.style[property] = width + "px";
+
+            // Obtener todas las opciones de grosor
+            const options = widthPanel.querySelectorAll(".border-width-option");
+
+            // Eliminar el estado activo de todas las opciones
+            options.forEach(function (option) {
+                option.classList.remove("active");
+            });
+
+            // Marcar como activa la opción seleccionada
+            widthOption.classList.add("active");
 
             // Cerrar el panel
             widthPanel.classList.remove("show");
@@ -199,6 +239,9 @@ function borderRadiusProperty(element, editorBar) {
     // Radius
     const borderRadius = ["0px", "2px", "4px", "6px", "8px", "10px", "15px", "20px", "30px", "50%"];
 
+    // Obtener el redondeado actual del borde
+    const currentRadius = window.getComputedStyle(element).borderRadius;
+
     // Opciones
     borderRadius.forEach(function (radius) {
 
@@ -207,6 +250,11 @@ function borderRadiusProperty(element, editorBar) {
         radiusOption.type = "button";
         radiusOption.classList.add("border-radius-option");
         radiusOption.title = radius;
+
+        // Marcar como activo el redondeado actual
+        if (radius === currentRadius) {
+            radiusOption.classList.add("active");
+        }
 
         // Figura
         const radiusShape = document.createElement("span");
@@ -226,6 +274,17 @@ function borderRadiusProperty(element, editorBar) {
 
             // Cambiar redondeo
             element.style.borderRadius = radius;
+
+            // Obtener todas las opciones de redondeado
+            const options = radiusPanel.querySelectorAll(".border-radius-option");
+
+            // Eliminar el estado activo de todas las opciones
+            options.forEach(function (option) {
+                option.classList.remove("active");
+            });
+
+            // Marcar como activa la opción seleccionada
+            radiusOption.classList.add("active");
 
             //Cerrar el panel
             radiusPanel.classList.remove("show");
