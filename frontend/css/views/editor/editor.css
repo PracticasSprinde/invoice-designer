@@ -58,18 +58,28 @@
     cursor: pointer;
 }
 
-/* boton rehacer, deshacer y eliminar cabecera (hover)*/
+/* Botones de cabecera (hover) */
 .editor-history .btn-undo:hover,
 .editor-history .btn-redo:hover,
 .editor-history .btn-grid:hover,
 .editor-history .btn-color-sheet:hover {
     color: var(--color-btn-text);
-    background-color: var(--color-gradient-start);
+    background-color: var(--color-btn-hover);
+}
+
+/* Botones de cabecera (hover en tema oscuro) */
+[data-theme="dark"] .editor-history .btn-undo:hover,
+[data-theme="dark"] .editor-history .btn-redo:hover,
+[data-theme="dark"] .editor-history .btn-grid:hover,
+[data-theme="dark"] .editor-history .btn-color-sheet:hover {
+    color: var(--color-text);
+    background-color: var(--color-editor-hover);
 }
 
 /* Botón cuadrícula activado */
 .editor-history .btn-grid.active,
-.editor-history .btn-grid.active:hover {
+.editor-history .btn-grid.active:hover,
+[data-theme="dark"] .editor-history .btn-grid.active:hover {
     color: var(--color-btn-text);
     background-color: var(--color-btn-hover);
 }
