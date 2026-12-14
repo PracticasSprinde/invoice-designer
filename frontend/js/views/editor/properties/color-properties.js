@@ -1,3 +1,4 @@
+// Función para cambiar el color en la barra de propiedades
 function colorProperty(element, editorBar, property, existingButton = null) {
 
     // Contenedor del color
