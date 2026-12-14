@@ -4,6 +4,7 @@ function addDate() {
     addElement("btn-date", "editor-date", "", getDate);
 }
 
+//Función para obtener la fecha
 function getDate(element) {
 
     // Guardar fecha
