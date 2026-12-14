@@ -244,5 +244,12 @@
     font-size: 1.1em;
 }
 
+/* Heredar la fuente del elemento resumen */
+.summary-table,
+.summary-table tr,
+.summary-table td {
+    font-family: inherit;
+}
+
 
 
