@@ -93,6 +93,7 @@
 
 /* Botones de propiedades */
 .editor-properties > button,
+.font-family-button,
 .font-color-button,
 .border-style-button,
 .border-width-button,
@@ -168,6 +169,7 @@
 }
 
 /* Estilos comunes de las opciones de los paneles */
+.font-family-option,
 .text-align-panel button,
 .transparent-color-button,
 .font-color-custom,
@@ -194,6 +196,7 @@
 }
 
 /* Hover opciones de los paneles */
+.font-family-option:hover,
 .text-align-panel button:hover,
 .transparent-color-button:hover,
 .font-color-custom:hover,
@@ -205,6 +208,7 @@
 }
 
 /* Hover opciones de los paneles en tema oscuro */
+[data-theme="dark"] .font-family-option:hover,
 [data-theme="dark"] .text-align-panel button:hover,
 [data-theme="dark"] .transparent-color-button:hover,
 [data-theme="dark"] .font-color-custom:hover,
@@ -232,6 +236,7 @@
 
 
 /* Grupos de propiedades */
+.font-family-group,
 .font-color-group,
 .text-align-group,
 .border-style-group,
@@ -244,6 +249,7 @@
 
 
 /* Estilos comunes de los paneles desplegables */
+.font-family-panel,
 .text-align-panel,
 .font-color-panel,
 .border-style-panel,
@@ -264,6 +270,7 @@
 }
 
 /* Mostrar paneles desplegables */
+.font-family-panel.show,
 .text-align-panel.show,
 .font-color-panel.show,
 .border-style-panel.show,
@@ -271,6 +278,62 @@
 .border-radius-panel.show,
 .date-format-panel.show {
     display: flex;
+}
+
+/* Botón selector de fuente */
+.font-family-button {
+    width: clamp(80px, 10vw, 150px);
+    padding: 0 10px;
+    justify-content: space-between;
+    gap: 8px;
+    border: 1px solid var(--color-primary-hover);
+    background-color: var(--color-card);
+    font-size: 13px;
+}
+
+/* Nombre de la fuente */
+.font-family-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    text-align: left;
+}
+
+/* Flecha del selector de fuente */
+.font-family-button .bi-chevron-down {
+    font-size: 10px;
+    flex-shrink: 0;
+}
+
+/* Panel de fuentes */
+.font-family-panel {
+    width: 200px;
+    max-height: 250px;
+    overflow-y: auto;
+    gap: 3px;
+}
+
+/* Buscador de fuentes */
+.font-family-panel .font-family-search {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    background-color: var(--color-card);
+    z-index: 1;
+}
+
+/* Opciones de fuentes */
+.font-family-option {
+    width: 100%;
+    min-height: 30px;
+    flex-shrink: 0;
+    padding: 6px 10px;
+    font-size: 14px;
+    text-align: left;
 }
 
 
