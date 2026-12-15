@@ -51,7 +51,8 @@
 .border-width-button,
 .border-radius-button,
 .text-align-button,
-.date-format-button {
+.date-format-button,
+.table-borders-button {
     width: clamp(26px, 2.5vw, 32px);
     height: 32px;
     padding: 0;
@@ -75,7 +76,8 @@
 .border-width-button:hover,
 .border-radius-button:hover,
 .text-align-button:hover,
-.date-format-button:hover {
+.date-format-button:hover,
+.table-borders-button {
     color: var(--color-btn-text);
     background-color: var(--color-btn-hover);
 }
@@ -88,7 +90,8 @@
 [data-theme="dark"] .border-width-button:hover,
 [data-theme="dark"] .border-radius-button:hover,
 [data-theme="dark"] .text-align-button:hover,
-[data-theme="dark"] .date-format-button:hover {
+[data-theme="dark"] .date-format-button:hover,
+[data-theme="dark"] .table-borders-button:hover {
     color: var(--color-text);
     background-color: var(--color-editor-hover);
 }
@@ -128,7 +131,8 @@
 .border-style-option,
 .border-width-option,
 .border-radius-option,
-.date-format-option {
+.date-format-option,
+.table-borders-option {
     display: flex;
     align-items: center;
     border: none;
@@ -155,7 +159,8 @@
 .border-style-option:hover,
 .border-width-option:hover,
 .border-radius-option:hover,
-.date-format-option:hover {
+.date-format-option:hover,
+.table-borders-option:hover {
     background-color: var(--color-gradient-soft);
 }
 
@@ -167,7 +172,8 @@
 [data-theme="dark"] .border-style-option:hover,
 [data-theme="dark"] .border-width-option:hover,
 [data-theme="dark"] .border-radius-option:hover,
-[data-theme="dark"] .date-format-option:hover {
+[data-theme="dark"] .date-format-option:hover,
+[data-theme="dark"] .table-borders-option:hover {
     color: var(--color-text);
     background-color: var(--color-editor-hover);
 }
@@ -179,7 +185,8 @@
 .border-style-group,
 .border-width-group,
 .border-radius-group,
-.date-format-group {
+.date-format-group,
+.table-borders-group {
     position: relative;
     flex-shrink: 0;
 }
@@ -191,7 +198,8 @@
 .border-style-panel,
 .border-width-panel,
 .border-radius-panel,
-.date-format-panel {
+.date-format-panel,
+.table-borders-panel {
     position: absolute;
     top: 40px;
     left: 0;
@@ -212,7 +220,8 @@
 .border-style-panel.show,
 .border-width-panel.show,
 .border-radius-panel.show,
-.date-format-panel.show {
+.date-format-panel.show,
+.table-borders-panel.show {
     display: flex;
 }
 
