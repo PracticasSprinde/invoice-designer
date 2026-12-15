@@ -36,7 +36,7 @@ function createSummary(element) {
     ];
 
     // Recorrer array para crear las filas
-    summaryData.forEach(function(item) {
+    summaryData.forEach(function (item) {
 
         // Crear fila
         const row = document.createElement("tr");
@@ -55,6 +55,15 @@ function createSummary(element) {
         row.appendChild(labelCell);
         row.appendChild(amountCell);
         table.appendChild(row);
+
+        // Establecer distribución inicial de bordes
+        element.dataset.tableBorders = "horizontal";
+
+        // Aplicar bordes iniciales
+        applyTableBorders(element, element.dataset.tableBorders);
+
+        // Selector de celdas
+        selectTableCells(element);
 
     });
 
@@ -80,10 +89,13 @@ function summaryProperties(element, editorBar) {
     // Propiedades de colors
     colorProperty(element, editorBar, "color");
     colorProperty(element, editorBar, "backgroundColor");
+    colorProperty(element, editorBar, "--table-border-color");
 
     // Propiedades del separador
     propertySeparator(editorBar);
 
     // Propiedades de borde
     tableBordersProperty(element, editorBar);
+    borderWidthProperty(element, editorBar, "--table-border-width");
+    borderStyleProperty(element, editorBar, "--table-border-style");
 }
