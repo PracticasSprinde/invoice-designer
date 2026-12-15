@@ -18,10 +18,6 @@
 /* cabecera editor */
 .editor-header {
     position: relative;
-    left: 0;
-    right: 0;
-    background-color: transparent;
-    border-radius: 0;
     padding: 10px 20px;
     z-index: 20;
 }
@@ -141,7 +137,7 @@
     background-color: var(--color-btn-hover);
     cursor: pointer;
     flex-shrink: 0;
-    white-space: nowrap
+    white-space: nowrap;
 }
 
 /* Botón guardar cabecera editor (hover) */
@@ -175,7 +171,6 @@
     flex-direction: column;
     gap: 15px;
     align-items: center;
-    align-self: flex-start;
     border: 1px solid var(--color-separate-border);
     background-color: transparent;
 }
@@ -211,7 +206,6 @@
 
 /* zona de trabajo */
 .editor-workspace {
-    align-self: stretch;
     flex: 1;
     display: flex;
     flex-direction: column;
@@ -277,7 +271,6 @@
 /* Botón añadir página en tema oscuro */
 [data-theme="dark"] .btn-add-page {
     border-color: var(--color-text-muted);
-    color: var(--color-text);
 }
 
 /* Botón añadir hoja (hover) */
@@ -287,7 +280,6 @@
 
 /*  Botón añadir hoja (hover) tema oscuro */
 [data-theme="dark"] .btn-add-page:hover {
-    background-color: var(--color-gradient-start);
     color: var(--color-btn-text);
 }
 
@@ -301,7 +293,6 @@
 
     /* Botón guardar */
     .editor-controls .btn-save-template {
-        flex-shrink: 0;
         justify-content: center;
         width: 40px;
         height: 40px;
@@ -318,11 +309,6 @@
     /* Ocultar texto de los botones */
     .element-button span {
         display: none;
-    }
-
-    /* Botones de elementos */
-    .element-button {
-        padding: 10px;
     }
 
     /* Iconos de los elementos */
