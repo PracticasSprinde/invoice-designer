@@ -1,0 +1,13 @@
+/* Botón selector de imagen */
+.editor-properties > .image-property-button {
+    width: auto;
+    padding: 0 10px;
+    gap: 8px;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+/* Icono del selector de imagen */
+.image-property-button i {
+    font-size: 18px;
+}
