@@ -205,6 +205,9 @@ function applyTableBorders(element, value) {
     // Estilo de los bordes definido en CSS
     const border = "var(--table-border-width) var(--table-border-style) var(--table-border-color)";
 
+    // Borde invisible para mantener las dimensiones
+    const hiddenBorder = "var(--table-border-width) solid transparent";
+
     // Recorrer filas
     rows.forEach(function (row, rowIndex) {
 
@@ -264,10 +267,10 @@ function applyTableBorders(element, value) {
             const distribution = distributions[value];
 
             // Aplicar bordes correspondientes
-            cell.style.borderTop = distribution.top ? border : "none";
-            cell.style.borderBottom = distribution.bottom ? border : "none";
-            cell.style.borderLeft = distribution.left ? border : "none";
-            cell.style.borderRight = distribution.right ? border : "none";
+            cell.style.borderTop = distribution.top ? border : hiddenBorder;
+            cell.style.borderBottom = distribution.bottom ? border : hiddenBorder;
+            cell.style.borderLeft = distribution.left ? border : hiddenBorder;
+            cell.style.borderRight = distribution.right ? border : hiddenBorder;
 
         });
 
