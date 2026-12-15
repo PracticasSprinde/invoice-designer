@@ -85,11 +85,5 @@ function summaryProperties(element, editorBar) {
     propertySeparator(editorBar);
 
     // Propiedades de borde
-    colorProperty(element, editorBar, "borderColor")
-    borderStyleProperty(element, editorBar);
-    borderWidthProperty(element, editorBar);
-    borderRadiusProperty(element, editorBar);
-
-
-
+    tableBordersProperty(element, editorBar);
 }
