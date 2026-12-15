@@ -2,6 +2,9 @@
 .summary-table {
     width: 100%;
     border-collapse: collapse;
+    --table-border-width: 1px;
+    --table-border-style: solid;
+    --table-border-color: var(--color-text-muted);
 }
 
 /* celdas */ 
