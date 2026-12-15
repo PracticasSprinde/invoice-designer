@@ -1,0 +1,20 @@
+.date-format-panel {
+    width: 180px;
+}
+
+/* Botón de formato de fecha */
+.date-format-button {
+    width: auto;
+    padding: 0 8px;
+    gap: 5px;
+}
+
+/* Flecha del desplegable */
+.date-format-button .bi-chevron-down {
+    font-size: 10px;
+}
+
+/* Opciones de formato de fecha */
+.date-format-option {
+    white-space: nowrap;
+}
