@@ -58,6 +58,7 @@ function addElement(buttonId, elementClass, text, callback = null) {
     });
 }
 
+
 // Elemento seleccionado de la hoja
 function selectedElement(element) {
 
@@ -87,6 +88,7 @@ function selectedElement(element) {
     showProperties(element);
 }
 
+
 // Función para deseleccionar los elementos
 function deselectElement() {
 
@@ -103,11 +105,18 @@ function deselectElement() {
         }
     });
 
+     // Obtener las celdas seleccionadas
+    const cells = document.querySelectorAll(".cell-selected");
+
+    // Eliminar la selección de las celdas
+    cells.forEach(function (cell) {
+        cell.classList.remove("cell-selected");
+    });
+
     // Ocultar la barra de propiedades
     const editorBar = document.getElementById("editor-bar");
     editorBar.style.visibility = "hidden";
 }
-
 
 
 // Eliminar elemento seleccionado con Suprimir
@@ -142,6 +151,7 @@ document.addEventListener("keydown", function (event) {
     }
 });
 
+
 // Mover elemento
 function moveElement(element) {
 
@@ -153,6 +163,11 @@ function moveElement(element) {
 
         // Evitar mover el elemento mientras se edita
         if (element.isContentEditable) {
+            return;
+        }
+
+        // Evitar mover la tabla al seleccionar celdas
+        if (e.target.closest("td, th")) {
             return;
         }
 
@@ -221,6 +236,7 @@ function moveElement(element) {
 
 }
 
+
 // Función para crear las guías
 function guideSheet(invoiceSheet, orientation, position) {
 
@@ -241,6 +257,7 @@ function guideSheet(invoiceSheet, orientation, position) {
     invoiceSheet.appendChild(guide);
 }
 
+
 // Función para eliminar las guías
 function removeGuide(invoiceSheet) {
 
@@ -252,6 +269,7 @@ function removeGuide(invoiceSheet) {
         guide.remove();
     })
 }
+
 
 // Función para detectar proximidad en guia lateral de hoja
 function marginGuide(invoceSheet, element, newLeft, newTop) {
@@ -304,6 +322,7 @@ function marginGuide(invoceSheet, element, newLeft, newTop) {
     }
 }
 
+
 // Función para detectar proximidad en guia central de hoja
 function centerGuide(invoiceSheet, element, newLeft, newTop) {
 
@@ -336,6 +355,7 @@ function centerGuide(invoiceSheet, element, newLeft, newTop) {
     }
 
 }
+
 
 // Función para alinear elementos 
 function elementGuide(invoiceSheet, element, newLeft, newTop) {
