@@ -49,6 +49,9 @@
 
     /* Separación de filas */
     --color-separate-border: color-mix(in srgb, var(--color-btn-hover) 35%, var(--color-card));
+
+    /* Color guias */
+    --color-alignment-guide: #ff0000;
 }
 
 

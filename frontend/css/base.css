@@ -42,6 +42,9 @@
     /* Línea separación */
     --color-separate-border: color-mix(in srgb, var(--color-btn-hover) 40%, var(--color-primary-hover));
 
+    /* Color guias */
+    --color-alignment-guide: #ff0000;
+
     /* tipo de fuente de la app */
     --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
