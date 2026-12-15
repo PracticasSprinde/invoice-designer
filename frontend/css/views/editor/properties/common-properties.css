@@ -1,0 +1,235 @@
+/* Panel propiedades */
+.editor-properties {
+    width: fit-content;
+    max-width: 100%;
+    height: 40px;
+    min-height: 40px;
+    flex-shrink: 0;
+    padding: 6px;
+    margin-top: 8px;
+    border-radius: 8px;
+    display: flex;
+    visibility: hidden;
+    align-items: center;
+    gap: clamp(3px, 0.7vw, 10px);
+    justify-content: center;
+    background-color: var(--color-card);
+    border: 1px solid var(--color-separate-border);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+/* Campos de propiedades */
+.editor-properties input,
+.editor-properties select {
+    padding: 6px 10px;
+    border: 1px solid var(--color-primary-hover);
+    border-radius: 6px;
+    background-color: var(--color-card);
+    color: var(--color-text);
+    font-size: 13px;
+    outline: none;
+}
+
+/* Selector de familia de fuente */
+.editor-properties > select {
+    width: clamp(80px, 10vw, 150px);
+    min-width: 0;
+}
+
+/* Campos de propiedades al seleccionarlos */
+.editor-properties input:focus,
+.editor-properties select:focus {
+    border-color: var(--color-input-focus);
+    box-shadow: 0 0 0 2px var(--color-input-shadow);
+}
+
+/* Botones de propiedades */
+.editor-properties > button,
+.font-family-button,
+.font-color-button,
+.border-style-button,
+.border-width-button,
+.border-radius-button,
+.text-align-button,
+.date-format-button {
+    width: clamp(26px, 2.5vw, 32px);
+    height: 32px;
+    padding: 0;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background-color: transparent;
+    color: var(--color-text);
+    font-size: 15px;
+    cursor: pointer;
+}
+
+/* Hover botones de propiedades */
+.font-size-group button:hover,
+.editor-properties > button:hover,
+.font-color-button:hover,
+.border-style-button:hover,
+.border-width-button:hover,
+.border-radius-button:hover,
+.text-align-button:hover,
+.date-format-button:hover {
+    color: var(--color-btn-text);
+    background-color: var(--color-btn-hover);
+}
+
+/* Hover botones de propiedades en tema oscuro */
+[data-theme="dark"] .font-size-group button:hover,
+[data-theme="dark"] .editor-properties > button:hover,
+[data-theme="dark"] .font-color-button:hover,
+[data-theme="dark"] .border-style-button:hover,
+[data-theme="dark"] .border-width-button:hover,
+[data-theme="dark"] .border-radius-button:hover,
+[data-theme="dark"] .text-align-button:hover,
+[data-theme="dark"] .date-format-button:hover {
+    color: var(--color-text);
+    background-color: var(--color-editor-hover);
+}
+
+/* Botones activos */
+.editor-properties button.active,
+.editor-properties button.active:hover,
+[data-theme="dark"] .editor-properties button.active:hover {
+    color: var(--color-btn-text);
+    background-color: var(--color-btn-hover);
+}
+
+/* Estilos comunes de los separadores */
+.color-separator,
+.property-separator {
+    background-color: var(--color-separate-border);
+}
+
+/* Separador horizontal */
+.color-separator {
+    width: 100%;
+    height: 1px;
+}
+
+/* Separador vertical */
+.property-separator {
+    width: 1px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+/* Estilos comunes de las opciones de los paneles */
+.font-family-option,
+.text-align-panel button,
+.transparent-color-button,
+.font-color-custom,
+.border-style-option,
+.border-width-option,
+.border-radius-option,
+.date-format-option {
+    display: flex;
+    align-items: center;
+    border: none;
+    border-radius: 5px;
+    background-color: transparent;
+    color: var(--color-text);
+    cursor: pointer;
+}
+
+/* Tamaño de fuente de las opciones */
+.transparent-color-button,
+.font-color-custom,
+.border-width-option,
+.border-radius-option,
+.date-format-option {
+    font-size: 13px;
+}
+
+/* Hover opciones de los paneles */
+.font-family-option:hover,
+.text-align-panel button:hover,
+.transparent-color-button:hover,
+.font-color-custom:hover,
+.border-style-option:hover,
+.border-width-option:hover,
+.border-radius-option:hover,
+.date-format-option:hover {
+    background-color: var(--color-gradient-soft);
+}
+
+/* Hover opciones de los paneles en tema oscuro */
+[data-theme="dark"] .font-family-option:hover,
+[data-theme="dark"] .text-align-panel button:hover,
+[data-theme="dark"] .transparent-color-button:hover,
+[data-theme="dark"] .font-color-custom:hover,
+[data-theme="dark"] .border-style-option:hover,
+[data-theme="dark"] .border-width-option:hover,
+[data-theme="dark"] .border-radius-option:hover,
+[data-theme="dark"] .date-format-option:hover {
+    color: var(--color-text);
+    background-color: var(--color-editor-hover);
+}
+
+/* Grupos de propiedades */
+.font-family-group,
+.font-color-group,
+.text-align-group,
+.border-style-group,
+.border-width-group,
+.border-radius-group,
+.date-format-group {
+    position: relative;
+    flex-shrink: 0;
+}
+
+/* Estilos comunes de los paneles desplegables */
+.font-family-panel,
+.text-align-panel,
+.font-color-panel,
+.border-style-panel,
+.border-width-panel,
+.border-radius-panel,
+.date-format-panel {
+    position: absolute;
+    top: 40px;
+    left: 0;
+    display: none;
+    flex-direction: column;
+    padding: 6px;
+    border: 1px solid var(--color-separate-border);
+    border-radius: 8px;
+    background-color: var(--color-card);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 100;
+}
+
+/* Mostrar paneles desplegables */
+.font-family-panel.show,
+.text-align-panel.show,
+.font-color-panel.show,
+.border-style-panel.show,
+.border-width-panel.show,
+.border-radius-panel.show,
+.date-format-panel.show {
+    display: flex;
+}
+
+/* Separación de opciones de los paneles */
+.border-style-panel,
+.border-width-panel,
+.border-radius-panel,
+.date-format-panel {
+    gap: 5px;
+}
+
+/* Opciones de tipo y grosor del borde y fecha */
+.border-style-option,
+.border-width-option,
+.date-format-option {
+    width: 100%;
+    height: 28px;
+    padding: 6px 10px;
+    justify-content: center;
+}
