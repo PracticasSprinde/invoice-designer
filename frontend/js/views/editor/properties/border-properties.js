@@ -1,6 +1,12 @@
 // Función para cambiar el tipo de borde
 function borderStyleProperty(element, editorBar, property = "borderStyle") {
 
+    // Comprobar si es una variable CSS personalizada
+    const isCustomProperty = property.startsWith("--");
+
+    // Obtiene tabla si es una variable css
+    const targetElement = isCustomProperty ? element.querySelector("table") : element;
+
     // Contenedor del tipo de borde
     const borderGroup = document.createElement("div");
     borderGroup.classList.add("border-style-group");
@@ -19,16 +25,20 @@ function borderStyleProperty(element, editorBar, property = "borderStyle") {
     borderPanel.classList.add("border-style-panel");
 
     // Tipos de borde disponibles
-    const borderStyles = ["none", "solid", "dashed", "dotted", "double"];
+    const borderStyles = isCustomProperty
+        ? ["solid", "dashed", "dotted", "double"]
+        : ["none", "solid", "dashed", "dotted", "double"];
 
     // Obtener los estilos actuales del elemento
-    const styles = window.getComputedStyle(element);
+    const styles = window.getComputedStyle(targetElement);
 
     // Obtener el tipo de borde actual
-    let currentStyle = styles[property];
+    let currentStyle = isCustomProperty
+        ? styles.getPropertyValue(property).trim()
+        : styles[property];
 
     // Comprobar si el borde es transparente
-    if (styles.borderTopColor === "rgba(0, 0, 0, 0)") {
+    if (!isCustomProperty && styles.borderTopColor === "rgba(0, 0, 0, 0)") {
         currentStyle = "none";
     }
 
@@ -63,33 +73,46 @@ function borderStyleProperty(element, editorBar, property = "borderStyle") {
         borderOption.addEventListener("click", function () {
 
             // Cambiar el tipo de borde del elemento
-            if (style === "none") {
-                element.style[property] = "solid";
-                element.style.borderColor = "transparent";
+            if (isCustomProperty) {
+
+                targetElement.style.setProperty(property, style);
+
+            } else if (style === "none") {
+
+                targetElement.style[property] = "solid";
+                targetElement.style.borderColor = "transparent";
+
             } else {
-                element.style[property] = style;
+                targetElement.style[property] = style;
 
                 // Recuperar el color si el borde es transparente
-                if (window.getComputedStyle(element).borderTopColor === "rgba(0, 0, 0, 0)") {
-                    element.style.borderColor = "#000000";
+                if (window.getComputedStyle(targetElement).borderTopColor === "rgba(0, 0, 0, 0)") {
+                    targetElement.style.borderColor = "#000000";
                 }
+            }
 
-                // Grosor mínimo para el borde doble
-                if (style === "double") {
+            // Grosor mínimo para el borde doble
+            if (style === "double") {
 
-                    // Obtener la propiedad del grosor
-                    const widthProperty = property === "borderTopStyle"
-                        ? "borderTopWidth"
-                        : "borderWidth";
+                // Obtener la propiedad del grosor
+                const widthProperty = isCustomProperty 
+                    ? "--table-border-width"
+                    : property === "borderTopStyle"
+                    ? "borderTopWidth"
+                    : "borderWidth";
 
-                    // Obtener el grosor actual
-                    const currentWidth = parseFloat(window.getComputedStyle(element)[widthProperty]);
+                // Obtener el grosor actual
+                const currentWidth = isCustomProperty 
+                ? parseFloat(window.getComputedStyle(targetElement).getPropertyValue(widthProperty).trim()) 
+                : parseFloat(window.getComputedStyle(targetElement)[widthProperty]);
 
-                    // Ajustar el grosor únicamente si es inferior a 3px
-                    if (currentWidth < 3) {
-                        element.style[widthProperty] = "3px";
-                    }
-                }
+                // Ajustar el grosor únicamente si es inferior a 3px
+                if (currentWidth < 3) {
+                    if(isCustomProperty) {
+                        targetElement.style.setProperty(widthProperty, "3px");
+                    } else {
+                        targetElement.style[widthProperty] = "3px";
+                }}   
             }
 
             // Cerrar el panel
