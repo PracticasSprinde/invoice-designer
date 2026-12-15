@@ -2,7 +2,7 @@
 function tableBordersProperty(element, editorBar) {
 
     // Obtiene valor del elemento seleccionado
-    const currentBorders = element.dataset.tableBorders || "horizontal";
+    const currentBorders = element.dataset.tableBorders || "outer";
 
     // Crear grupo de botones
     const bordersGroup = document.createElement("div");
@@ -55,15 +55,18 @@ function tableBordersProperty(element, editorBar) {
         button.innerHTML = createBorderIcon(item.value);
 
         // Aplicar botón activo si el valor y el boton actual son iguales
-        if(item.value === currentBorders) {
+        if (item.value === currentBorders) {
             button.classList.add("active");
         }
 
         // Evento del botón
-        button.addEventListener("click", function(){
+        button.addEventListener("click", function () {
 
             // Actualizar icono
             bordersButton.innerHTML = createBorderIcon(item.value);
+
+            // Aplicar borde a tabla
+            applyTableBorders(element, item.value);
 
             // Cerrar panel al seleccionar opcion
             bordersPanel.classList.remove("show");
@@ -72,8 +75,8 @@ function tableBordersProperty(element, editorBar) {
             const options = bordersPanel.querySelectorAll(".table-borders-option");
 
             // Eliminar estado activo de los botones
-            options.forEach(function(item) {
-                item.classList.remove("active");
+            options.forEach(function (option) {
+                option.classList.remove("active");
 
             });
 
@@ -191,3 +194,90 @@ function createBorderIcon(value) {
 }
 
 // Función para aplicar los bordes
+function applyTableBorders(element, value) {
+
+    // Obtener etiqueta table de element
+    const table = element.querySelector("table");
+
+    // Obtener filas de tabla
+    const rows = table.querySelectorAll("tr");
+
+    // Recorrer filas
+    rows.forEach(function (row, rowIndex) {
+
+        // obtener celdas de la fila
+        const cells = row.querySelectorAll("td", "th");
+
+        // Recorrer celdas
+        cells.forEach(function (cell, cellIndex) {
+
+            // obtener posiciones de celdas
+            const isFirstRow = rowIndex === 0;
+            const isLastRow = rowIndex === rows.length - 1;
+            const isFirstCell = cellIndex === 0;
+            const isLastCell = cellIndex === cells.length - 1;
+
+            // Limpiar bordes existentes
+            cell.style.border = "none";
+
+            if (value === "all") {
+                cell.style.border = "1px solid black";
+
+            } else if (value === "outer") {
+
+                // Aplicar borde superior a la primera fila
+                if (isFirstRow) {
+                    cell.style.borderTop = "1px solid black";
+                }
+
+                // Aplicar borde inferior a todas las celdas
+                if (isLastRow) {
+                    cell.style.borderBottom = "1px solid black";
+                }
+
+                // Aplicar borde izquierdo a la primera fila
+                if (isFirstCell) {
+                    cell.style.borderLeft = "1px solid black";
+                }
+
+                // Aplicar borde derecho a todas las celdas
+                if (isLastCell) {
+                    cell.style.borderRight = "1px solid black";
+                }
+
+            } else if (value === "inner") {
+
+                // Aplicar borde inferior a todas las celdas
+                if (!isLastRow) {
+                    cell.style.borderBottom = "1px solid black";
+                }
+
+                // Aplicar borde derecho a todas las celdas
+                if (!isLastCell) {
+                    cell.style.borderRight = "1px solid black";
+                }
+
+            } else if (value === "horizontal") {
+
+                // Aplicar borde inferior a todas las celdas
+                cell.style.borderBottom = "1px solid black";
+
+                // Aplicar borde superior a la primera fila
+                if (isFirstRow) {
+                    cell.style.borderTop = "1px solid black";
+                }
+            } else if (value === "vertical") {
+
+                // Aplicar borde derecho a todas las celdas
+                cell.style.borderRight = "1px solid black";
+
+                // Aplicar borde izquierdo a la primera fila
+                if (isFirstCell) {
+                    cell.style.borderLeft = "1px solid black";
+                }
+            }
+
+        });
+
+    });
+}
