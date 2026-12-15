@@ -1,6 +1,9 @@
 // Función para aplicar bordes a la tabla
 function tableBordersProperty(element, editorBar) {
 
+    // Obtiene valor del elemento seleccionado
+    const currentBorders = element.dataset.tableBorders || "horizontal";
+
     // Crear grupo de botones
     const bordersGroup = document.createElement("div");
 
@@ -11,7 +14,7 @@ function tableBordersProperty(element, editorBar) {
     const bordersButton = document.createElement("button");
     bordersButton.type = "button";
     bordersButton.classList.add("table-borders-button");
-    bordersButton.innerHTML = createBorderIcon("outer");
+    bordersButton.innerHTML = createBorderIcon(currentBorders);
     bordersButton.title = "Bordes de tabla";
 
     // Crear panel
@@ -50,6 +53,37 @@ function tableBordersProperty(element, editorBar) {
         button.classList.add("table-borders-option");
         button.title = item.title;
         button.innerHTML = createBorderIcon(item.value);
+
+        // Aplicar botón activo si el valor y el boton actual son iguales
+        if(item.value === currentBorders) {
+            button.classList.add("active");
+        }
+
+        // Evento del botón
+        button.addEventListener("click", function(){
+
+            // Actualizar icono
+            bordersButton.innerHTML = createBorderIcon(item.value);
+
+            // Cerrar panel al seleccionar opcion
+            bordersPanel.classList.remove("show");
+
+            // obtener todos los botones
+            const options = bordersPanel.querySelectorAll(".table-borders-option");
+
+            // Eliminar estado activo de los botones
+            options.forEach(function(item) {
+                item.classList.remove("active");
+
+            });
+
+            // Aplicar estado activo al boton pulsado
+            button.classList.add("active");
+
+            // Guardao de distribución de cada tabla
+            element.dataset.tableBorders = item.value;
+
+        });
 
         // Añadir botones al panel
         bordersPanel.appendChild(button);
@@ -138,9 +172,9 @@ function createBorderIcon(value) {
         svg += `<line x1="${line.x1}" 
             y1="${line.y1}" 
             x2="${line.x2}" 
-            y2="${line.y2}" s
-            troke="currentColor" s
-            troke-width="${strokeWidth}" 
+            y2="${line.y2}" 
+            stroke="currentColor" 
+            stroke-width="${strokeWidth}" 
             stroke-opacity="${strokeOpacity}" 
             stroke-dasharray="${strokeDasharray}"
         />`;
@@ -155,3 +189,5 @@ function createBorderIcon(value) {
 
 
 }
+
+// Función para aplicar los bordes
