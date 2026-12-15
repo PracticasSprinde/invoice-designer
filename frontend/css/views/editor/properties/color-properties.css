@@ -1,0 +1,137 @@
+/* Botón color de fuente */
+.font-color-button {
+    flex-direction: column;
+    gap: 2px;
+}
+
+/* Letra A */
+.font-color-button span:first-child {
+    font-size: 16px;
+    font-weight: bold;
+    line-height: 16px;
+}
+
+/* Barra de color */
+.font-color-line {
+    width: 18px;
+    height: 3px;
+    border-radius: 2px;
+}
+
+/* Indicador de color transparente */
+.font-color-line.is-transparent {
+    background: repeating-conic-gradient(
+        #cccccc 0% 25%,
+        #ffffff 0% 50%
+    ) 0 0 / 4px 4px;
+}
+
+/* Ocultar input de color */
+.font-color-group input[type="color"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
+
+/* Panel de colores */
+.font-color-panel {
+    width: 290px;
+    padding: 6px 12px 12px;
+    gap: 10px;
+}
+
+/* Título del panel */
+.font-color-panel p {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 12px;
+}
+
+/* Botones de color transparente y personalizado */
+.transparent-color-button,
+.font-color-custom {
+    width: 100%;
+    padding: 4px 2px;
+    gap: 8px;
+}
+
+/* Estilos comunes de los iconos */
+.transparent-color-icon,
+.custom-color-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    border-radius: 50%;
+}
+
+/* Icono de color transparente */
+.transparent-color-icon {
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    background: repeating-conic-gradient(
+        #cccccc 0% 25%,
+        #ffffff 0% 50%
+    ) 0 0 / 8px 8px;
+}
+
+/* Icono de color personalizado */
+.custom-color-icon {
+    border: 1px solid var(--color-text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+}
+
+/* Cuadrícula de colores */
+.font-color-grid {
+    display: grid;
+    justify-content: center;
+    justify-items: center;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 3px;
+}
+
+/* Botones de colores */
+.font-color-option {
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+/* Hover botones de colores */
+.font-color-option:hover {
+    outline: 2px solid var(--color-text-muted);
+    outline-offset: 2px;
+}
+
+/* Color seleccionado */
+.font-color-option.selected-color {
+    position: relative;
+}
+
+/* Marca de verificación del color seleccionado */
+.font-color-option.selected-color::after {
+    content: "\F633";
+    font-family: "bootstrap-icons";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 14px;
+    color: white;
+    mix-blend-mode: difference;
+}
+
+/* Opción transparente seleccionada */
+.transparent-color-button.selected-color::after {
+    content: "\F633";
+    font-family: "bootstrap-icons";
+    margin-left: auto;
+}
