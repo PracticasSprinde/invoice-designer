@@ -11,7 +11,7 @@ function tableBordersProperty(element, editorBar) {
     const bordersButton = document.createElement("button");
     bordersButton.type = "button";
     bordersButton.classList.add("table-borders-button");
-    bordersButton.innerHTML=`<i class="bi bi-border-outer"></i>`
+    bordersButton.innerHTML = createBorderIcon("outer");
     bordersButton.title = "Bordes de tabla";
 
     // Crear panel
@@ -22,41 +22,35 @@ function tableBordersProperty(element, editorBar) {
     const borders = [
         {
             value: "all",
-            icon: "bi-border-all",
             title: "Todos los bordes"
         }, {
             value: "outer",
-            icon: "bi-border-outer",
             title: "Bordes exteriores"
         }, {
             value: "inner",
-            icon: "bi-border-inner",
             title: "Bordes interiores"
         }, {
-            value:"horizontal",
-            icon: "bi-border-width",
+            value: "horizontal",
             title: "Bordes horizontales"
         }, {
             value: "vertical",
-            icon: "bi-border-middle",
             title: "Bordes verticales"
         }, {
             value: "none",
-            icon: "bi-border",
             title: "Sin borde"
         }
     ];
 
     // Crear botones para cada borde
-    borders.forEach(function(item) {
+    borders.forEach(function (item) {
 
         // Crear botón
         const button = document.createElement("button");
         button.type = "button";
         button.classList.add("table-borders-option");
         button.title = item.title;
-        button.innerHTML = `<i class="bi ${item.icon}"></i>`;
-        
+        button.innerHTML = createBorderIcon(item.value);
+
         // Añadir botones al panel
         bordersPanel.appendChild(button);
 
@@ -68,9 +62,96 @@ function tableBordersProperty(element, editorBar) {
     editorBar.appendChild(bordersGroup);
 
     // Abrir y cerrar panel
-    bordersButton.addEventListener("click", function() {
+    bordersButton.addEventListener("click", function () {
         togglePropertyPanel(bordersPanel, editorBar);
     });
-    
+
+
+}
+
+// función para crear los iconos de tipo de borde
+function createBorderIcon(value) {
+
+    // Líneas activas según la distribución
+    const borderLines = {
+        all: ["top", "bottom", "left", "right", "horizontal", "vertical"],
+        outer: ["top", "bottom", "left", "right"],
+        inner: ["horizontal", "vertical"],
+        horizontal: ["top", "bottom", "horizontal"],
+        vertical: ["left", "right", "vertical"],
+        none: []
+    };
+
+    // Coordenadas de las líneas del icono
+    const lines = {
+        top: { x1: 2, y1: 2, x2: 22, y2: 2 },
+        bottom: { x1: 2, y1: 22, x2: 22, y2: 22 },
+        left: { x1: 2, y1: 2, x2: 2, y2: 22 },
+        right: { x1: 22, y1: 2, x2: 22, y2: 22 },
+        horizontal: { x1: 2, y1: 12, x2: 22, y2: 12 },
+        vertical: { x1: 12, y1: 2, x2: 12, y2: 22 },
+    };
+
+    // Obtener array correspondiente
+    const activeLines = borderLines[value];
+
+    // Contiene inici de SVG
+    let svg = `<svg viewBox="0 0 24 24" fill="none">`;
+
+    // Recorrer objeto lines
+    Object.keys(lines).forEach(function (name) {
+
+        // Obtener coordenadas
+        const line = lines[name];
+
+        //Comprobar name dentro de array activeline
+        const isActive = activeLines.includes(name);
+
+        // Grosor linea activa
+        let strokeWidth;
+
+        if (isActive) {
+            strokeWidth = 2;
+        } else {
+            strokeWidth = 0.8;
+        }
+
+        // Opacidad linea inctiva
+        let strokeOpacity;
+
+        if (isActive) {
+            strokeOpacity = 1;
+        } else {
+            strokeOpacity = 0.3;
+        }
+
+        // Linea discontinua
+        let strokeDasharray;
+
+        if (isActive) {
+            strokeDasharray = "none";
+        } else {
+            strokeDasharray = "2 2";
+        }
+
+        // Añadir línea al SVG
+        svg += `<line x1="${line.x1}" 
+            y1="${line.y1}" 
+            x2="${line.x2}" 
+            y2="${line.y2}" s
+            troke="currentColor" s
+            troke-width="${strokeWidth}" 
+            stroke-opacity="${strokeOpacity}" 
+            stroke-dasharray="${strokeDasharray}"
+        />`;
+    });
+
+    // Cerrar etiqueta SVG
+    svg += "</svg>";
+
+    // Devolver el icono generado
+    return svg;
+
+
 
 }
