@@ -10,7 +10,7 @@
 /* celdas */ 
 .summary-table td {
     padding: 8px 10px;
-    border-bottom: 1px solid var(--color-text-muted);
+    border: var(--table-border-width) solid transparent;
 }
 
 /* columna labels */
