@@ -118,6 +118,12 @@ function borderStyleProperty(element, editorBar, property = "borderStyle") {
 // Función para cambiar el grosor del borde
 function borderWidthProperty(element, editorBar, property = "borderWidth") {
 
+    // Comprobar si es una variable CSS personalizada
+    const isCustomProperty = property.startsWith("--");
+
+    // Obtiene tabla si es una variable css
+    const targetElement = isCustomProperty ? element.querySelector("table") : element;
+
     // Contenedor del grosor del borde
     const widthGroup = document.createElement("div");
     widthGroup.classList.add("border-width-group");
@@ -139,7 +145,9 @@ function borderWidthProperty(element, editorBar, property = "borderWidth") {
     const borderWidths = [1, 2, 3, 4, 5, 6, 8, 10, 12];
 
     // Obtener el grosor actual del borde
-    const currentWidth = parseFloat(window.getComputedStyle(element)[property]);
+    const currentWidth = isCustomProperty
+        ? parseFloat(window.getComputedStyle(targetElement).getPropertyValue(property).trim())
+        : parseFloat(window.getComputedStyle(targetElement)[property]);
 
     // Crear opciones
     borderWidths.forEach(function (width) {
@@ -176,15 +184,26 @@ function borderWidthProperty(element, editorBar, property = "borderWidth") {
                 ? "borderTopStyle"
                 : "borderStyle";
 
-            const borderStyle = window.getComputedStyle(element)[styleProperty];
+
+            // Obtener el estilo actual del borde
+            const borderStyle = isCustomProperty
+                ? window.getComputedStyle(targetElement).getPropertyValue("--table-border-style").trim()
+                : window.getComputedStyle(targetElement)[styleProperty];
 
             // Evitar grosores inferiores a 3px en bordes dobles
             if (borderStyle === "double" && width < 3) {
                 return;
             }
 
-            // Cambiar el grosor del borde
-            element.style[property] = width + "px";
+            // Aplicar el grosor seleccionado
+            if (isCustomProperty) {
+                // Cambiar variable css del grosor
+                targetElement.style.setProperty(property, width + "px");
+            } else {
+                // Cambiar el grosor del borde
+                targetElement.style[property] = width + "px";
+            }
+
 
             // Obtener todas las opciones de grosor
             const options = widthPanel.querySelectorAll(".border-width-option");
