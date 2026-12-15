@@ -1,0 +1,34 @@
+/* tabla de resumen */
+.summary-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* celdas */ 
+.summary-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--color-text-muted);
+}
+
+/* columna labels */
+.summary-table td:first-child {
+    text-align: left;
+}
+
+/* columna amount */
+.summary-table td:last-child {
+    text-align: right;
+}
+
+/* resaltar ultima fila */
+.summary-table tr:last-child {
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+/* Heredar la fuente del elemento resumen */
+.summary-table,
+.summary-table tr,
+.summary-table td {
+    font-family: inherit;
+}
