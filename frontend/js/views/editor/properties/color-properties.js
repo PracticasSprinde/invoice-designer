@@ -4,6 +4,7 @@ function colorProperty(element, editorBar, property, existingButton = null) {
     // Comprobar si es una variable CSS personalizada
     const isCustomProperty = property.startsWith("--");
 
+    // Obtiene tabla si es una variable css
     const targetElement = isCustomProperty ? element.querySelector("table") : element;
 
     // Contenedor del color
