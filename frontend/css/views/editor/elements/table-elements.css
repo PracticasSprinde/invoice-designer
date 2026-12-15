@@ -35,3 +35,14 @@
 .summary-table td {
     font-family: inherit;
 }
+
+/* Celda seleccionada */
+.cell-selected {
+    box-shadow: inset 0 0 0 1000px rgba(59, 130, 246, 0.25);
+}
+
+/* Cursor para seleccionar celdas */
+.sheet-element table td,
+.sheet-element table th {
+    cursor: default;
+}
