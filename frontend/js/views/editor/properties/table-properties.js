@@ -206,7 +206,7 @@ function applyTableBorders(element, value) {
     rows.forEach(function (row, rowIndex) {
 
         // obtener celdas de la fila
-        const cells = row.querySelectorAll("td", "th");
+        const cells = row.querySelectorAll("td, th");
 
         // Recorrer celdas
         cells.forEach(function (cell, cellIndex) {
@@ -217,65 +217,54 @@ function applyTableBorders(element, value) {
             const isFirstCell = cellIndex === 0;
             const isLastCell = cellIndex === cells.length - 1;
 
-            // Limpiar bordes existentes
-            cell.style.border = "none";
-
-            if (value === "all") {
-                cell.style.border = "1px solid black";
-
-            } else if (value === "outer") {
-
-                // Aplicar borde superior a la primera fila
-                if (isFirstRow) {
-                    cell.style.borderTop = "1px solid black";
+            // Configuración de cada distribución
+            const distributions = {
+                all: {
+                    top: true,
+                    bottom: true,
+                    left: true,
+                    right: true
+                },
+                outer: {
+                    top: isFirstRow,
+                    bottom: isLastRow,
+                    left: isFirstCell,
+                    right: isLastCell
+                },
+                inner: {
+                    top: false,
+                    bottom: !isLastRow,
+                    left: false,
+                    right: !isLastCell
+                },
+                horizontal: {
+                    top: isFirstRow,
+                    bottom: true,
+                    left: false,
+                    right: false
+                },
+                vertical: {
+                    top: false,
+                    bottom: false,
+                    left: isFirstCell,
+                    right: true
+                },
+                none: {
+                    top: false,
+                    bottom: false,
+                    left: false,
+                    right: false
                 }
+            };
 
-                // Aplicar borde inferior a todas las celdas
-                if (isLastRow) {
-                    cell.style.borderBottom = "1px solid black";
-                }
+            // Obtener distribución seleccionada
+            const distribution = distributions[value];
 
-                // Aplicar borde izquierdo a la primera fila
-                if (isFirstCell) {
-                    cell.style.borderLeft = "1px solid black";
-                }
-
-                // Aplicar borde derecho a todas las celdas
-                if (isLastCell) {
-                    cell.style.borderRight = "1px solid black";
-                }
-
-            } else if (value === "inner") {
-
-                // Aplicar borde inferior a todas las celdas
-                if (!isLastRow) {
-                    cell.style.borderBottom = "1px solid black";
-                }
-
-                // Aplicar borde derecho a todas las celdas
-                if (!isLastCell) {
-                    cell.style.borderRight = "1px solid black";
-                }
-
-            } else if (value === "horizontal") {
-
-                // Aplicar borde inferior a todas las celdas
-                cell.style.borderBottom = "1px solid black";
-
-                // Aplicar borde superior a la primera fila
-                if (isFirstRow) {
-                    cell.style.borderTop = "1px solid black";
-                }
-            } else if (value === "vertical") {
-
-                // Aplicar borde derecho a todas las celdas
-                cell.style.borderRight = "1px solid black";
-
-                // Aplicar borde izquierdo a la primera fila
-                if (isFirstCell) {
-                    cell.style.borderLeft = "1px solid black";
-                }
-            }
+            // Aplicar bordes correspondientes
+            cell.style.borderTop = distribution.top ? border : "none";
+            cell.style.borderBottom = distribution.bottom ? border : "none";
+            cell.style.borderLeft = distribution.left ? border : "none";
+            cell.style.borderRight = distribution.right ? border : "none";
 
         });
 
