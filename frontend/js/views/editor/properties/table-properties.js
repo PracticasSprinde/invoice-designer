@@ -202,6 +202,9 @@ function applyTableBorders(element, value) {
     // Obtener filas de tabla
     const rows = table.querySelectorAll("tr");
 
+    // Estilo de los bordes definido en CSS
+    const border = "var(--table-border-width) var(--table-border-style) var(--table-border-color)";
+
     // Recorrer filas
     rows.forEach(function (row, rowIndex) {
 
