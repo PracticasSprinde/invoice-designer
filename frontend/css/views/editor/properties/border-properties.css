@@ -1,0 +1,69 @@
+/* Iconos de las propiedades de borde */
+.border-style-button i,
+.border-width-button i,
+.border-radius-button i {
+    font-size: 20px;
+    line-height: 1;
+}
+
+/* Escala del icono del tipo de borde */
+.border-style-button i {
+    transform: scaleY(1.3);
+}
+
+/* Invertir icono del grosor del borde */
+.border-width-button i {
+    transform: scaleY(-1.3);
+}
+
+/* Ancho de los paneles desplegables */
+.border-style-panel {
+    width: 120px;
+}
+
+.border-width-panel {
+    width: 145px;
+}
+
+.border-radius-panel {
+    width: 110px;
+}
+
+/* Línea del tipo de borde */
+.border-style-line {
+    width: 100%;
+    border-top-width: 3px;
+    border-top-color: currentColor;
+    font-size: 13px;
+    text-align: center;
+}
+
+/* Opciones de grosor */
+.border-width-option {
+    gap: 10px;
+}
+
+/* Línea del grosor */
+.border-width-line {
+    flex: 1;
+    border-top-style: solid;
+    border-top-color: currentColor;
+}
+
+
+/* Opciones de redondeado */
+.border-radius-option {
+    width: 100%;
+    height: 32px;
+    padding: 4px 10px;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+/* Figura del redondeado */
+.border-radius-shape {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    border: 2px solid currentColor;
+}
