@@ -24,7 +24,7 @@ function colorProperty(element, editorBar, property, existingButton = null) {
             colorButton.title = "Color de fondo";
 
         } else if (property === "borderColor") {
-            colorButton.innerHTML = '<i class="bi bi-border-outer"></i><span class="font-color-line"></span>';
+            colorButton.innerHTML = '<i class="bi bi-pencil"></i><span class="font-color-line"></span>';
             colorButton.title = "Color del borde";
         }
     }
