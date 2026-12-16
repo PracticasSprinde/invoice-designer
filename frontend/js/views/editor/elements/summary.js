@@ -82,6 +82,7 @@ function summaryProperties(element, editorBar) {
     fontBoldProperty(element, editorBar);
     fontItalicProperty(element, editorBar);
     fontUnderlineProperty(element, editorBar);
+    textAlignProperty(element, editorBar);
 
     // Propiedades del separador
     propertySeparator(editorBar);
