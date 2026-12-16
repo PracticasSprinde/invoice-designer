@@ -103,3 +103,26 @@ document.addEventListener("click", function (event) {
         }
     });
 });
+
+// obtener elementos para aplicar propiedades
+function getPropertyTargets(element) {
+
+    // Obtener las celdas seleccionadas
+    const selectedCells = element.querySelectorAll(".cell-selected");
+
+    // Obtener la tabla
+    const table = element.querySelector("table");
+
+    // Si existen celdas seleccionadas
+    if (selectedCells.length > 0) {
+        return selectedCells;
+
+    // Si está seleccionada la tabla completa
+    } else if (table) {
+        return table.querySelectorAll("td, th");
+
+    // Si es un elemento normal
+    } else {
+        return [element];
+    }
+}
