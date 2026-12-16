@@ -72,6 +72,9 @@ function createSummary(element) {
     // Ajustar columnas
     resizeTableColumns(element);
 
+    // Permitir ajustar las filas
+    detectRowResize(element);
+
 }
 
 function summaryProperties(element, editorBar) {
