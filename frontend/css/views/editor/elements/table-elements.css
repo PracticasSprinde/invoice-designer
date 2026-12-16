@@ -80,7 +80,7 @@
 }
 
 /* Mostrar puntos al seleccionar la tabla */
-.sheet-element.selected > .table-handle {
+.sheet-element.selected>.table-handle {
     display: block;
 }
 
@@ -96,6 +96,22 @@
 }
 
 /* Ocultar línea al deseleccionar la tabla */
-.sheet-element:not(.selected) > .column-resize-line {
+.sheet-element:not(.selected)>.column-resize-line {
+    display: none !important;
+}
+
+/* Línea de ajuste entre filas */
+.row-resize-line {
+    position: absolute;
+    height: 2px;
+    background-color: #3b82f6;
+    transform: translateY(-50%);
+    pointer-events: none;
+    z-index: 10;
+    display: none;
+}
+
+/* Ocultar línea al deseleccionar la tabla */
+.sheet-element:not(.selected)>.row-resize-line {
     display: none !important;
 }
