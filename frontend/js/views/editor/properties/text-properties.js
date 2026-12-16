@@ -167,17 +167,37 @@ function fontBoldProperty(element, editorBar) {
     bold.textContent = "B";
     bold.title = "Negrita";
 
-    //Comprobar si esta activo
-    if (window.getComputedStyle(element).fontWeight >= "700") {
+    // Obtener los elementos seleccionados
+    const targets = getPropertyTargets(element);
+
+    // Comprobar si todos tienen negrita
+    const isBold = Array.from(targets).every(function (target) {
+        return Number(window.getComputedStyle(target).fontWeight) >= 700;
+    });
+
+    // Marcar el botón como activo
+    if (isBold) {
         bold.classList.add("active");
     }
 
     // Aplica negrita
     bold.addEventListener("click", function () {
-        const isBold = window.getComputedStyle(element).fontWeight === "700";
-        element.style.fontWeight = isBold ? "normal" : "bold";
 
-        bold.classList.toggle("active");
+        // Obtener elemento a modiicar
+        const targets = getPropertyTargets(element);
+
+        // Comprobar si cumple condición
+        const isBold = Array.from(targets).every(function (target) {
+            return Number(window.getComputedStyle(target).fontWeight) >= 700;
+        });
+
+        // Recorrer elementos
+        targets.forEach(function (target) {
+
+            target.style.fontWeight = isBold ? "normal" : "bold";
+        });
+
+        bold.classList.toggle("active", !isBold);
     });
 
     // Añade boton a bar
