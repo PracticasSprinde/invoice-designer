@@ -118,7 +118,7 @@ function fontSizeProperty(element, editorBar) {
 
     // Boton reducir tamaño
     const decrease = document.createElement("button");
-    decrease.textContent = "−";
+    decrease.innerHTML = '<i class="bi bi-dash"></i>';
     decrease.title = "Reducir tamaño";
 
     // Tamaño de fuente
@@ -130,7 +130,7 @@ function fontSizeProperty(element, editorBar) {
 
     // Boton aumentar tamaño
     const increase = document.createElement("button");
-    increase.textContent = "+";
+    increase.innerHTML = '<i class="bi bi-plus"></i>';
     increase.title = "Aumentar tamaño";
 
     // Añade los elementos al grupo
@@ -143,7 +143,11 @@ function fontSizeProperty(element, editorBar) {
 
     // Cambia tamaño de fuente
     fontSize.addEventListener("input", function () {
-        element.style.fontSize = fontSize.value + "px";
+
+        // Comprobar que el tamaño sea válido
+        if (fontSize.value.trim() !== "" && Number(fontSize.value) >= 1) {
+            element.style.fontSize = fontSize.value + "px";
+        }
     });
 
     // Reduce tamaño de fuente
@@ -164,7 +168,7 @@ function fontBoldProperty(element, editorBar) {
 
     // Boton Bold
     const bold = document.createElement("button");
-    bold.textContent = "B";
+    bold.innerHTML = '<i class="bi bi-type-bold"></i>';
     bold.title = "Negrita";
 
     // Obtener los elementos seleccionados
@@ -209,20 +213,40 @@ function fontItalicProperty(element, editorBar) {
 
     //Estilo de fuente
     const italic = document.createElement("button");
-    italic.textContent = "I";
+    italic.innerHTML = '<i class="bi bi-type-italic"></i>';
     italic.title = "Cursiva"; // ToolTip
 
-    //Comprobar si esta activo
-    if (window.getComputedStyle(element).fontStyle === "italic") {
+    // Obtener los elementos seleccionados
+    const targets = getPropertyTargets(element);
+
+    // Comprobar si todos tienen cursiva
+    const isItalic = Array.from(targets).every(function (target) {
+        return window.getComputedStyle(target).fontStyle === "italic";
+    });
+
+    // Marcar el botón como activo
+    if (isItalic) {
         italic.classList.add("active");
     }
 
-    // Cambia tamaño de fuente
+    // Aplicar o quitar cursiva
     italic.addEventListener("click", function () {
-        const isItalic = window.getComputedStyle(element).fontStyle === "italic";
-        element.style.fontStyle = isItalic ? "normal" : "italic";
 
-        italic.classList.toggle("active");
+        // Obtener los elementos a modificar
+        const targets = getPropertyTargets(element);
+
+        // Comprobar si todos tienen cursiva
+        const isItalic = Array.from(targets).every(function (target) {
+            return window.getComputedStyle(target).fontStyle === "italic";
+        });
+
+        // Aplicar o quitar cursiva
+        targets.forEach(function (target) {
+            target.style.fontStyle = isItalic ? "normal" : "italic";
+        });
+
+        // Actualizar estado del botón
+        italic.classList.toggle("active", !isItalic);
     });
 
     // Añade boton a bar
@@ -234,20 +258,40 @@ function fontUnderlineProperty(element, editorBar) {
 
     //Estilo de fuente
     const underline = document.createElement("button");
-    underline.textContent = "U";
+    underline.innerHTML = '<i class="bi bi-type-underline"></i>';
     underline.title = "Subrayado"; // ToolTip
 
-    //Comprobar si esta activo
-    if (window.getComputedStyle(element).textDecorationLine.includes("underline")) {
+    // Obtener los elementos seleccionados
+    const targets = getPropertyTargets(element);
+
+    // Comprobar si todos tienen lineado
+    const isUnderline = Array.from(targets).every(function (target) {
+        return window.getComputedStyle(target).fontStyle === "underline";
+    });
+
+    // Marcar el botón como activo
+    if (isUnderline) {
         underline.classList.add("active");
     }
 
     // Cambia tamaño de fuente
     underline.addEventListener("click", function () {
-        const isUnderline = window.getComputedStyle(element).textDecorationLine.includes("underline");
-        element.style.textDecoration = isUnderline ? "none" : "underline";
 
-        underline.classList.toggle("active");
+        // Obtener los elementos a modificar
+        const targets = getPropertyTargets(element);
+
+        // Comprobar si todos tienen lineado
+        const isUnderline = Array.from(targets).every(function (target) {
+            return window.getComputedStyle(target).textDecorationLine.includes("underline");
+        });
+
+        // Aplicar o quitar lineado
+        targets.forEach(function (target) {
+            target.style.textDecorationLine = isUnderline ? "none" : "underline";
+        })
+
+        // Actualizar estado del botón
+        underline.classList.toggle("active", !isUnderline);
     });
 
     // Añade boton a bar
@@ -279,12 +323,17 @@ function textAlignProperty(element, editorBar) {
         { value: "justify", icon: "bi-justify", title: "Justificado" }
     ];
 
-    // Alineación actual
-    let currentAlign = window.getComputedStyle(element).textAlign;
+    // Obtener los elementos seleccionados
+    const targets = getPropertyTargets(element);
+
+    // Obtener la alineación del primer elemento
+    let currentAlign = window.getComputedStyle(targets[0]).textAlign;
 
     // Ajustar la alineación inicial
     if (currentAlign === "start") {
         currentAlign = "left";
+    } else if (currentAlign === "end") {
+        currentAlign = "right";
     }
 
     // Función para actualizar el botón principal
@@ -316,7 +365,14 @@ function textAlignProperty(element, editorBar) {
         button.addEventListener("click", function () {
 
             currentAlign = alignment.value;
-            element.style.textAlign = currentAlign;
+
+            // Obtener los elementos seleccionados
+            const targets = getPropertyTargets(element);
+
+            // Aplicar la alineación a los elementos
+            targets.forEach(function (target) {
+                target.style.textAlign = currentAlign;
+            });
 
             // Actualizar el botón principal
             updateAlignButton();
