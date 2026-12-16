@@ -107,6 +107,11 @@ function colorProperty(element, editorBar, property, existingButton = null) {
 // Obtener color acutual
 function getCurrentColor(targetElement, property) {
 
+    // Obtener el color actual del borde de una celda
+    if (property === "--table-border-color" && targetElement.matches("td, th")) {
+        return rgbToHex(getTableBorderColor(targetElement));
+    }
+
     // Variable personalizada
     const isCustomProperty = property.startsWith("--");
 
@@ -305,7 +310,22 @@ function getColorTargets(element, property) {
     // Comprobar si es una variable CSS personalizada
     const isCustomProperty = property.startsWith("--");
 
-    // Devolver la tabla si es una variable CSS personalizada
+    // Obtener el destino del color del borde
+    if (property === "--table-border-color") {
+
+        // Obtener las celdas seleccionadas
+        const selectedCells = element.querySelectorAll(".cell-selected");
+
+        // Devolver las celdas si existe una selección
+        if (selectedCells.length > 0) {
+            return selectedCells;
+        }
+
+        // Devolver la tabla completa
+        return [element.querySelector("table")];
+    }
+
+    // Devolver la tabla para otras variables CSS personalizadas
     if (isCustomProperty) {
         return [element.querySelector("table")];
     }
@@ -321,6 +341,12 @@ function getColorTargets(element, property) {
 
 // Función para aplicar el color al elemento
 function applyElementColor(element, property, color) {
+
+    // Aplicar el color a los bordes de la tabla
+    if (property === "--table-border-color") {
+        applyTableBorderColor(element, color);
+        return;
+    }
 
     // Obtener los elementos a los que aplicar el color
     const targets = getColorTargets(element, property);
