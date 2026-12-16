@@ -460,3 +460,81 @@ function selectTableCells(element) {
 
     });
 }
+
+// Función para aplicar el color a los bordes de las celdas
+function applyTableBorderColor(element, color) {
+
+    // Obtener tabla
+    const table = element.querySelector("table");
+
+    // Obtener celdas seleccionadas
+    const selectedCells = table.querySelectorAll(".cell-selected");
+
+    // Actualizar el color general si no hay celdas seleccionadas
+    if (selectedCells.length === 0) {
+        table.style.setProperty("--table-border-color", color);
+    }
+
+    // Obtener las celdas correspondientes
+    const targets = getPropertyTargets(element);
+
+    // Recorrer las celdas correspondientes
+    targets.forEach(function (cell) {
+
+        // Obtener las celdas contiguas
+        const adjacentCells = getAdjacentCells(cell);
+
+        // Actualizar los cuatro bordes
+        updateBorderColor(cell, adjacentCells.top, "Top", "Bottom", color);
+        updateBorderColor(cell, adjacentCells.bottom, "Bottom", "Top", color);
+        updateBorderColor(cell, adjacentCells.left, "Left", "Right", color);
+        updateBorderColor(cell, adjacentCells.right, "Right", "Left", color);
+
+    });
+}
+
+// Función para cambiar el color de un borde
+function updateBorderColor(cell, adjacentCell, side, oppositeSide, color) {
+
+    // Obtener los estilos actuales
+    const styles = window.getComputedStyle(cell);
+
+    // Comprobar si el borde está oculto
+    if (
+        styles["border" + side + "Color"] === "rgba(0, 0, 0, 0)" ||
+        styles["border" + side + "Style"] === "none"
+    ) {
+        return;
+    }
+
+    // Cambiar el color del borde
+    cell.style["border" + side + "Color"] = color;
+
+    // Actualizar el borde compartido
+    if (adjacentCell) {
+        adjacentCell.style["border" + oppositeSide + "Color"] = color;
+    }
+}
+
+// Función para obtener el color actual del borde de una celda
+function getTableBorderColor(cell) {
+
+    // Obtener los estilos actuales
+    const styles = window.getComputedStyle(cell);
+
+    // Obtener los colores de los cuatro bordes
+    const colors = [
+        styles.borderTopColor,
+        styles.borderBottomColor,
+        styles.borderLeftColor,
+        styles.borderRightColor
+    ];
+
+    // Buscar el primer color no transparente
+    const color = colors.find(function (color) {
+        return color !== "rgba(0, 0, 0, 0)" && color !== "transparent";
+    });
+
+    // Devolver el color encontrado o transparente
+    return color || "transparent";
+}
