@@ -1,3 +1,8 @@
+/* Contenedor de los elementos de tabla */
+.sheet-element:has(table) {
+    box-sizing: border-box;
+}
+
 /* tabla de resumen */
 .summary-table {
     width: 100%;
@@ -14,6 +19,7 @@
 
     padding: var(--cell-padding-vertical) var(--cell-padding-horizontal);
     border: none;
+    overflow-wrap: anywhere;
 }
 
 /* columna labels */
@@ -48,4 +54,48 @@
 .sheet-element table td,
 .sheet-element table th {
     cursor: default;
+}
+
+/* Puntos de ajuste de las tablas */
+.table-handle {
+    position: absolute;
+    width: 8px;
+    height: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    border-radius: 4px;
+    background-color: var(--color-btn-hover);
+    cursor: ew-resize;
+    display: none;
+}
+
+/* Punto izquierdo */
+.table-handle.left {
+    left: -12px;
+}
+
+/* Punto derecho */
+.table-handle.right {
+    right: -12px;
+}
+
+/* Mostrar puntos al seleccionar la tabla */
+.sheet-element.selected > .table-handle {
+    display: block;
+}
+
+/* Línea de ajuste entre columnas */
+.column-resize-line {
+    position: absolute;
+    width: 2px;
+    background-color: #3b82f6;
+    transform: translateX(-50%);
+    pointer-events: none;
+    z-index: 10;
+    display: none;
+}
+
+/* Ocultar línea al deseleccionar la tabla */
+.sheet-element:not(.selected) > .column-resize-line {
+    display: none !important;
 }
