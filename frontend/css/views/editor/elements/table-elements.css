@@ -7,10 +7,13 @@
     --table-border-color: var(--color-text-muted);
 }
 
-/* celdas */ 
+/* Celdas */
 .summary-table td {
-    padding: 8px 10px;
-    border: var(--table-border-width) solid transparent;
+    --cell-padding-vertical: 8px;
+    --cell-padding-horizontal: 10px;
+
+    padding: var(--cell-padding-vertical) var(--cell-padding-horizontal);
+    border: none;
 }
 
 /* columna labels */
