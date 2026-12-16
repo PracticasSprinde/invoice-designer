@@ -55,17 +55,22 @@ function createSummary(element) {
         row.appendChild(labelCell);
         row.appendChild(amountCell);
         table.appendChild(row);
-
-        // Establecer distribución inicial de bordes
-        element.dataset.tableBorders = "horizontal";
-
-        // Aplicar bordes iniciales
-        applyTableBorders(element, element.dataset.tableBorders);
-
-        // Selector de celdas
-        selectTableCells(element);
-
     });
+
+    // Establecer distribución inicial de bordes
+    element.dataset.tableBorders = "horizontal";
+
+    // Aplicar bordes iniciales
+    applyTableBorders(element, element.dataset.tableBorders);
+
+    // Selector de celdas
+    selectTableCells(element);
+
+    // Cambiar tamaño tabla
+    resizeTable(element);
+
+    // Ajustar columnas
+    resizeTableColumns(element);
 
 }
 
