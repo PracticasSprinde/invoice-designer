@@ -1,0 +1,157 @@
+// Función para aplicar bordes a la tabla
+function tableBordersProperty(element, editorBar) {
+
+    // Obtiene valor del elemento seleccionado
+    const currentBorders = element.dataset.tableBorders || "outer";
+
+    // Crear grupo de botones
+    const bordersGroup = document.createElement("div");
+
+    // Añadir clase
+    bordersGroup.classList.add("table-borders-group");
+
+    // Crear botones
+    const bordersButton = document.createElement("button");
+    bordersButton.type = "button";
+    bordersButton.classList.add("table-borders-button");
+    bordersButton.innerHTML = createBorderIcon(currentBorders);
+    bordersButton.title = "Bordes de tabla";
+
+    // Crear panel
+    const bordersPanel = document.createElement("div");
+    bordersPanel.classList.add("table-borders-panel");
+
+    // Array de opciones
+    const borders = [
+        { value: "all", title: "Todos los bordes" },
+        { value: "outer", title: "Bordes exteriores" },
+        { value: "inner", title: "Bordes interiores" },
+        { value: "horizontal", title: "Bordes horizontales" },
+        { value: "vertical", title: "Bordes verticales" },
+        { value: "none", title: "Sin borde" }
+    ];
+
+    // Crear botones para cada borde
+    borders.forEach(function (item) {
+
+        // Crear botón
+        const button = document.createElement("button");
+        button.type = "button";
+        button.classList.add("table-borders-option");
+        button.title = item.title;
+        button.innerHTML = createBorderIcon(item.value);
+
+        // Aplicar botón activo si el valor y el boton actual son iguales
+        button.classList.toggle("active", item.value === currentBorders);
+
+        // Evento del botón
+        button.addEventListener("click", function () {
+
+            // Actualizar icono
+            bordersButton.innerHTML = createBorderIcon(item.value);
+
+            // Aplicar borde a tabla
+            applyTableBorders(element, item.value);
+
+            // Cerrar panel al seleccionar opcion
+            bordersPanel.classList.remove("show");
+
+            // obtener todos los botones
+            const options = bordersPanel.querySelectorAll(".table-borders-option");
+
+            // Eliminar estado activo de los botones
+            options.forEach(function (option) {
+                option.classList.remove("active");
+
+            });
+
+            // Aplicar estado activo al boton pulsado
+            button.classList.add("active");
+
+            // Guardao de distribución de cada tabla
+            element.dataset.tableBorders = item.value;
+
+        });
+
+        // Añadir botones al panel
+        bordersPanel.appendChild(button);
+
+    });
+
+    // Añadir botones a grupo y grupo a barra de propiedades
+    bordersGroup.appendChild(bordersButton);
+    bordersGroup.appendChild(bordersPanel);
+    editorBar.appendChild(bordersGroup);
+
+    // Abrir y cerrar panel
+    bordersButton.addEventListener("click", function () {
+        togglePropertyPanel(bordersPanel, editorBar);
+    });
+
+
+}
+
+// función para crear los iconos de tipo de borde
+function createBorderIcon(value) {
+
+    // Líneas activas según la distribución
+    const borderLines = {
+        all: ["top", "bottom", "left", "right", "horizontal", "vertical"],
+        outer: ["top", "bottom", "left", "right"],
+        inner: ["horizontal", "vertical"],
+        horizontal: ["top", "bottom", "horizontal"],
+        vertical: ["left", "right", "vertical"],
+        none: []
+    };
+
+    // Coordenadas de las líneas del icono
+    const lines = {
+        top: { x1: 2, y1: 2, x2: 22, y2: 2 },
+        bottom: { x1: 2, y1: 22, x2: 22, y2: 22 },
+        left: { x1: 2, y1: 2, x2: 2, y2: 22 },
+        right: { x1: 22, y1: 2, x2: 22, y2: 22 },
+        horizontal: { x1: 2, y1: 12, x2: 22, y2: 12 },
+        vertical: { x1: 12, y1: 2, x2: 12, y2: 22 },
+    };
+
+    // Obtener array correspondiente
+    const activeLines = borderLines[value];
+
+    // Contiene inici de SVG
+    let svg = `<svg viewBox="0 0 24 24" fill="none">`;
+
+    // Recorrer objeto lines
+    Object.keys(lines).forEach(function (name) {
+
+        // Obtener coordenadas
+        const line = lines[name];
+
+        //Comprobar name dentro de array activeline
+        const isActive = activeLines.includes(name);
+
+        // Propiedades de la línea según su estado
+        const strokeWidth = isActive ? 2 : 0.8;
+        const strokeOpacity = isActive ? 1 : 0.3;
+        const strokeDasharray = isActive ? "none" : "2 2";
+
+        // Añadir línea al SVG
+        svg += `<line x1="${line.x1}" 
+            y1="${line.y1}" 
+            x2="${line.x2}" 
+            y2="${line.y2}" 
+            stroke="currentColor" 
+            stroke-width="${strokeWidth}" 
+            stroke-opacity="${strokeOpacity}" 
+            stroke-dasharray="${strokeDasharray}"
+        />`;
+    });
+
+    // Cerrar etiqueta SVG
+    svg += "</svg>";
+
+    // Devolver el icono generado
+    return svg;
+
+
+
+}
