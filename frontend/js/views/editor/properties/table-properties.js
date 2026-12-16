@@ -317,15 +317,13 @@ function selectTableCells(element) {
                 item.classList.remove("cell-selected");
             });
 
-            // Seleccionar celda inicial
-            cell.classList.add("cell-selected");
         });
 
         // Detectar movimiento entre celdas
         cell.addEventListener("mouseover", function () {
 
-            // Comprobar si estamos seleccionando
-            if (!isSelecting) {
+            // Evitar iniciar la selección sin cambiar de celda
+            if (!isSelecting || cell === startCell) {
                 return;
             }
 
@@ -367,7 +365,19 @@ function selectTableCells(element) {
 
     // Finalizar selección al soltar el ratón
     document.addEventListener("mouseup", function () {
+
+        // Comprobar si estamos seleccionando
+        if (!isSelecting) {
+            return;
+        }
+
+        // Finalizar selección
         isSelecting = false;
         startCell = null;
+
+        // Actualizar barra de propiedades
+        showProperties(element);
+
+
     });
 }
