@@ -34,7 +34,7 @@ function borderStyleProperty(element, editorBar, property = "borderStyle") {
 
     // Obtener el tipo de borde actual
     let currentStyle = isCustomProperty
-        ? styles.getPropertyValue(property).trim()
+        ? getTableBorderValue(element, property)
         : styles[property];
 
     // Comprobar si el borde es transparente
@@ -75,7 +75,7 @@ function borderStyleProperty(element, editorBar, property = "borderStyle") {
             // Cambiar el tipo de borde del elemento
             if (isCustomProperty) {
 
-                targetElement.style.setProperty(property, style);
+                applyTableBorderProperty(element, property, style);
 
             } else if (style === "none") {
 
@@ -91,28 +91,23 @@ function borderStyleProperty(element, editorBar, property = "borderStyle") {
                 }
             }
 
-            // Grosor mínimo para el borde doble
-            if (style === "double") {
+            // Grosor mínimo para el borde doble de elementos normales
+            if (!isCustomProperty && style === "double") {
 
-                // Obtener la propiedad del grosor
-                const widthProperty = isCustomProperty 
-                    ? "--table-border-width"
-                    : property === "borderTopStyle"
+                // Obtener propiedad del grosor
+                const widthProperty = property === "borderTopStyle"
                     ? "borderTopWidth"
                     : "borderWidth";
 
-                // Obtener el grosor actual
-                const currentWidth = isCustomProperty 
-                ? parseFloat(window.getComputedStyle(targetElement).getPropertyValue(widthProperty).trim()) 
-                : parseFloat(window.getComputedStyle(targetElement)[widthProperty]);
+                // Obtener grosor actual
+                const currentWidth = parseFloat(
+                    window.getComputedStyle(targetElement)[widthProperty]
+                );
 
-                // Ajustar el grosor únicamente si es inferior a 3px
+                // Ajustar grosor mínimo
                 if (currentWidth < 3) {
-                    if(isCustomProperty) {
-                        targetElement.style.setProperty(widthProperty, "3px");
-                    } else {
-                        targetElement.style[widthProperty] = "3px";
-                }}   
+                    targetElement.style[widthProperty] = "3px";
+                }
             }
 
             // Cerrar el panel
@@ -169,7 +164,7 @@ function borderWidthProperty(element, editorBar, property = "borderWidth") {
 
     // Obtener el grosor actual del borde
     const currentWidth = isCustomProperty
-        ? parseFloat(window.getComputedStyle(targetElement).getPropertyValue(property).trim())
+        ? parseFloat(getTableBorderValue(element, property))
         : parseFloat(window.getComputedStyle(targetElement)[property]);
 
     // Crear opciones
@@ -210,9 +205,8 @@ function borderWidthProperty(element, editorBar, property = "borderWidth") {
 
             // Obtener el estilo actual del borde
             const borderStyle = isCustomProperty
-                ? window.getComputedStyle(targetElement).getPropertyValue("--table-border-style").trim()
+                ? getTableBorderValue(element, "--table-border-style")
                 : window.getComputedStyle(targetElement)[styleProperty];
-
             // Evitar grosores inferiores a 3px en bordes dobles
             if (borderStyle === "double" && width < 3) {
                 return;
@@ -220,10 +214,11 @@ function borderWidthProperty(element, editorBar, property = "borderWidth") {
 
             // Aplicar el grosor seleccionado
             if (isCustomProperty) {
-                // Cambiar variable css del grosor
-                targetElement.style.setProperty(property, width + "px");
+
+                applyTableBorderProperty(element, property, width + "px");
+
             } else {
-                // Cambiar el grosor del borde
+
                 targetElement.style[property] = width + "px";
             }
 
