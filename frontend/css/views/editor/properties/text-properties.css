@@ -111,3 +111,10 @@
     justify-content: center;
     font-size: 15px;
 }
+
+/* Iconos de formato de texto */
+.editor-properties .bi-type-bold,
+.editor-properties .bi-type-italic,
+.editor-properties .bi-type-underline {
+    font-size: 20px;
+}
