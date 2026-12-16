@@ -109,7 +109,9 @@ function getCurrentColor(targetElement, property) {
 
     // Obtener el color actual del borde de una celda
     if (property === "--table-border-color" && targetElement.matches("td, th")) {
-        return rgbToHex(getTableBorderColor(targetElement));
+        return rgbToHex(
+            getTableBorderValue(targetElement.closest(".sheet-element"), property)
+        );
     }
 
     // Variable personalizada
@@ -344,7 +346,7 @@ function applyElementColor(element, property, color) {
 
     // Aplicar el color a los bordes de la tabla
     if (property === "--table-border-color") {
-        applyTableBorderColor(element, color);
+        applyTableBorderProperty(element, property, color);
         return;
     }
 
