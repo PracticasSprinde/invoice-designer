@@ -196,11 +196,24 @@ function createBorderIcon(value) {
 // Función para aplicar los bordes
 function applyTableBorders(element, value) {
 
-    // Obtener etiqueta table de element
-    const table = element.querySelector("table");
+    // Obtener las celdas a las que aplicar los bordes
+    const targets = getPropertyTargets(element);
 
-    // Obtener filas de tabla
-    const rows = table.querySelectorAll("tr");
+    // Obtener los índices de las filas
+    const rowIndexes = Array.from(targets).map(function (cell) {
+        return cell.parentElement.rowIndex;
+    });
+
+    // Obtener los índices de las columnas
+    const columnIndexes = Array.from(targets).map(function (cell) {
+        return cell.cellIndex;
+    });
+
+    // Obtener los límites de la selección
+    const minRow = Math.min(...rowIndexes);
+    const maxRow = Math.max(...rowIndexes);
+    const minColumn = Math.min(...columnIndexes);
+    const maxColumn = Math.max(...columnIndexes);
 
     // Estilo de los bordes definido en CSS
     const border = "var(--table-border-width) var(--table-border-style) var(--table-border-color)";
@@ -208,73 +221,119 @@ function applyTableBorders(element, value) {
     // Borde invisible para mantener las dimensiones
     const hiddenBorder = "var(--table-border-width) solid transparent";
 
-    // Recorrer filas
-    rows.forEach(function (row, rowIndex) {
+    // Recorrer las celdas correspondientes
+    targets.forEach(function (cell) {
 
-        // obtener celdas de la fila
-        const cells = row.querySelectorAll("td, th");
+        // Obtener posición de la celda
+        const rowIndex = cell.parentElement.rowIndex;
+        const cellIndex = cell.cellIndex;
 
-        // Recorrer celdas
-        cells.forEach(function (cell, cellIndex) {
+        // Obtener posiciones respecto a la selección
+        const isFirstRow = rowIndex === minRow;
+        const isLastRow = rowIndex === maxRow;
+        const isFirstCell = cellIndex === minColumn;
+        const isLastCell = cellIndex === maxColumn;
 
-            // obtener posiciones de celdas
-            const isFirstRow = rowIndex === 0;
-            const isLastRow = rowIndex === rows.length - 1;
-            const isFirstCell = cellIndex === 0;
-            const isLastCell = cellIndex === cells.length - 1;
+        // Configuración de cada distribución
+        const distributions = {
+            all: {
+                top: true,
+                bottom: true,
+                left: true,
+                right: true
+            },
+            outer: {
+                top: isFirstRow,
+                bottom: isLastRow,
+                left: isFirstCell,
+                right: isLastCell
+            },
+            inner: {
+                top: !isFirstRow,
+                bottom: !isLastRow,
+                left: !isFirstCell,
+                right: !isLastCell
+            },
+            horizontal: {
+                top: true,
+                bottom: true,
+                left: false,
+                right: false
+            },
+            vertical: {
+                top: false,
+                bottom: false,
+                left: true,
+                right: true
+            },
+            none: {
+                top: false,
+                bottom: false,
+                left: false,
+                right: false
+            }
+        };
 
-            // Configuración de cada distribución
-            const distributions = {
-                all: {
-                    top: true,
-                    bottom: true,
-                    left: true,
-                    right: true
-                },
-                outer: {
-                    top: isFirstRow,
-                    bottom: isLastRow,
-                    left: isFirstCell,
-                    right: isLastCell
-                },
-                inner: {
-                    top: false,
-                    bottom: !isLastRow,
-                    left: false,
-                    right: !isLastCell
-                },
-                horizontal: {
-                    top: isFirstRow,
-                    bottom: true,
-                    left: false,
-                    right: false
-                },
-                vertical: {
-                    top: false,
-                    bottom: false,
-                    left: isFirstCell,
-                    right: true
-                },
-                none: {
-                    top: false,
-                    bottom: false,
-                    left: false,
-                    right: false
-                }
-            };
+        // Obtener distribución seleccionada
+        const distribution = distributions[value];
 
-            // Obtener distribución seleccionada
-            const distribution = distributions[value];
+        // Aplicar bordes correspondientes
+        cell.style.borderTop = distribution.top ? border : hiddenBorder;
+        cell.style.borderBottom = distribution.bottom ? border : hiddenBorder;
+        cell.style.borderLeft = distribution.left ? border : hiddenBorder;
+        cell.style.borderRight = distribution.right ? border : hiddenBorder;
 
-            // Aplicar bordes correspondientes
-            cell.style.borderTop = distribution.top ? border : hiddenBorder;
-            cell.style.borderBottom = distribution.bottom ? border : hiddenBorder;
-            cell.style.borderLeft = distribution.left ? border : hiddenBorder;
-            cell.style.borderRight = distribution.right ? border : hiddenBorder;
+        // Obtener las celdas contiguas
+        const adjacentCells = getAdjacentCells(cell);
 
-        });
+        // Actualizar borde de la celda superior
+        if (adjacentCells.top) {
+            adjacentCells.top.style.borderBottom = cell.style.borderTop;
+        }
+
+        // Actualizar borde de la celda inferior
+        if (adjacentCells.bottom) {
+            adjacentCells.bottom.style.borderTop = cell.style.borderBottom;
+        }
+
+        // Actualizar borde de la celda izquierda
+        if (adjacentCells.left) {
+            adjacentCells.left.style.borderRight = cell.style.borderLeft;
+        }
+
+        // Actualizar borde de la celda derecha
+        if (adjacentCells.right) {
+            adjacentCells.right.style.borderLeft = cell.style.borderRight;
+        }
 
     });
+
+}
+
+// Función para obtener las celdas contiguas
+function getAdjacentCells(cell) {
+
+    // Obtener fila de la celda
+    const row = cell.parentElement;
+
+    // Obtener tabla
+    const table = cell.closest("table");
+
+    // Obtener posición de la celda
+    const rowIndex = row.rowIndex;
+    const columnIndex = cell.cellIndex;
+
+    // Obtener las celdas contiguas
+    const adjacentCells = {
+        top: table.rows[rowIndex - 1]?.cells[columnIndex],
+        bottom: table.rows[rowIndex + 1]?.cells[columnIndex],
+        left: row.cells[columnIndex - 1],
+        right: row.cells[columnIndex + 1]
+    };
+
+    // Devolver las celdas contiguas
+    return adjacentCells;
+
 }
 
 // Función para seleccionar celdas de una tabla
@@ -317,6 +376,27 @@ function selectTableCells(element) {
                 item.classList.remove("cell-selected");
             });
 
+        });
+
+        // Seleccionar una única celda mediante doble clic
+        cell.addEventListener("dblclick", function (e) {
+
+            // Evitar la propagación del evento
+            e.stopPropagation();
+
+            // Evitar seleccionar el texto
+            e.preventDefault();
+
+            // Eliminar selección anterior
+            cells.forEach(function (item) {
+                item.classList.remove("cell-selected");
+            });
+
+            // Seleccionar únicamente la celda
+            cell.classList.add("cell-selected");
+
+            // Actualizar barra de propiedades
+            showProperties(element);
         });
 
         // Detectar movimiento entre celdas
@@ -377,7 +457,6 @@ function selectTableCells(element) {
 
         // Actualizar barra de propiedades
         showProperties(element);
-
 
     });
 }
