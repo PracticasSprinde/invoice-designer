@@ -314,6 +314,12 @@ function detectColumnResize(element) {
 
         // Restaurar cursor al salir de la celda
         cell.addEventListener("mouseleave", function () {
+
+            // Evitar que la línea desaparezca durante el arrastre
+            if (isResizing) {
+                return;
+            }
+
             cell.style.cursor = "default";
             resizeLine.style.display = "none";
         });
