@@ -1,3 +1,4 @@
+// Función para añadir el titulo a la hoja
 function addTitle(){
 
     //Función para añadir el cliente a la hoja
@@ -17,6 +18,7 @@ function renderNumber(element, number) {
     element.textContent = "Nº: " + number;
 }
 
+// Función para añadir una nota a la hoja
 function addNotes() {
  
     //Función para añadir una nota la hoja
@@ -24,17 +26,23 @@ function addNotes() {
 
 }
 
+// Función para añadir la fecha a la hoja
 function addDate() {
 
     //Función para añadir la fecha a la hoja
-    addElement("btn-date", "editor-date", "", getDate);
+    addElement("btn-date", "editor-date", "", function(element) {
+
+        // Fecha de ejemplo
+        const exampleDate = new Date(2026, 11, 15);
+        renderDate(element, new Date(exampleDate));
+    });
 }
 
 //Función para obtener la fecha
-function getDate(element) {
+function renderDate(element, date) {
 
-    // Guardar fecha actual
-    const today = new Date();
+    // Guardar fecha original
+element.dataset.dateValue = date.toISOString();
 
     // Comprobar si hay formato guardado
     if (!element.dataset.dateFormat) {
@@ -44,7 +52,7 @@ function getDate(element) {
     }
 
     // Formatedo de fecha
-    const formattedDate = today.toLocaleDateString("es-ES", {
+    const formattedDate = date.toLocaleDateString("es-ES", {
         day: "2-digit",
         month: element.dataset.dateFormat,
         year: "numeric"
@@ -85,8 +93,8 @@ function dateFormatproperty(element, editorBar) {
         "long"
     ];
 
-    // Guardar fecha actual
-    const today = new Date();
+    // Recuperar fecha original
+    const today = new Date(element.dataset.dateValue);
 
     // Recorrer opciones
     availableDates.forEach(function (date) {
@@ -113,8 +121,8 @@ function dateFormatproperty(element, editorBar) {
             // Cambiar formato
             element.dataset.dateFormat = date;
 
-            // Obtener fecha
-            getDate(element);
+            // Mostrar fecha con el nuevo formato
+            renderDate(element, today);
 
             // Obtener todos los botones del panel
             const buttons = datePanel.querySelectorAll(".date-format-option");
