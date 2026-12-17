@@ -279,6 +279,7 @@ function updateBorderProperty(cell, adjacentCell, side, oppositeSide, property, 
         adjacentCell.style["border" + oppositeSide] = border;
     }
 }
+
 // Función para actualizar las propiedades de los bordes ocultos
 function updateSavedBorders(cell, property, value) {
 
