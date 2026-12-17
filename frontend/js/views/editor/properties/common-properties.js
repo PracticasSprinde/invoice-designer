@@ -22,6 +22,12 @@ function showProperties(element) {
         return;
     }
 
+    // propiedades de cliente
+    if (element.classList.contains("editor-client")) {
+        clientProperties(element, editorBar);
+        return;
+    }
+
     // Propiedades de la fecha
     if (element.classList.contains("editor-date")) {
         dateProperties(element, editorBar);
