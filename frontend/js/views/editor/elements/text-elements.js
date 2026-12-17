@@ -1,3 +1,31 @@
+function addTitle(){
+
+    //Función para añadir el cliente a la hoja
+    addElement("btn-title", "editor-title", "TÍTULO");
+}
+
+function addNumber() {
+ 
+    //Función para añadir el numero a la hoja
+    addElement("btn-number", "editor-number", "", getNumber);
+
+}
+
+function getNumber(element) {
+
+    const newNumber = "001/26"
+
+    element.textContent = "Nº: " + newNumber;
+
+}
+
+function addNotes() {
+ 
+    //Función para añadir una nota la hoja
+    addElement("btn-notes", "editor-notes", "Escribe aquí tus observaciones");
+
+}
+
 function addDate() {
 
     //Función para añadir la fecha a la hoja
