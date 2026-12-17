@@ -26,7 +26,7 @@ function createConcepts(element) {
             price: "299.95€",
             discount: "0%",
             tax: "21%",
-            amount: "299.99€"
+            amount: "299.95€"
         }
     ];
 
@@ -65,13 +65,13 @@ function createConcepts(element) {
         const amountCell = document.createElement("td");
 
         // Asignar valores a las celdas
-        productCell = item.product;
-        descriptionCell = item.description;
-        quantityCell = item.quantity;
-        priceCell = item.price;
-        discountCell = item.discount;
-        taxCell = item.tax;
-        amountCell = item.amount;
+        productCell.textContent = item.product;
+        descriptionCell.textContent = item.description;
+        quantityCell.textContent = item.quantity;
+        priceCell.textContent = item.price;
+        discountCell.textContent = item.discount;
+        taxCell.textContent = item.tax;
+        amountCell.textContent = item.amount;
 
         // Añadir celdas a filas
         row.appendChild(productCell);
@@ -108,7 +108,7 @@ function createConcepts(element) {
 // Opciones de la barra de propiedades
 function conceptsProperties(element, editorBar) {
 
-     // Propiedades del texto
+    // Propiedades del texto
     fontFamilyProperty(element, editorBar);
     fontSizeProperty(element, editorBar);
 
