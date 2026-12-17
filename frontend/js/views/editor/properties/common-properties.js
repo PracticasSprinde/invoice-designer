@@ -10,9 +10,41 @@ function showProperties(element) {
     // Panel de propiedades
     editorBar.innerHTML = "";
 
-    // Propiedades del titulo
-    if (element.classList.contains("editor-title")) {
-        titleProperties(element, editorBar);
+    // Elementos con propiedades comunes
+    const standardElements = [
+        "editor-title",
+        "editor-issuer",
+        "editor-client",
+        "editor-number",
+        "editor-notes"
+    ];
+
+    // Propiedades comunes de titulo, emisor, cliente, numero, notas
+    if (standardElements.some(function (className) {
+        return element.classList.contains(className);
+    })) {
+        standardProperties(element, editorBar);
+        return;
+    }
+
+    // Elementos con propiedades comunes
+    const tableElements = [
+        "editor-concepts",
+        "editor-tax",
+        "editor-summary"
+    ];
+
+    // Propiedades comunes de conceptos, IVA y totales
+    if (tableElements.some(function (className) {
+        return element.classList.contains(className);
+    })) {
+        tableProperties(element, editorBar);
+        return;
+    }
+
+    // Propiedades de fecha
+    if (element.classList.contains("editor-date")) {
+        dateProperties(element, editorBar);
         return;
     }
 
@@ -22,51 +54,10 @@ function showProperties(element) {
         return;
     }
 
-    // propiedades de cliente
-    if (element.classList.contains("editor-client")) {
-        clientProperties(element, editorBar);
-        return;
-    }
-
-    // Propiedades de la fecha
-    if (element.classList.contains("editor-date")) {
-        dateProperties(element, editorBar);
-        return;
-    }
-
-    // Propiedades de número
-    if (element.classList.contains("editor-number")) {
-        numberProperties(element, editorBar);
-        return;
-    }
 
     // Propiedades del separador
     if (element.classList.contains("editor-divider")) {
         dividerProperties(element, editorBar);
-        return;
-    }
-
-    // Propiedades de la tabla de conceptos
-    if (element.classList.contains("editor-concepts")) {
-        conceptsProperties(element, editorBar);
-        return;
-    }
-
-    // Propiedades de la tabla de IVA
-    if (element.classList.contains("editor-tax")) {
-        taxProperties(element, editorBar);
-        return;
-    }
-
-    // Propiedades de la tabla de resumen
-    if (element.classList.contains("editor-summary")) {
-        summaryProperties(element, editorBar);
-        return;
-    }
-
-        // Propiedades de notas
-    if (element.classList.contains("editor-notes")) {
-        notesProperties(element, editorBar);
         return;
     }
 }
@@ -141,12 +132,87 @@ function getPropertyTargets(element) {
     if (selectedCells.length > 0) {
         return selectedCells;
 
-    // Si está seleccionada la tabla completa
+        // Si está seleccionada la tabla completa
     } else if (table) {
         return table.querySelectorAll("td, th");
 
-    // Si es un elemento normal
+        // Si es un elemento normal
     } else {
         return [element];
     }
+}
+
+// Función para unificar las llamadas de las propiedades de texto
+function textProperties(element, editorBar) {
+
+    // Propiedades del texto
+    fontFamilyProperty(element, editorBar);
+    fontSizeProperty(element, editorBar);
+
+    // Propiedades del separador
+    propertySeparator(editorBar);
+
+    // Propiedades de fuente
+    fontBoldProperty(element, editorBar);
+    fontItalicProperty(element, editorBar);
+    fontUnderlineProperty(element, editorBar);
+    textAlignProperty(element, editorBar);
+}
+
+// Función para unificar las llamadas de las propiedades de color
+function colorProperties(element, editorBar) {
+    colorProperty(element, editorBar, "color");
+    colorProperty(element, editorBar, "backgroundColor");
+}
+
+// Función para unificar las llamadas de las propiedades de borde
+function borderProperties(element, editorBar) {
+    colorProperty(element, editorBar, "borderColor");
+    borderStyleProperty(element, editorBar);
+    borderWidthProperty(element, editorBar);
+    borderRadiusProperty(element, editorBar);
+}
+
+// Función para unificar las llamadas de las propiedades comunes
+function standardProperties(element, editorBar) {
+    textProperties(element, editorBar);
+    propertySeparator(editorBar);
+    colorProperties(element, editorBar);
+    propertySeparator(editorBar);
+    borderProperties(element, editorBar);
+}
+
+// Función para unificar las llamadas de las propiedades de date
+function dateProperties(element, editorBar) {
+    standardProperties(element, editorBar);
+    propertySeparator(editorBar);
+    dateFormatproperty(element, editorBar);
+}
+
+// Función para unificar las llamadas de las propiedades de tablas
+function tableProperties(element, editorBar) { 
+    textProperties(element, editorBar);
+    propertySeparator(editorBar);
+    colorProperties(element, editorBar);
+    colorProperty(element, editorBar, "--table-border-color");
+    propertySeparator(editorBar);
+    tableBordersProperty(element, editorBar);
+    borderWidthProperty(element, editorBar, "--table-border-width");
+    borderStyleProperty(element, editorBar, "--table-border-style");
+}
+
+// Función para unificar las llamadas de las propiedades del logo
+function logoProperties(element, editorBar) {
+    imageProperty(element, editorBar);
+    propertySeparator(editorBar);
+    colorProperty(element, editorBar, "backgroundColor");
+    propertySeparator(editorBar);
+    borderProperties(element, editorBar);
+}
+
+// Función para unificar las llamadas de las propiedades del separador
+function dividerProperties(element, editorBar) {
+    colorProperty(element, editorBar, "borderColor");
+    borderStyleProperty(element, editorBar, "borderTopStyle");
+    borderWidthProperty(element, editorBar, "borderTopWidth");
 }
