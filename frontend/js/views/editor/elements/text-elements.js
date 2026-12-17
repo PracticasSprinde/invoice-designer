@@ -1,8 +1,22 @@
 // Función para añadir el titulo a la hoja
 function addTitle(){
 
-    //Función para añadir el cliente a la hoja
-    addElement("btn-title", "editor-title", "TÍTULO");
+    addElement("btn-title", "editor-title", "", function (element) {
+        renderText(element, "TÍTULO");
+    });
+}
+
+// Función para añadir una nota a la hoja
+function addNotes() {
+ 
+    addElement("btn-notes", "editor-notes", "" , function (element) {
+        renderText(element, "Escribe aquí tus observaciones...");
+    });
+}
+
+// Función para mostrar el número de factura
+function renderText(element, text) {
+    element.textContent = text || "";
 }
 
 // Función para añadir el número a la hoja
@@ -18,23 +32,13 @@ function renderNumber(element, number) {
     element.textContent = "Nº: " + number;
 }
 
-// Función para añadir una nota a la hoja
-function addNotes() {
- 
-    //Función para añadir una nota la hoja
-    addElement("btn-notes", "editor-notes", "Escribe aquí tus observaciones");
-
-}
-
 // Función para añadir la fecha a la hoja
 function addDate() {
 
-    //Función para añadir la fecha a la hoja
     addElement("btn-date", "editor-date", "", function(element) {
-
         // Fecha de ejemplo
         const exampleDate = new Date(2026, 11, 15);
-        renderDate(element, new Date(exampleDate));
+        renderDate(element, exampleDate);
     });
 }
 
