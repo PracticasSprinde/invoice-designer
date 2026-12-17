@@ -122,19 +122,12 @@ function startResizeTable(e, element, side) {
         }
     }
 
-    // Finalizar redimensionamiento
-    function stopResize() {
-
-        document.removeEventListener("mousemove", resize);
-        document.removeEventListener("mouseup", stopResize);
+    // Gestionar eventos de redimensionamiento
+    resizeEvents(resize, function () {
 
         // Eliminar guías
         removeGuide(invoiceSheet);
-    }
-
-    // Eventos del ratón
-    document.addEventListener("mousemove", resize);
-    document.addEventListener("mouseup", stopResize);
+    });
 }
 
 // Función para detectar guías al redimensionar una tabla
@@ -246,21 +239,16 @@ function detectColumnResize(element) {
     // Distancia de detección
     const tolerance = 5;
 
-    // Estado redimensionamiento
-    let isResizing = false;
 
-    // Crear línea de ajuste
-    const resizeLine = document.createElement("div");
-    resizeLine.classList.add("column-resize-line");
-    element.appendChild(resizeLine);
+    // Crear línea de ajuste vertical
+    const resizeLine = createResizeLine(element, "column-resize-line");
 
     // Recorrer celdas
     cells.forEach(function (cell) {
 
         cell.addEventListener("mousemove", function (e) {
 
-            // Evitar que la linea desaparezca
-            if (isResizing) {
+            if (element.dataset.resizing === "true") {
                 return;
             }
 
@@ -288,22 +276,7 @@ function detectColumnResize(element) {
             // Mostrar línea de ajuste
             if (isNearBorder && !isLastColumn) {
 
-                // Obtener dimensiones del elemento y tabla
-                const elementRect = element.getBoundingClientRect();
-                const tableRect = table.getBoundingClientRect();
-
-                // Posicionar línea
-                resizeLine.style.left = rect.right - elementRect.left
-                    - element.clientLeft + "px";
-
-                resizeLine.style.top = tableRect.top - elementRect.top
-                    - element.clientTop + "px";
-
-                // Ajustar altura de la línea
-                resizeLine.style.height = tableRect.height + "px";
-
-                // Mostrar línea
-                resizeLine.style.display = "block";
+                updateResizeLine(element, resizeLine, "vertical", rect.right);
 
             } else {
 
@@ -337,10 +310,10 @@ function detectColumnResize(element) {
             e.stopImmediatePropagation();
 
             // Iniciar redimensionamiento
-            isResizing = true;
+            element.dataset.resizing = "true";
 
             startResizeColumn(e, table, cell.cellIndex, resizeLine, function () {
-                isResizing = false;
+                delete element.dataset.resizing;
                 resizeLine.style.display = "none";
                 cell.style.cursor = "default";
             });
@@ -396,32 +369,13 @@ function startResizeColumn(e, table, columnIndex, resizeLine, onStop) {
 
         // Obtener dimensiones
         const rect = cell.getBoundingClientRect();
-        const elementRect = element.getBoundingClientRect();
-        const tableRect = table.getBoundingClientRect();
 
-        // Actualizar posición de la línea
-        resizeLine.style.left = rect.right - elementRect.left
-            - element.clientLeft + "px";
-
-        resizeLine.style.height = tableRect.height + "px";
-
-        // Mantener línea visible
-        resizeLine.style.display = "block";
+        // Actualizar línea de ajuste
+        updateResizeLine(element, resizeLine, "vertical", rect.right);
     }
 
-    // Finalizar redimensionamiento
-    function stopResize() {
-
-        document.removeEventListener("mousemove", resize);
-        document.removeEventListener("mouseup", stopResize);
-
-        // Finalizar estado de redimensionamiento
-        onStop();
-    }
-
-    // Eventos del ratón
-    document.addEventListener("mousemove", resize);
-    document.addEventListener("mouseup", stopResize);
+    // Gestionar eventos de redimensionamiento
+    resizeEvents(resize, onStop);
 }
 
 // Función para detectar la separación entre filas
@@ -436,16 +390,11 @@ function detectRowResize(element) {
     // Distancia de detección
     const tolerance = 5;
 
-    // Estado redimensionamiento
-    let isResizing = false;
-
     // Estado redimensionamiento borde superior
     let resizeFromTop = false;
 
     // Crear línea de ajuste horizontal
-    const resizeLine = document.createElement("div");
-    resizeLine.classList.add("row-resize-line");
-    element.appendChild(resizeLine);
+    const resizeLine = createResizeLine(element, "row-resize-line");
 
     // Recorrer celdas
     cells.forEach(function (cell) {
@@ -453,7 +402,7 @@ function detectRowResize(element) {
         cell.addEventListener("mousemove", function (e) {
 
             // Evitar que la linea desaparezca
-            if (isResizing) {
+            if (element.dataset.resizing === "true") {
                 return;
             }
 
@@ -475,25 +424,16 @@ function detectRowResize(element) {
                 || Math.abs(e.clientY - rect.bottom) <= tolerance;
 
             // Mostrar línea sin interferir con las columnas
+            // Mostrar línea sin interferir con las columnas
             if (isNearBorder && cell.style.cursor !== "ew-resize") {
 
                 cell.style.cursor = "ns-resize";
 
-                // Obtener dimensiones del elemento y tabla
-                const elementRect = element.getBoundingClientRect();
-                const tableRect = table.getBoundingClientRect();
-
-                // Posicionar línea horizontal
+                // Obtener borde seleccionado
                 const edge = resizeFromTop ? rect.top : rect.bottom;
 
-                resizeLine.style.top = edge - elementRect.top
-                    - element.clientTop + "px";;
-
-                // Ajustar ancho de la línea
-                resizeLine.style.width = tableRect.width + "px";
-
-                // Mostrar línea
-                resizeLine.style.display = "block";
+                // Actualizar línea de ajuste
+                updateResizeLine(element, resizeLine, "horizontal", edge);
 
             } else {
 
@@ -525,10 +465,10 @@ function detectRowResize(element) {
             e.stopImmediatePropagation();
 
             // Iniciar redimensionamiento
-            isResizing = true;
+            element.dataset.resizing = "true";
 
             startResizeRow(e, cell.parentElement, resizeLine, function () {
-                isResizing = false;
+                delete element.dataset.resizing;
                 resizeLine.style.display = "none";
                 cell.style.cursor = "default";
             }, resizeFromTop);
@@ -593,26 +533,81 @@ function startResizeRow(e, row, resizeLine, onStop, resizeFromTop = false) {
 
         // Obtener dimensiones actuales
         const rect = row.getBoundingClientRect();
-        const elementRect = element.getBoundingClientRect();
-        const tableRect = table.getBoundingClientRect();
 
-        // Actualizar posición de la línea
+        // Obtener borde seleccionado
         const edge = resizeFromTop ? rect.top : rect.bottom;
 
+        // Actualizar línea de ajuste
+        updateResizeLine(element, resizeLine, "horizontal", edge);
+    }
+
+    // Gestionar eventos de redimensionamiento
+    resizeEvents(resize, onStop);
+}
+
+// Función para crear una línea de redimensionamiento
+function createResizeLine(element, className) {
+
+    // Crear línea
+    const resizeLine = document.createElement("div");
+
+    // Añadir clase
+    resizeLine.classList.add(className);
+
+    // Añadir línea al elemento
+    element.appendChild(resizeLine);
+
+    return resizeLine;
+}
+
+// Función para posicionar la línea de redimensionamiento
+function updateResizeLine(element, resizeLine, direction, edge) {
+
+    // Obtener tabla
+    const table = element.querySelector("table");
+
+    // Obtener dimensiones
+    const elementRect = element.getBoundingClientRect();
+    const tableRect = table.getBoundingClientRect();
+
+    // Línea vertical
+    if (direction === "vertical") {
+
+        resizeLine.style.left = edge - elementRect.left
+            - element.clientLeft + "px";
+
+        resizeLine.style.top = tableRect.top - elementRect.top
+            - element.clientTop + "px";
+
+        resizeLine.style.height = tableRect.height + "px";
+
+    } else {
+
+        // Línea horizontal
         resizeLine.style.top = edge - elementRect.top
             - element.clientTop + "px";
 
-        // Mantener línea visible
-        resizeLine.style.display = "block";
+        resizeLine.style.left = tableRect.left - elementRect.left
+            - element.clientLeft + "px";
+
+        resizeLine.style.width = tableRect.width + "px";
     }
+
+    // Mostrar línea
+    resizeLine.style.display = "block";
+}
+
+// Función para gestionar los eventos de redimensionamiento
+function resizeEvents(resize, onStop) {
 
     // Finalizar redimensionamiento
     function stopResize() {
 
+        // Eliminar eventos
         document.removeEventListener("mousemove", resize);
         document.removeEventListener("mouseup", stopResize);
 
-        // Finalizar estado de redimensionamiento
+        // Ejecutar acción de finalización
         onStop();
     }
 
