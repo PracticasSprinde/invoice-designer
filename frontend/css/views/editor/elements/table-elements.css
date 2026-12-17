@@ -3,9 +3,8 @@
     box-sizing: border-box;
 }
 
-/* tabla de resumen */
-.summary-table,
-.tax-table {
+/* Estilos comunes de las tablas */
+.sheet-element table {
     width: 100%;
     border-collapse: collapse;
     font-family: inherit;
@@ -14,25 +13,30 @@
     --table-border-color: var(--color-text-muted);
 }
 
-/* Celdas */
-.summary-table td,
-.tax-table td {
+/* Celdas y cabeceras */
+.sheet-element table td,
+.sheet-element table th {
     --cell-padding-vertical: 8px;
     --cell-padding-horizontal: 10px;
     padding: var(--cell-padding-vertical) var(--cell-padding-horizontal);
     border: none;
     overflow-wrap: anywhere;
+    cursor: default;
 }
 
-/* columna labels */
-.summary-table td:first-child,
-.tax-table td:first-child {
+/* Alineación tabla impuestos */
+.tax-table th,
+.tax-table td {
+    text-align: center;
+}
+
+/* Alineación tabla resumen */
+.summary-table td:first-child {
     text-align: left;
 }
 
-/* columna amount */
-.summary-table td:last-child,
-.tax-table td:last-child {
+/* Alineación de los importes del resumen */
+.summary-table td:last-child {
     text-align: right;
 }
 
@@ -45,12 +49,6 @@
 /* Celda seleccionada */
 .cell-selected {
     box-shadow: inset 0 0 0 1000px rgba(59, 130, 246, 0.25);
-}
-
-/* Cursor para seleccionar celdas */
-.sheet-element table td,
-.sheet-element table th {
-    cursor: default;
 }
 
 /* Puntos de ajuste de las tablas */
