@@ -4,31 +4,35 @@
 }
 
 /* tabla de resumen */
-.summary-table {
+.summary-table,
+.tax-table {
     width: 100%;
     border-collapse: collapse;
+    font-family: inherit;
     --table-border-width: 1px;
     --table-border-style: solid;
     --table-border-color: var(--color-text-muted);
 }
 
 /* Celdas */
-.summary-table td {
+.summary-table td,
+.tax-table td {
     --cell-padding-vertical: 8px;
     --cell-padding-horizontal: 10px;
-
     padding: var(--cell-padding-vertical) var(--cell-padding-horizontal);
     border: none;
     overflow-wrap: anywhere;
 }
 
 /* columna labels */
-.summary-table td:first-child {
+.summary-table td:first-child,
+.tax-table td:first-child {
     text-align: left;
 }
 
 /* columna amount */
-.summary-table td:last-child {
+.summary-table td:last-child,
+.tax-table td:last-child {
     text-align: right;
 }
 
@@ -36,13 +40,6 @@
 .summary-table tr:last-child {
     font-weight: bold;
     font-size: 1.1em;
-}
-
-/* Heredar la fuente del elemento resumen */
-.summary-table,
-.summary-table tr,
-.summary-table td {
-    font-family: inherit;
 }
 
 /* Celda seleccionada */
