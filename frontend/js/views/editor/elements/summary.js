@@ -77,6 +77,7 @@ function createSummary(element) {
 
 }
 
+// Opciones de la barra de propiedades
 function summaryProperties(element, editorBar) {
 
     // Propiedades del texto
