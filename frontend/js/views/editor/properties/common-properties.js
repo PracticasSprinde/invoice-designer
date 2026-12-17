@@ -24,8 +24,8 @@ function showProperties(element) {
 
     // Propiedades de la fecha
     if (element.classList.contains("editor-date")) {
-        dateFormatproperty(element, editorBar);
-        propertySeparator(editorBar);
+        dateProperties(element, editorBar);
+        return;
     }
 
     // Propiedades de número
