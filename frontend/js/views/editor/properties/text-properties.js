@@ -266,7 +266,7 @@ function fontUnderlineProperty(element, editorBar) {
 
     // Comprobar si todos tienen lineado
     const isUnderline = Array.from(targets).every(function (target) {
-        return window.getComputedStyle(target).fontStyle === "underline";
+        return window.getComputedStyle(target).textDecorationLine.includes("underline");
     });
 
     // Marcar el botón como activo
