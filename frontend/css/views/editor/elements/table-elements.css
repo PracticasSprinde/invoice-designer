@@ -24,13 +24,15 @@
     cursor: default;
 }
 
-/* Alineación tabla impuestos */
+/* Alineación tabla conceptos e impuestos */
+.concepts-table th,
+.concepts-table td,
 .tax-table th,
 .tax-table td {
     text-align: center;
 }
 
-/* Alineación tabla resumen */
+/* Alineación filas tabla resumen */
 .summary-table td:first-child {
     text-align: left;
 }
