@@ -28,6 +28,12 @@ function showProperties(element) {
         propertySeparator(editorBar);
     }
 
+    // Propiedades de número
+    if (element.classList.contains("editor-number")) {
+        numberProperties(element, editorBar);
+        return;
+    }
+
     // Propiedades separador
     if (element.classList.contains("editor-divider")) {
         dividerProperties(element, editorBar);
@@ -40,7 +46,7 @@ function showProperties(element) {
         return;
     }
 
-        // Propiedades titulo
+        // Propiedades notas
     if (element.classList.contains("editor-notes")) {
         notesProperties(element, editorBar);
         return;
