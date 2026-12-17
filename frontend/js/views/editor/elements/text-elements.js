@@ -4,19 +4,17 @@ function addTitle(){
     addElement("btn-title", "editor-title", "TÍTULO");
 }
 
+// Función para añadir el número a la hoja
 function addNumber() {
- 
-    //Función para añadir el numero a la hoja
-    addElement("btn-number", "editor-number", "", getNumber);
 
+    addElement("btn-number", "editor-number", "", function (element) {
+        renderNumber(element, "001/26");
+    });
 }
 
-function getNumber(element) {
-
-    const newNumber = "001/26"
-
-    element.textContent = "Nº: " + newNumber;
-
+// Función para mostrar el número de factura
+function renderNumber(element, number) {
+    element.textContent = "Nº: " + number;
 }
 
 function addNotes() {
