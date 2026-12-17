@@ -23,44 +23,6 @@ function createClient(element) {
         issuer_id: "1"
     };
 
-    // Unir nombre y apellido
-    const fullName = (clientData.name + " " + (clientData.last_name || "")).trim();
-
-    // Unir codigo postal y ciudad
-    const fullCity = clientData.postal_code + " " + clientData.city;
-
-    // Mostra empresa antes que nombre
-    const clientName = clientData.enterprise || fullName;
-
-    // Datos que se van a mostrar
-    const allowedFields = [
-        "name",
-        "cif_nif",
-        "email",
-        "phone",
-        "address",
-        "postal_code",
-        "country"
-    ];
-
-    // Recorrer valores permitidos
-    allowedFields.forEach(function (field) {
-
-        // Obtener valor de cliente
-        let value = clientData[field];
-
-        // Asignamos nombre completa
-        value = field === "name" ? clientName : value;
-
-        // Asignamos codigo postal + ciudad 
-        value = field === "postal_code" ? fullCity : value;
-
-        // Crear linea para cada valor
-        if (value) {
-            const client = document.createElement("div");
-            client.textContent = value;
-            element.appendChild(client);
-        }
-
-    });
+    // Mostrar los datos del cliente
+    renderBillingData(element, clientData);
 }

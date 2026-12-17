@@ -12,8 +12,8 @@ function createIssuer(element) {
     const issuerData = {
         issuer_id: "1",
         name: "Sara",
-        last_name: "Pascual",
-        enterprise: "",
+        last_name: "",
+        enterprise: "OtakuShop",
         cif_nif: "41773798F",
         email: "sara@gmail.com",
         phone: "333555777",
@@ -23,44 +23,6 @@ function createIssuer(element) {
         country: "España",
     };
 
-    // Unir nombre y apellido
-    const fullName = (issuerData.name + " " + (issuerData.last_name || "")).trim();
-
-    // Unir codigo postal y ciudad
-    const fullCity = issuerData.postal_code + " " + issuerData.city;
-
-    // Mostra empresa antes que nombre
-    const issuerName = issuerData.enterprise || fullName;
-
-    // Datos que se van a mostrar
-    const allowedFields = [
-        "name",
-        "cif_nif",
-        "email",
-        "phone",
-        "address",
-        "postal_code",
-        "country"
-    ];
-
-    // Recorrer valores permitidos
-    allowedFields.forEach(function (field) {
-
-        // Obtener valor de cliente
-        let value = issuerData[field];
-
-        // Asignamos nombre completa
-        value = field === "name" ? issuerName : value;
-
-        // Asignamos codigo postal + ciudad 
-        value = field === "postal_code" ? fullCity : value;
-
-        // Crear linea para cada valor
-        if (value) {
-            const issuer = document.createElement("div");
-            issuer.textContent = value;
-            element.appendChild(issuer);
-        }
-
-    });
+    // Mostrar los datos del emisor
+    renderBillingData(element, issuerData);
 }
