@@ -284,16 +284,3 @@ function clipDivider(element) {
     // Aplicar recorte visual
     element.style.clipPath = "polygon(" + points.join(", ") + ")";
 }
-
-// Función para mostrar las propiedades del separador
-function dividerProperties(element, editorBar) {
-
-    // Color del separador
-    colorProperty(element, editorBar, "borderColor");
-
-    // Tipo de línea
-    borderStyleProperty(element, editorBar, "borderTopStyle");
-
-    // Grosor de la línea
-    borderWidthProperty(element, editorBar, "borderTopWidth");
-}

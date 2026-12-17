@@ -390,25 +390,3 @@ function imageProperty(element, editorBar) {
     });
 
 }
-
-// Función para mostrar las propiedades del logo
-function logoProperties(element, editorBar) {
-
-    // Selector de imagen
-    imageProperty(element, editorBar);
-
-    // Separador
-    propertySeparator(editorBar);
-
-    // Color
-    colorProperty(element, editorBar, "backgroundColor")
-
-    // Separador
-    propertySeparator(editorBar);
-
-    //Borde
-    borderStyleProperty(element, editorBar);
-    borderWidthProperty(element, editorBar);
-    borderRadiusProperty(element, editorBar);
-
-}

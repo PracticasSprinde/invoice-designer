@@ -90,37 +90,3 @@ function createTax(element) {
     // Ajustar filas
     detectRowResize(element);
 }
-
-// Opciones de la barra de propiedades
-function taxProperties(element, editorBar) {
-
-    // Propiedades del texto
-    fontFamilyProperty(element, editorBar);
-    fontSizeProperty(element, editorBar);
-
-    // Propiedades del separador
-    propertySeparator(editorBar);
-
-    // Propiedades de fuente
-    fontBoldProperty(element, editorBar);
-    fontItalicProperty(element, editorBar);
-    fontUnderlineProperty(element, editorBar);
-    textAlignProperty(element, editorBar);
-
-    // Propiedades del separador
-    propertySeparator(editorBar);
-
-    // Propiedades de colors
-    colorProperty(element, editorBar, "color");
-    colorProperty(element, editorBar, "backgroundColor");
-    colorProperty(element, editorBar, "--table-border-color");
-
-    // Propiedades del separador
-    propertySeparator(editorBar);
-
-    // Propiedades de borde
-    tableBordersProperty(element, editorBar);
-    borderWidthProperty(element, editorBar, "--table-border-width");
-    borderStyleProperty(element, editorBar, "--table-border-style");
-
-}
