@@ -10,7 +10,7 @@ function showProperties(element) {
     // Panel de propiedades
     editorBar.innerHTML = "";
 
-    // Propiedades titulo
+    // Propiedades del titulo
     if (element.classList.contains("editor-title")) {
         titleProperties(element, editorBar);
         return;
@@ -34,25 +34,31 @@ function showProperties(element) {
         return;
     }
 
-    // Propiedades separador
+    // Propiedades del separador
     if (element.classList.contains("editor-divider")) {
         dividerProperties(element, editorBar);
         return;
     }
 
-    // Propiedades tabla IVA
+    // Propiedades de la tabla de conceptos
+    if (element.classList.contains("editor-concepts")) {
+        conceptsProperties(element, editorBar);
+        return;
+    }
+
+    // Propiedades de la tabla de IVA
     if (element.classList.contains("editor-tax")) {
         taxProperties(element, editorBar);
         return;
     }
 
-    // Propiedades resumen
+    // Propiedades de la tabla de resumen
     if (element.classList.contains("editor-summary")) {
         summaryProperties(element, editorBar);
         return;
     }
 
-        // Propiedades notas
+        // Propiedades de notas
     if (element.classList.contains("editor-notes")) {
         notesProperties(element, editorBar);
         return;
