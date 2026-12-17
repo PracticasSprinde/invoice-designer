@@ -40,6 +40,12 @@ function showProperties(element) {
         return;
     }
 
+    // Propiedades tabla IVA
+    if (element.classList.contains("editor-tax")) {
+        taxProperties(element, editorBar);
+        return;
+    }
+
     // Propiedades resumen
     if (element.classList.contains("editor-summary")) {
         summaryProperties(element, editorBar);
