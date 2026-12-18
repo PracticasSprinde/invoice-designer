@@ -1,8 +1,14 @@
+//Función para añadir la línea de separación a la hoja
 function addDivider() {
 
-    //Función para añadir la línea de separación a la hoja
-    addElement("btn-divider", "editor-divider", "", resizeDivider);
+    addElement("btn-divider", "editor-divider", "", function (element) {
 
+        // Añadir puntos de ajuste
+        resizeDivider(element);
+
+        // Añadir punto de rotación
+        rotateDivider(element);
+    });
 }
 
 // Puntos de ajuste
@@ -27,9 +33,6 @@ function resizeDivider(element) {
 
         });
     });
-
-    // Añadir punto de rotación
-    rotateDivider(element);
 }
 
 // Iniciar cambio de longitud del separador
@@ -49,6 +52,10 @@ function startResizeDivider(e, element, side) {
     //Convertir rotación en radianes
     const angle = rotation * Math.PI / 180;
 
+    // Calcular seno y coseno del ángulo
+    const cosAngle = Math.cos(angle);
+    const sinAngle = Math.sin(angle);
+
     // Ancho inicial del separador
     const initialWidth = element.offsetWidth;
 
@@ -59,43 +66,29 @@ function startResizeDivider(e, element, side) {
     // longitud mínima del separador 
     const minWidth = 30;
 
+    // Dirección del extremo seleccionado
+    const direction = side === "right" ? 1 : -1;
+
     // Modifica longitud
     function resize(e) {
 
         // Distancia recorrida ratón
         const moveX = e.clientX - startX;
-        const moveY = e.clientY -startY;
+        const moveY = e.clientY - startY;
 
         // Desplazamiento en dirección separador
-        const distance = moveX * Math.cos(angle) + moveY * Math.sin(angle);
+        const distance = moveX * cosAngle + moveY * sinAngle;
 
-        // Valores nuevos separador
-        let newWidth = initialWidth;
-
-        // Modificar extremo derecho
-        if (side === "right") {
-
-            // Limite ancho
-            newWidth = Math.max(minWidth, initialWidth + distance);
-        }
-
-        // Modificar extremo izquierdo
-        if (side === "left") {
-
-            // Limite ancho
-            newWidth = Math.max(minWidth, initialWidth - distance);
-        }
+        // Calcular nueva longitud respetando el mínimo
+        const newWidth = Math.max(minWidth, initialWidth + distance * direction);
 
         // Diferencia entre ancho nuevo e inicial
         const widthDifference = newWidth - initialWidth;
 
-        // Dirección del extremo seleccionado
-        const direction = side === "right" ? 1 : -1;
-
         // Calcular nueva posición
-        const newLeft = initialLeft - widthDifference / 2 + direction * widthDifference / 2 * Math.cos(angle);
+        const newLeft = initialLeft - widthDifference / 2 + direction * widthDifference / 2 * cosAngle;
 
-        const newTop = initialTop + direction * widthDifference / 2 * Math.sin(angle);
+        const newTop = initialTop + direction * widthDifference / 2 * sinAngle;
 
         // Aplicar nueva posición y ancho
         element.style.width = newWidth + "px";
@@ -103,18 +96,8 @@ function startResizeDivider(e, element, side) {
         element.style.top = newTop + "px";
     }
 
-    // Finalizar resize
-    function stopResize() {
-
-        // Eventos del ratón
-        document.removeEventListener("mousemove", resize);
-        document.removeEventListener("mouseup", stopResize);
-    }
-
-    // Eventos del ratón
-    document.addEventListener("mousemove", resize);
-    document.addEventListener("mouseup", stopResize);
-
+    // Gestionar eventos de redimensionamiento
+    resizeEvents(resize);
 }
 
 // Punto de rotación del separador
@@ -173,7 +156,7 @@ function startRotateDivider(e, element) {
         );
 
         // Calcular rotación grados
-        let  rotation = initialRotation + (currentAngle - startAngle) * 180 / Math.PI;
+        let rotation = initialRotation + (currentAngle - startAngle) * 180 / Math.PI;
 
         // Ángulo magnético
         const snapAngle = Math.round(rotation / 90) * 90;
@@ -182,11 +165,11 @@ function startRotateDivider(e, element) {
         const tolerance = 3;
 
         // Ajustar al acercar al ángulo magnético
-        if(Math.abs(rotation - snapAngle) <= tolerance) {
+        if (Math.abs(rotation - snapAngle) <= tolerance) {
             rotation = snapAngle;
         }
 
-        
+
         // Aplicar rotación
         element.style.transform = "rotate(" + rotation + "deg)";
 
@@ -198,18 +181,8 @@ function startRotateDivider(e, element) {
 
     }
 
-    // Finalizar rotación
-    function stopRotate() {
-
-        // Eventos del ratón
-        document.removeEventListener("mousemove", rotate);
-        document.removeEventListener("mouseup", stopRotate);
-    }
-
-    // Eventos del ratón
-    document.addEventListener("mousemove", rotate);
-    document.addEventListener("mouseup", stopRotate);
-
+    // Gestionar eventos de rotación
+    resizeEvents(rotate);
 }
 
 // Actualizar cursor según la rotación del separador
