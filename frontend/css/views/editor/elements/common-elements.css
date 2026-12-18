@@ -17,6 +17,12 @@
     outline-offset: 2px;
 }
 
+/* Elemento superpuesto */
+.sheet-element.overlapping {
+    outline: 1px dashed var(--color-btn-hover);
+    outline-offset: 2px;
+}
+
 /* Contenido de texto editable */
 .editable-text {
     cursor: text;
