@@ -50,8 +50,10 @@
     /* Separación de filas */
     --color-separate-border: color-mix(in srgb, var(--color-btn-hover) 35%, var(--color-card));
 
-    /* Color guias */
+    /* Color guias, celda seleccionada y lineas de ajuste */
     --color-alignment-guide: #ff0000;
+    --color-cell-selected: #3B82F640;
+    --color-line-adjust: #3b82f6;
 }
 
 
