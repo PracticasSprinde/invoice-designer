@@ -225,6 +225,10 @@ function clipDivider(element) {
     const rotation = Number(element.dataset.rotation || 0);
     const angle = rotation * Math.PI / 180;
 
+    // Calcular seno y coseno del ángulo
+    const cosAngle = Math.cos(angle);
+    const sinAngle = Math.sin(angle);
+
     // Centro del separador
     const centerX = element.offsetWidth / 2;
     const centerY = element.offsetHeight / 2;
@@ -245,11 +249,8 @@ function clipDivider(element) {
         const y = corner[1] - element.offsetTop - centerY;
 
         // Compensar la rotación
-        const clipX = x * Math.cos(angle) +
-            y * Math.sin(angle) + centerX;
-
-        const clipY = -x * Math.sin(angle) +
-            y * Math.cos(angle) + centerY;
+        const clipX = x * cosAngle + y * sinAngle + centerX;
+        const clipY = -x * sinAngle + y * cosAngle + centerY;
 
         return clipX + "px " + clipY + "px";
     });
