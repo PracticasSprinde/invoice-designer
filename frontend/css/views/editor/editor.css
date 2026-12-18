@@ -116,6 +116,7 @@
     font-size: 14px;
     box-shadow: none;
 }
+
 /* Campo nombre de plantilla (focus) */
 .editor-controls input:focus {
     border-color: var(--color-input-focus);
@@ -214,8 +215,30 @@
     border-radius: 15px;
     min-width: 0;
     min-height: 0;
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
     container-type: size;
+}
+
+/* Barra de desplazamiento del editor */
+.editor-workspace::-webkit-scrollbar {
+    width: 8px;
+}
+
+/* Fondo de la barra */
+.editor-workspace::-webkit-scrollbar-track {
+    background-color: transparent;
+}
+
+/* Indicador de desplazamiento */
+.editor-workspace::-webkit-scrollbar-thumb {
+    background-color: var(--color-separate-border);
+    border-radius: 10px;
+}
+
+/* Indicador al pasar el ratón */
+.editor-workspace::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-btn-hover);
 }
 
 /* hoja factura */
@@ -251,6 +274,7 @@
     align-items: center;
     gap: 20px;
     width: 100%;
+    flex-shrink: 0;
 }
 
 /* Botón añadir hoja */
