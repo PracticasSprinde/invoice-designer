@@ -132,3 +132,24 @@ document.addEventListener("keydown", function (event) {
         }
     }
 });
+
+// Función para gestionar los eventos de redimensionamiento
+function resizeEvents(resize, onStop = null) {
+
+    // Finalizar redimensionamiento
+    function stopResize() {
+
+        // Eliminar eventos
+        document.removeEventListener("mousemove", resize);
+        document.removeEventListener("mouseup", stopResize);
+
+        // Ejecutar acción de finalización si existe
+        if (onStop !== null) {
+            onStop();
+        }
+    }
+
+    // Eventos del ratón
+    document.addEventListener("mousemove", resize);
+    document.addEventListener("mouseup", stopResize);
+}
