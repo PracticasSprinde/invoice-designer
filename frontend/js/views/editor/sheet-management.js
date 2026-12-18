@@ -46,8 +46,6 @@ function addSheet() {
         updatePagesList();
 
     })
-
-
 }
 
 // Actualizar miniaturas de las páginas
@@ -64,13 +62,20 @@ function updatePagesList() {
 
     sheets.forEach(function (sheet, index) {
 
+        // Crear contenedor de hoja
         const containerSheet = document.createElement("div");
         containerSheet.classList.add("page-item");
+
+        // Resaltar miniatura de la hoja activa
+        if (sheet.classList.contains("active-sheet")) {
+            containerSheet.classList.add("selected");
+        }
 
         // Crear miniatura de hoja
         const smallView = document.createElement("div");
         smallView.classList.add("small-sheet");
 
+        // Crear numero de pagina de hoja
         const pageNumber = document.createElement("span");
         pageNumber.classList.add("page-number");
 
@@ -104,7 +109,7 @@ function selectSheet(sheet) {
     // Obtener todas las hojas
     const sheets = document.querySelectorAll(".invoice-pages .invoice-sheet");
 
-    sheets.forEach(function(item) {
+    sheets.forEach(function (item) {
 
         // Quitar resalte selector
         item.classList.remove("active-sheet");
@@ -113,4 +118,7 @@ function selectSheet(sheet) {
 
     // Añadir resalte selector
     sheet.classList.add("active-sheet");
+
+    // Actualizar selección de miniaturas
+    updatePagesList();
 }
