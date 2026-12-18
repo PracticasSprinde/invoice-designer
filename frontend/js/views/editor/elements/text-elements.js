@@ -1,5 +1,5 @@
 // Función para añadir el titulo a la hoja
-function addTitle(){
+function addTitle() {
 
     addElement("btn-title", "editor-title", "", function (element) {
         renderText(element, "TÍTULO");
@@ -8,15 +8,27 @@ function addTitle(){
 
 // Función para añadir una nota a la hoja
 function addNotes() {
- 
-    addElement("btn-notes", "editor-notes", "" , function (element) {
+
+    addElement("btn-notes", "editor-notes", "", function (element) {
         renderText(element, "Escribe aquí tus observaciones...");
     });
 }
 
-// Función para mostrar el número de factura
+// Función para mostrar contenido de texto editable
 function renderText(element, text) {
-    element.textContent = text || "";
+
+    // Crear contenedor de texto
+    const textContent = document.createElement("div");
+    textContent.classList.add("editable-text");
+
+    // Permitir edición
+    textContent.contentEditable = true;
+
+    // Establecer contenido
+    textContent.textContent = text || "";
+
+    // Añadir texto al elemento
+    element.appendChild(textContent);
 }
 
 // Función para añadir el número a la hoja
@@ -35,7 +47,7 @@ function renderNumber(element, number) {
 // Función para añadir la fecha a la hoja
 function addDate() {
 
-    addElement("btn-date", "editor-date", "", function(element) {
+    addElement("btn-date", "editor-date", "", function (element) {
         // Fecha de ejemplo
         const exampleDate = new Date(2026, 11, 15);
         renderDate(element, exampleDate);
@@ -46,7 +58,7 @@ function addDate() {
 function renderDate(element, date) {
 
     // Guardar fecha original
-element.dataset.dateValue = date.toISOString();
+    element.dataset.dateValue = date.toISOString();
 
     // Comprobar si hay formato guardado
     if (!element.dataset.dateFormat) {
