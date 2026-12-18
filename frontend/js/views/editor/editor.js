@@ -13,6 +13,7 @@ function initEditor() {
     addTax();
     addSummary();
     addNotes();
+    togglePagesPanel();
 
     // Botón mostrar cuadrícula
     document.querySelector(".btn-grid").addEventListener("click", toggleGrid);
