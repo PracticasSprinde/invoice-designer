@@ -1,37 +1,17 @@
 // Funcion para inicializar la vista del editor
 function initEditor() {
 
-    // LLamada a la función de añadir logo
+    // Inicializar elementos del editor
     addTitle();
-
-    // LLamada a la función de añadir logo
     addLogo();
-
-    // LLamada a la función de añadir emisor
     addIssuer();
-
-    // LLamada a la función de añadir cliente
     addClient();
-
-    // LLamada a la función de añadir fecha
     addDate();
-
-    // LLamada a la función de añadir numero
     addNumber();
-
-    // LLamada a la función de añadir el separador
     addDivider();
-
-    // LLamada a la función de añadir los conceptos
     addConcepts();
-
-    // LLamada a la función de añadir el IVA
     addTax();
-
-    // LLamada a la función de añadir los totales
     addSummary();
-
-    // LLamada a la función de añadir una nota
     addNotes();
 
     // Botón mostrar cuadrícula
