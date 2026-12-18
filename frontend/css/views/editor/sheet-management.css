@@ -1,0 +1,88 @@
+/* Panel lateral de páginas */
+.editor-pages-panel {
+    position: absolute;
+    top: 61px;
+    right: 0;
+    height: calc(89.1cqh + 4px);
+    max-height: calc(100% - 63px);
+    display: flex;
+    align-items: stretch;
+    z-index: 30;
+}
+
+/* Panel lateral abierto */
+.editor-pages-panel.open {
+    background-color: color-mix(in srgb, var(--color-primary-hover) 65%, transparent);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--color-separate-border);
+    border-radius: 12px;
+    box-shadow: -4px 0 15px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+}
+
+/* Contenido del panel de páginas */
+.pages-panel-content {
+    width: 180px;
+    height: 100%;
+    min-height: 0;
+    padding: 15px;
+    display: none;
+}
+
+/* Mostrar panel de páginas */
+.editor-pages-panel.open .pages-panel-content {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Botón lateral del panel */
+.btn-toggle-pages {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    align-self: stretch;
+    flex-shrink: 0;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background-color: transparent;
+    backdrop-filter: none;
+    color: var(--color-text);
+    font-size: 15px;
+    cursor: pointer;
+    min-height: 40px;
+}
+
+/* Hover botón lateral */
+.btn-toggle-pages:hover {
+    background-color: color-mix(in srgb, var(--color-btn-hover) 25%, transparent);
+}
+
+/* Cabecera del panel */
+.pages-panel-header {
+    padding-bottom: 10px;
+    flex-shrink: 0;
+    border-bottom: 1px solid var(--color-separate-border);
+    color: var(--color-text);
+}
+
+/* Título del panel */
+.pages-panel-header h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* Contenedor de miniaturas */
+.pages-list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+/* Botón con el panel abierto */
+.editor-pages-panel.open .btn-toggle-pages {
+    border: none;
+    border-radius: 0;
+}
