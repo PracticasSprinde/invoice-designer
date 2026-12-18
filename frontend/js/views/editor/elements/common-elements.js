@@ -19,21 +19,6 @@ function addElement(buttonId, elementClass, text, callback = null) {
         // Elemento mostrado al añadirse a la hoja
         element.textContent = text;
 
-        // Permite editar solamente los elementos de texto
-        if (elementClass === "editor-title" || elementClass === "editor-notes") {
-
-            // Permitir edición con doble clic
-            element.addEventListener("dblclick", function () {
-                element.contentEditable = true;
-                element.focus();
-            });
-
-            // Desactivar la edición al perder el foco
-            element.addEventListener("blur", function () {
-                element.contentEditable = false;
-            });
-        }
-
         // Añade la linea dentro del HTML
         invoiceSheet.appendChild(element);
 
@@ -105,7 +90,7 @@ function deselectElement() {
         }
     });
 
-     // Obtener las celdas seleccionadas
+    // Obtener las celdas seleccionadas
     const cells = document.querySelectorAll(".cell-selected");
 
     // Eliminar la selección de las celdas
@@ -161,8 +146,8 @@ function moveElement(element) {
     // Evento al pulsar elemento
     element.addEventListener("mousedown", function (e) {
 
-        // Evitar mover el elemento mientras se edita
-        if (element.isContentEditable) {
+        // Evitar mover el elemento al editar el texto
+        if (e.target.closest(".editable-text")) {
             return;
         }
 
