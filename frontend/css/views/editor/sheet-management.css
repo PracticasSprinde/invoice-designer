@@ -2,7 +2,7 @@
 .editor-pages-panel {
     position: absolute;
     top: 61px;
-    right: 0;
+    right: 25px;
     height: calc(89.1cqh + 4px);
     max-height: calc(100% - 63px);
     display: flex;
