@@ -41,7 +41,48 @@ function addSheet() {
 
         // Añadir hoja contenedor
         container.appendChild(sheet);
+
+        // Añadir miniatura al panel
+        updatePagesList();
+
     })
 
+
+}
+
+// Actualizar miniaturas de las páginas
+function updatePagesList() {
+
+    // Obtener contenedor
+    const container = document.querySelector(".pages-list");
+
+    // Obtener hojas
+    const sheets = document.querySelectorAll(".invoice-pages .invoice-sheet");
+
+    // Limpiar contenedor
+    container.innerHTML = "";
+
+    sheets.forEach(function (sheet, index) {
+
+        const containerSheet = document.createElement("div");
+        containerSheet.classList.add("page-item");
+
+        // Crear miniatura de hoja
+        const smallView = document.createElement("div");
+        smallView.classList.add("small-sheet");
+
+        const pageNumber = document.createElement("span");
+        pageNumber.classList.add("page-number");
+
+        // Añadir miniatura al contenedor
+        container.appendChild(containerSheet);
+        containerSheet.appendChild(smallView);
+        containerSheet.appendChild(pageNumber);
+
+
+        // Mostrar número página
+        pageNumber.textContent = "Página " + (index + 1);
+
+    });
 
 }
