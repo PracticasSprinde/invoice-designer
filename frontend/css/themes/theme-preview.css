@@ -1,0 +1,82 @@
+/* Distribución miniaturas */
+.theme-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px;
+    margin-bottom: 20px;
+}
+
+/* Forma de las miniaturas */
+.theme-option {
+    width: 100px;
+    height: 65px;
+    border-radius: 10px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    padding: 0;
+    overflow: hidden;
+    position: relative;
+    background-color: var(--color-gradient-end);
+}
+
+/* Primera onda de la miniatura */
+.theme-option::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 100%;
+    height: 45%;
+    pointer-events: none;
+
+    background: var(--color-gradient-start);
+    opacity: 0.60;
+
+    clip-path: shape(
+        from 0% 100%,
+        curve to 55% 40% with 25% 100% / 35% 20%,
+        curve to 100% 0% with 75% 60% / 90% 30%,
+        line to 100% 100%,
+        close
+    );
+}
+
+/* Primera onda de la miniatura oscura */
+.theme-option[data-theme="dark"]::before {
+    opacity: 0.20;
+}
+
+/* Segunda onda de la miniatura */
+.theme-option::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 100%;
+    height: 30%;
+    pointer-events: none;
+
+    background: var(--color-primary-hover-2);
+    opacity: 0.40;
+
+    clip-path: shape(
+        from 0% 100%,
+        curve to 65% 45% with 35% 100% / 45% 25%,
+        curve to 100% 0% with 80% 60% / 95% 20%,
+        line to 100% 100%,
+        close
+    );
+}
+
+/* Segunda onda de la miniatura oscura */
+.theme-option[data-theme="dark"]::after {
+    background: var(--color-gradient-start);
+    opacity: 0.25;
+}
+
+/* Miniatura seleccionada */
+.theme-option.selected {
+    outline: 2px solid var(--color-btn-hover);
+    outline-offset: 3px;
+}
