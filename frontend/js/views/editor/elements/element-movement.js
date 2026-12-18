@@ -65,6 +65,13 @@ function moveElement(element) {
 
             // Detecta elementos superpuestos
             detectOverlap(invoiceSheet, element);
+
+            // Actualizar recorte del separador si no está seleccionado
+            if (element.classList.contains("editor-divider") &&
+                !element.classList.contains("selected")) {
+
+                clipDivider(element);
+            }
         }
 
         // Función para soltar el elemento
