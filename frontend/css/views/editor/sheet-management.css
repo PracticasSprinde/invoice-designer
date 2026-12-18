@@ -40,13 +40,13 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 20px;
+    width: 25px;
     align-self: stretch;
     flex-shrink: 0;
     padding: 0;
-    border: 1px solid transparent;
     border-radius: 8px;
-    background-color: transparent;
+    border: 1px solid var(--color-separate-border);
+    background-color: color-mix(in srgb, var(--color-btn-hover) 15%, transparent);
     backdrop-filter: none;
     color: var(--color-text);
     font-size: 15px;
@@ -72,6 +72,7 @@
     margin: 0;
     font-size: 16px;
     font-weight: 600;
+    text-align: center;
 }
 
 /* Contenedor de miniaturas */
@@ -85,6 +86,13 @@
 .editor-pages-panel.open .btn-toggle-pages {
     border: none;
     border-radius: 0;
+    border-right: 1px solid var(--color-separate-border);
+    background-color: color-mix(in srgb, var(--color-btn-hover) 15%, transparent);
+}
+
+/* Hover del botón de cerrar */
+.editor-pages-panel.open .btn-toggle-pages:hover {
+    background-color: color-mix(in srgb, var(--color-btn-hover) 35%, transparent);
 }
 
 /* Lista de miniaturas */
