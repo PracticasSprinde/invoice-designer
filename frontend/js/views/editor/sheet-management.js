@@ -79,9 +79,17 @@ function updatePagesList() {
         containerSheet.appendChild(smallView);
         containerSheet.appendChild(pageNumber);
 
-
         // Mostrar número página
         pageNumber.textContent = "Página " + (index + 1);
+
+        // Desplazarse hasta la hoja seleccionada
+        containerSheet.addEventListener("click", function () {
+            sheet.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+
+        });
 
     });
 
