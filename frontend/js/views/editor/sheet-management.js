@@ -84,6 +84,9 @@ function updatePagesList() {
 
         // Desplazarse hasta la hoja seleccionada
         containerSheet.addEventListener("click", function () {
+
+            selectSheet(sheet);
+
             sheet.scrollIntoView({
                 behavior: "smooth",
                 block: "start"
@@ -93,4 +96,21 @@ function updatePagesList() {
 
     });
 
+}
+
+// Seleccionar hoja activa
+function selectSheet(sheet) {
+
+    // Obtener todas las hojas
+    const sheets = document.querySelectorAll(".invoice-pages .invoice-sheet");
+
+    sheets.forEach(function(item) {
+
+        // Quitar resalte selector
+        item.classList.remove("active-sheet");
+
+    });
+
+    // Añadir resalte selector
+    sheet.classList.add("active-sheet");
 }
