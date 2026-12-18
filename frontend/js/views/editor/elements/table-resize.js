@@ -596,22 +596,3 @@ function updateResizeLine(element, resizeLine, direction, edge) {
     // Mostrar línea
     resizeLine.style.display = "block";
 }
-
-// Función para gestionar los eventos de redimensionamiento
-function resizeEvents(resize, onStop) {
-
-    // Finalizar redimensionamiento
-    function stopResize() {
-
-        // Eliminar eventos
-        document.removeEventListener("mousemove", resize);
-        document.removeEventListener("mouseup", stopResize);
-
-        // Ejecutar acción de finalización
-        onStop();
-    }
-
-    // Eventos del ratón
-    document.addEventListener("mousemove", resize);
-    document.addEventListener("mouseup", stopResize);
-}
