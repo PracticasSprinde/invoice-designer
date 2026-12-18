@@ -21,3 +21,27 @@ function togglePagesPanel() {
         button.setAttribute("aria-expanded", isOpen);
     });
 }
+
+// Funcion par añadir hoja en el panel lateral
+function addSheet() {
+
+    // Obtener botón para añadir hoja
+    const addButton = document.querySelector(".btn-add-page");
+
+    // Obtener contenedor para añadir hoja
+    const container = document.querySelector(".invoice-pages");
+
+    addButton.addEventListener("click", function () {
+
+        // crear nueva hoja
+        const sheet = document.createElement("div")
+
+        // Añadir clase de la hoja
+        sheet.classList.add("invoice-sheet");
+
+        // Añadir hoja contenedor
+        container.appendChild(sheet);
+    })
+
+
+}
