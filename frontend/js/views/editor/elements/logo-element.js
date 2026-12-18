@@ -1,41 +1,30 @@
+//Función para añadir el logo a la hoja
 function addLogo() {
 
-    const txtElement = "Doble clic para añadir imagen";
+    addElement("btn-logo", "editor-logo", "", function (element) {
 
-    //Función para añadir el logo a la hoja
-    addElement("btn-logo", "editor-logo", txtElement, selectLogoImage);
-}
+        // Icono del logo
+        const icon = document.createElement("i");
+        icon.classList.add("bi", "bi-image");
 
-// Función para seleccionar la imagen del logo
-function selectLogoImage(element) {
+        // Texto del logo
+        const span = document.createElement("span");
+        span.classList.add("logo-text");
+        span.textContent = "Doble clic para añadir imagen";
+        // Añadir icono y texto
+        element.appendChild(icon);
+        element.appendChild(span);
 
-    // Obtener texto del elemento
-    const text = element.textContent;
+        // Abrir selector de imagen con doble clic
+        element.addEventListener("dblclick", function () {
 
-    // Vaciar contenido
-    element.innerHTML = "";
+            openLogoImage(element);
+        });
 
-    // Icono del logo
-    const icon = document.createElement("i");
-    icon.classList.add("bi", "bi-image");
+        // Redimensionamiento
+        resizeElement(element);
 
-    // Texto del logo
-    const span = document.createElement("span");
-    span.classList.add("logo-text");
-    span.textContent = text;
-
-    // Añadir icono y texto
-    element.appendChild(icon);
-    element.appendChild(span);
-
-    // Abrir selector de imagen con doble clic
-    element.addEventListener("dblclick", function () {
-
-        openLogoImage(element);
     });
-
-    // Redimensionamiento
-    resizeElement(element);
 }
 
 // Función para abrir el selector de imagen
@@ -61,56 +50,8 @@ function openLogoImage(element) {
         // Leer imagen
         reader.onload = function () {
 
-            // Crear elemento imagen
-            const img = document.createElement("img");
-
-            // Obtener dimensiones imagen
-            img.onload = function () {
-
-                // Obtener tamaños
-                const imgWidth = img.naturalWidth;
-                const imgHeight = img.naturalHeight;
-
-                // Proporción original
-                const imgRatio = imgWidth / imgHeight;
-
-                // Hoja que contiene el elemento
-                const invoiceSheet = element.parentElement;
-
-                // Ancho máximo disponible
-                const maxWidth = invoiceSheet.clientWidth - element.offsetLeft;
-
-                // Alto máximo disponible
-                const maxHeight = invoiceSheet.clientHeight - element.offsetTop;
-
-                // Ancho actual contenedor
-                const currentWidth = element.offsetWidth;
-
-                // Calcular ancho respetando los límites de la hoja
-                const newWidth = Math.min(currentWidth, maxWidth, maxHeight * imgRatio);
-
-                // Calcular alto proporcional
-                const newHeight = newWidth / imgRatio;
-
-                // Actualizar dimensiones contenedor
-                element.style.width = newWidth + "px";
-                element.style.height = newHeight + "px";
-            };
-
-            // Imagen obtenida
-            img.src = reader.result;
-
-            // Desactivar movimiento
-            img.draggable = false;
-
-            // Vaciar contenido principal
-            element.innerHTML = "";
-
-            // Añadir imagen al elemento
-            element.appendChild(img);
-
-            // Redimensionamiento
-            resizeElement(element);
+            // Mostrar imagen
+            renderLogo(element, reader.result);
         };
 
         // Leer archivo
@@ -122,6 +63,58 @@ function openLogoImage(element) {
 
     // Abrir selector de imagen
     logoInput.click();
+}
+
+// Función para mostrar la imagen del logo
+function renderLogo(element, image) {
+
+    // Crear elemento imagen
+    const img = document.createElement("img");
+
+    // Ajustar dimensiones de la imagen
+    img.onload = function () {
+        adjustLogoSize(element, img);
+    };
+
+    // Imagen obtenida
+    img.src = image;
+
+    // Desactivar movimiento
+    img.draggable = false;
+
+    // Vaciar contenido principal
+    element.innerHTML = "";
+
+    // Añadir imagen al elemento
+    element.appendChild(img);
+
+    // Redimensionamiento
+    resizeElement(element);
+}
+
+// Función para ajustar las dimensiones del logo
+function adjustLogoSize(element, img) {
+
+    // Proporción original de la imagen
+    const imgRatio = img.naturalWidth / img.naturalHeight;
+
+    // Hoja que contiene el elemento
+    const invoiceSheet = element.parentElement;
+
+    // Dimensiones máximas disponibles
+    const maxWidth = invoiceSheet.clientWidth - element.offsetLeft;
+    const maxHeight = invoiceSheet.clientHeight - element.offsetTop;
+
+    // Ancho actual del elemento
+    const currentWidth = element.offsetWidth;
+
+    // Calcular dimensiones proporcionales
+    const newWidth = Math.min(currentWidth, maxWidth, maxHeight * imgRatio);
+    const newHeight = newWidth / imgRatio;
+
+    // Actualizar dimensiones del elemento
+    element.style.width = newWidth + "px";
+    element.style.height = newHeight + "px";
 }
 
 // Función para redimensionar el elemento
@@ -160,9 +153,7 @@ function startResize(e, element, corner, invoiceSheet) {
     e.stopPropagation();
     e.preventDefault();
 
-    // ==================================================
-    // DIMENSIONES Y POSICIONES INICIALES
-    // ==================================================
+    // ========== DIMENSIONES Y POSICIONES INICIALES ==========
 
     // Posición inicial del ratón
     const startX = e.clientX;
@@ -179,9 +170,7 @@ function startResize(e, element, corner, invoiceSheet) {
     // Proporción inicial del elemento
     const aspectRatio = initialWidth / initialHeight;
 
-    // ==================================================
-    // DIMENSIONES MÍNIMAS Y MÁXIMAS PERMITIDAS
-    // ==================================================
+    // ========== DIMENSIONES MÍNIMAS Y MÁXIMAS PERMITIDAS ==========
 
     //Dimensiones mínimas del elemento
     const minWidth = 50;
@@ -199,6 +188,14 @@ function startResize(e, element, corner, invoiceSheet) {
     const maxTopHeight = initialTop + initialHeight;
     const maxBottomHeight = invoiceSheet.clientHeight - initialTop;
 
+    // Dirección del redimensionamiento 
+    const isLeft = corner.includes("left");
+    const isTop = corner.includes("top");
+
+    // Ancho y alto máximo según dirección
+    const maxWidth = isLeft ? maxLeftWidth : maxRightWidth;
+    const maxHeight = isTop ? maxTopHeight : maxBottomHeight;
+
     // Función para redimensionar el elemento
     function resize(e) {
 
@@ -207,62 +204,14 @@ function startResize(e, element, corner, invoiceSheet) {
         const moveY = e.clientY - startY;
 
         // Nuevas dimensiones del elemento
-        let newWidth = initialWidth;
-        let newHeight = initialHeight;
+        let newWidth = initialWidth + (isLeft ? -moveX : moveX);
+        let newHeight = initialHeight + (isTop ? -moveY : moveY);
 
         // Nueva posición del elemento
         let newLeft = initialLeft;
         let newTop = initialTop;
 
-        // ==================================================
-        // CÁLCULO DE DIMENSIONES Y POSICIÓN SEGÚN LA ESQUINA
-        // ==================================================
-
-        // Esquina inferior izquierda
-        if (corner === "bottom-left") {
-
-            // Restar desplazamiento horizontal y sumar desplazamiento vertical
-            newWidth -= moveX;
-            newHeight += moveY;
-
-            // Actualizar la posición horizontal del elemento
-            newLeft += moveX;
-        }
-
-        // Esquina inferior derecha
-        if (corner === "bottom-right") {
-
-            // Sumar los desplazamientos del ratón al ancho y alto iniciales
-            newWidth += moveX;
-            newHeight += moveY;
-        }
-
-        // Esquina superior izquierda
-        if (corner === "top-left") {
-
-            // Restar los desplazamientos del ratón al ancho y alto iniciales
-            newWidth -= moveX;
-            newHeight -= moveY;
-
-            // Sumar los desplazamientos del ratón a la posición inicial del elemento
-            newLeft += moveX;
-            newTop += moveY;
-        }
-
-        // Esquina superior derecha
-        if (corner === "top-right") {
-
-            // Sumar desplazamiento horizontal y restar desplazamiento vertical
-            newWidth += moveX;
-            newHeight -= moveY;
-
-            // Actualizar la posición vertical del elemento
-            newTop += moveY;
-        }
-
-        // ==================================================
-        // MANTENER LAS PROPORCIONES DEL ELEMENTO
-        // ==================================================
+        // ========== MANTENER LAS PROPORCIONES DEL ELEMENTO ==========
 
         // Variación proporcional del ancho
         const widthScale = newWidth / initialWidth;
@@ -279,56 +228,30 @@ function startResize(e, element, corner, invoiceSheet) {
             newWidth = newHeight * aspectRatio;
         }
 
-        // Actualiza la altura
-        newHeight = newWidth / aspectRatio;
+        // ========== LIMITAR LAS DIMENSIONES MÍNIMAS Y MÁXIMAS ==========
 
-        // ==================================================
-        // LIMITAR LAS DIMENSIONES MÍNIMAS Y MÁXIMAS
-        // ==================================================
-
-        // Limitar las dimensiones mínimas manteniendo la proporción
+        // Limitar las dimensiones mínimas
         newWidth = Math.max(newWidth, minProportionalWidth);
 
-        // Limitar el ancho al borde izquierdo de la hoja
-        if (corner === "top-left" || corner === "bottom-left") {
-            newWidth = Math.min(newWidth, maxLeftWidth);
-        }
-
-        // Limitar el ancho al borde derecho de la hoja
-        if (corner === "top-right" || corner === "bottom-right") {
-            newWidth = Math.min(newWidth, maxRightWidth);
-        }
-
-        // Limitar las dimensiones al borde superior de la hoja
-        if (corner === "top-left" || corner === "top-right") {
-            newWidth = Math.min(newWidth, maxTopHeight * aspectRatio);
-        }
-
-        // Limitar las dimensiones al borde inferior de la hoja
-        if (corner === "bottom-left" || corner === "bottom-right") {
-            newWidth = Math.min(newWidth, maxBottomHeight * aspectRatio);
-        }
+        // Limitar dimensiones respetando la proporción
+        newWidth = Math.min(newWidth, maxWidth, maxHeight * aspectRatio);
 
         // Calcular el alto proporcional definitivo
         newHeight = newWidth / aspectRatio;
 
-        // ==================================================
-        // AJUSTAR LA POSICIÓN SEGÚN LAS DIMENSIONES FINALES
-        // ==================================================
+        // ========== AJUSTAR LA POSICIÓN SEGÚN LAS DIMENSIONES FINALES ==========
 
-        // Mantener el borde derecho fijo al redimensionar
-        if (corner === "top-left" || corner === "bottom-left") {
+        // Mantener el borde derecho fijo
+        if (isLeft) {
             newLeft = initialLeft + initialWidth - newWidth;
         }
 
-        // Mantener el borde inferior fijo al redimensionar
-        if (corner === "top-left" || corner === "top-right") {
+        // Mantener el borde inferior fijo
+        if (isTop) {
             newTop = initialTop + initialHeight - newHeight;
         }
 
-        // ==================================================
-        // APLICAR LAS NUEVAS DIMENSIONES Y POSICIÓN
-        // ==================================================
+        // ========== APLICAR LAS NUEVAS DIMENSIONES Y POSICIÓN ==========
 
         // Actualiza dimensiones elemento
         element.style.width = newWidth + "px";
@@ -339,32 +262,10 @@ function startResize(e, element, corner, invoiceSheet) {
         element.style.top = newTop + "px";
     }
 
-    // ==================================================
-    // GESTIÓN DE EVENTOS DEL REDIMENSIONAMIENTO
-    // ==================================================
+    // ========== GESTIÓN DE EVENTOS DEL REDIMENSIONAMIENTO ==========
 
-    function stop() {
-
-        // Llamada a la funcion stop
-        stopResize(resize, stop);
-    }
-
-    // Detectar movimiento del ratón
-    document.addEventListener("mousemove", resize);
-
-    // Detectar cuando se suelta el botón del ratón
-    document.addEventListener("mouseup", stop);
-}
-
-// Función para finalizar el redimensionamiento
-function stopResize(resize, stop) {
-
-    // Eliminar movimiento ratón
-    document.removeEventListener("mousemove", resize);
-
-    // Elimina soltar ratón
-    document.removeEventListener("mouseup", stop);
-
+    // Gestionar eventos de redimensionamiento
+    resizeEvents(resize);
 }
 
 // Función para cambiar la imagen del logo
