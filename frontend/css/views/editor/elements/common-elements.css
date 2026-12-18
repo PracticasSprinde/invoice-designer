@@ -17,6 +17,12 @@
     outline-offset: 2px;
 }
 
+/* Contenido de texto editable */
+.editable-text {
+    cursor: text;
+    outline: none;
+}
+
 /* Guías de alineación */
 .alignment-guide {
     position: absolute;
