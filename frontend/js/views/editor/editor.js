@@ -15,6 +15,7 @@ function initEditor() {
     addNotes();
     togglePagesPanel();
     addSheet();
+    updatePagesList();
 
     // Botón mostrar cuadrícula
     document.querySelector(".btn-grid").addEventListener("click", toggleGrid);
