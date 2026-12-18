@@ -124,3 +124,9 @@
     font-size: 12px;
     color: var(--color-text);
 }
+
+/* Miniatura de la página activa */
+.page-item.selected .small-sheet {
+    outline: 2px solid var(--color-btn-hover);
+    outline-offset: 3px;
+}
