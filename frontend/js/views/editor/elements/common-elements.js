@@ -43,7 +43,6 @@ function addElement(buttonId, elementClass, text, callback = null) {
     });
 }
 
-
 // Elemento seleccionado de la hoja
 function selectedElement(element) {
 
@@ -73,7 +72,6 @@ function selectedElement(element) {
     showProperties(element);
 }
 
-
 // Función para deseleccionar los elementos
 function deselectElement() {
 
@@ -102,7 +100,6 @@ function deselectElement() {
     const editorBar = document.getElementById("editor-bar");
     editorBar.style.visibility = "hidden";
 }
-
 
 // Eliminar elemento seleccionado con Suprimir
 document.addEventListener("keydown", function (event) {
@@ -135,7 +132,6 @@ document.addEventListener("keydown", function (event) {
         }
     }
 });
-
 
 // Mover elemento
 function moveElement(element) {
@@ -200,7 +196,10 @@ function moveElement(element) {
             centerGuide(invoiceSheet, element, newLeft, newTop);
 
             // Muestra las guias del elemento
-            elementGuide(invoiceSheet, element, newLeft, newTop)
+            elementGuide(invoiceSheet, element, newLeft, newTop);
+
+            // Detecta elementos superpuestos
+            detectOverlap(invoiceSheet, element);
         }
 
         // Función para soltar el elemento
@@ -210,7 +209,15 @@ function moveElement(element) {
             document.removeEventListener("mousemove", move);
             document.removeEventListener("mouseup", stopMove);
 
+            // Eliminar guías
             removeGuide(invoiceSheet);
+
+            // Eliminar contornos de superposición
+            const overlappingElements = invoiceSheet.querySelectorAll(".overlapping");
+
+            overlappingElements.forEach(function (otherElement) {
+                otherElement.classList.remove("overlapping");
+            });
         }
 
         // Eventos del ratón
@@ -221,6 +228,37 @@ function moveElement(element) {
 
 }
 
+// Detectar elementos superpuestos
+function detectOverlap(invoiceSheet, element) {
+
+    // Obtener todos los elementos de la hoja
+    const elements = invoiceSheet.querySelectorAll(".sheet-element");
+
+    // Obtener los límites del elemento que se mueve
+    const elementRect = element.getBoundingClientRect();
+
+    // Recorrer los elementos
+    elements.forEach(function (otherElement) {
+
+        // Ignorar el elemento que se mueve
+        if (otherElement === element) {
+            return;
+        }
+
+        // Obtener los límites del otro elemento
+        const otherRect = otherElement.getBoundingClientRect();
+
+        // Comprobar si existe superposición
+        const overlapping =
+            elementRect.left < otherRect.right &&
+            elementRect.right > otherRect.left &&
+            elementRect.top < otherRect.bottom &&
+            elementRect.bottom > otherRect.top;
+
+        // Mostrar u ocultar el contorno
+        otherElement.classList.toggle("overlapping", overlapping);
+    });
+}
 
 // Función para crear las guías
 function guideSheet(invoiceSheet, orientation, position) {
@@ -242,7 +280,6 @@ function guideSheet(invoiceSheet, orientation, position) {
     invoiceSheet.appendChild(guide);
 }
 
-
 // Función para eliminar las guías
 function removeGuide(invoiceSheet) {
 
@@ -254,7 +291,6 @@ function removeGuide(invoiceSheet) {
         guide.remove();
     })
 }
-
 
 // Función para detectar proximidad en guia lateral de hoja
 function marginGuide(invoceSheet, element, newLeft, newTop) {
@@ -307,7 +343,6 @@ function marginGuide(invoceSheet, element, newLeft, newTop) {
     }
 }
 
-
 // Función para detectar proximidad en guia central de hoja
 function centerGuide(invoiceSheet, element, newLeft, newTop) {
 
@@ -340,7 +375,6 @@ function centerGuide(invoiceSheet, element, newLeft, newTop) {
     }
 
 }
-
 
 // Función para alinear elementos 
 function elementGuide(invoiceSheet, element, newLeft, newTop) {
