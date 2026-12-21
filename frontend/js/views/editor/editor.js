@@ -24,18 +24,17 @@ function initEditor() {
     sheetColorProperty();
 
     // Hoja factura
-    const invoiceSheet = document.querySelector(".invoice-sheet");
+    const invoicePages = document.querySelector(".invoice-pages");
 
     // Deseleccionar elemento al pulsar hoja
-    invoiceSheet.addEventListener("click", function(e) {
+    invoicePages.addEventListener("click", function(e) {
 
         // Comprueba si se ha pulsado directamente sobre la hoja
-        if(e.target === invoiceSheet){
+        if(e.target.classList.contains("invoice-sheet")){
+            selectSheet(e.target);
             deselectElement();
         }
     });
-
-
 }
 
 // Mostrar u ocultar cuadrícula
