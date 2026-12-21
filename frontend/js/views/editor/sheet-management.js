@@ -103,7 +103,7 @@ function updatePagesList() {
         containerSheet.appendChild(smallView);
         containerSheet.appendChild(pageNumber);
 
-        if(allSheets.length > 1) {
+        if (allSheets.length > 1) {
             // obtener botón y añadirlo al contenedor de la miniatura
             const deleButton = createDeletePageButton(sheet);
             containerSheet.appendChild(deleButton);
@@ -128,7 +128,7 @@ function updatePagesList() {
 
 }
 
-// botón para eliminar hoja y miniatura
+// Botón para eliminar hoja y miniatura
 function createDeletePageButton(sheet) {
 
     // crear botón
@@ -139,7 +139,56 @@ function createDeletePageButton(sheet) {
     deleteButton.innerHTML = `<i class="bi bi-trash"></i>`;
     deleteButton.setAttribute("aria-label", "Eliminar página");
 
+    // Evento para eliminar hoja
+    deleteButton.addEventListener("click", function (event) {
+        event.stopPropagation();
+
+        deleteSheet(sheet);
+    });
+
     return deleteButton;
+}
+
+// Eliminar hoja
+function deleteSheet(sheet) {
+
+    // obtener hojas
+    const allSheets = document.querySelectorAll(".invoice-pages .invoice-sheet");
+
+    if (allSheets.length <= 1) {
+        return;
+    }
+
+    // obtener elementos de la hoja
+    const elements = sheet.querySelectorAll(".sheet-element");
+
+    // Mensaje de confirmación
+    if (elements.length > 0) {
+        const confirmed = confirm("¿Seguro que quieres eliminar esta página y su contenido?");
+
+        if (confirmed === false) {
+            return;
+        }
+    }
+
+    // Obtener página activa
+    const isActive = sheet.classList.contains("active-sheet");
+
+    // Siguiente página
+    const nextSheet = sheet.nextElementSibling || sheet.previousElementSibling;
+
+    // Si esta activa, deseleccionamos elementos
+    if (isActive === true) {
+        deselectElement();
+    }
+
+    // Eliminar hoja
+    sheet.remove();
+
+    // Siguiente página activada
+    if(isActive === true) {
+        selectSheet(nextSheet);
+    }
 }
 
 // Seleccionar hoja activa
