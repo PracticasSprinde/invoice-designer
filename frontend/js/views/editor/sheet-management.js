@@ -112,6 +112,14 @@ function updatePagesList() {
 // Seleccionar hoja activa
 function selectSheet(sheet) {
 
+    // Salir de la función si la hoja ya está activa
+    if (sheet.classList.contains("active-sheet")) {
+        return;
+    }
+
+    // Deseleccioanr elemento
+    deselectElement();
+
     // Obtener todas las hojas
     const allSheets = document.querySelectorAll(".invoice-pages .invoice-sheet");
 
