@@ -141,6 +141,9 @@ function selectSheet(sheet) {
     // Añadir resalte selector
     sheet.classList.add("active-sheet");
 
+    // actualizar botón color hoja
+    updateSheetColorButton(sheet)
+
     // Actualizar selección de miniaturas
     updatePagesList();
 }
@@ -192,5 +195,19 @@ function selectSheetScroll() {
         }
     });
 
+
+}
+
+// Actualizar color del botón de color de hoja
+function updateSheetColorButton(sheet) {
+
+    // Obtener elemento 
+    const colorLine = document.querySelector(".sheet-color-circle");
+
+    // Obtener color actual
+    const currentColor = getCurrentColor(sheet, "backgroundColor");
+
+    // Aplicar color al indicador
+    updateColorIndicator(colorLine, currentColor);
 
 }
