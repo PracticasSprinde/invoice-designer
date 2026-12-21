@@ -118,7 +118,7 @@ function getActiveColorElement(element) {
 
     // Comprobar si el elemento es la hoja
     if(element.classList.contains("invoice-sheet")) {
-        return document.querySelector(".invoice-sheet.active-sheet");
+        return document.querySelector(".invoice-pages .invoice-sheet.active-sheet");
     } 
 
     return element;
