@@ -241,10 +241,6 @@
     background-color: var(--color-btn-hover);
 }
 
-[data-theme="dark"] .editor-workspace::-webkit-scrollbar-thumb:hover {
-
-}
-
 /* hoja factura */
 .editor-workspace .invoice-sheet {
     position: relative;
@@ -255,6 +251,12 @@
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
     background-color: var(--color-sheet);
     overflow: hidden;
+}
+
+/* Selector de hoja activa */
+.editor-workspace .invoice-sheet.active-sheet {
+    outline: 3px solid var(--color-btn-hover);
+    outline-offset: 3px;
 }
 
 /* Mostrar puntos de ajuste de los elementos seleccionados */
