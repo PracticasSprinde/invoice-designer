@@ -3,6 +3,11 @@
     box-sizing: border-box;
 }
 
+/* Ancho inicial de la tabla de conceptos */
+.editor-concepts {
+    width: calc(100% - 60px);
+}
+
 /* Estilos comunes de las tablas */
 .sheet-element table {
     width: 100%;
