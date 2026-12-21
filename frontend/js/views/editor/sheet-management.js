@@ -103,6 +103,12 @@ function updatePagesList() {
         containerSheet.appendChild(smallView);
         containerSheet.appendChild(pageNumber);
 
+        if(allSheets.length > 1) {
+            // obtener botón y añadirlo al contenedor de la miniatura
+            const deleButton = createDeletePageButton(sheet);
+            containerSheet.appendChild(deleButton);
+        }
+
         // Mostrar número página
         pageNumber.textContent = "Página " + (index + 1);
 
@@ -120,6 +126,20 @@ function updatePagesList() {
 
     });
 
+}
+
+// botón para eliminar hoja y miniatura
+function createDeletePageButton(sheet) {
+
+    // crear botón
+    const deleteButton = document.createElement("button");
+    deleteButton.type = "button";
+    deleteButton.classList.add("btn-delete-page");
+    deleteButton.title = "Eliminar página";
+    deleteButton.innerHTML = `<i class="bi bi-trash"></i>`;
+    deleteButton.setAttribute("aria-label", "Eliminar página");
+
+    return deleteButton;
 }
 
 // Seleccionar hoja activa
