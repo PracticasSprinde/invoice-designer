@@ -22,7 +22,7 @@ function initEditor() {
 
     // Botón mostrar cuadrícula
     document.querySelector(".btn-grid").addEventListener("click", toggleGrid);
-    
+
     // Inicializar selector de color de hoja
     sheetColorProperty();
 
@@ -30,10 +30,10 @@ function initEditor() {
     const invoicePages = document.querySelector(".invoice-pages");
 
     // Deseleccionar elemento al pulsar hoja
-    invoicePages.addEventListener("click", function(e) {
+    invoicePages.addEventListener("click", function (e) {
 
         // Comprueba si se ha pulsado directamente sobre la hoja
-        if(e.target.classList.contains("invoice-sheet")){
+        if (e.target.classList.contains("invoice-sheet")) {
             // Hoja seleccionado
             selectSheet(e.target);
             deselectElement();
@@ -44,14 +44,21 @@ function initEditor() {
 // Mostrar u ocultar cuadrícula
 function toggleGrid() {
 
-    // Hoja de factura
-    const invoiceSheet = document.querySelector(".invoice-sheet");
+    // obtener todas las hojas
+    const allSheets = document.querySelectorAll(".invoice-pages .invoice-sheet");
 
     // Botón de cuadrícula
     const btnGrid = document.querySelector(".btn-grid");
 
-    // Cambia el estado de la cuadrícula
-    const gridActive = invoiceSheet.classList.toggle("show-grid");
+    // Obtener el nuevo estado de la cuadrícula
+    const gridActive = !btnGrid.classList.contains("active");
+
+    allSheets.forEach(function (sheet) {
+
+        // Mostrar u ocultar la cuadrícula de cada hoja
+        sheet.classList.toggle("show-grid", gridActive);
+
+    });
 
     // Cambia el estado visual del botón
     btnGrid.classList.toggle("active", gridActive);
