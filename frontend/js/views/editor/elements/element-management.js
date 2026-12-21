@@ -4,11 +4,12 @@ function addElement(buttonId, elementClass, text, callback = null) {
     // Botón elemento del menú
     const btnElement = document.getElementById(buttonId);
 
-    // Hoja de plantilla, obtienene los elementos de .invoice-sheet
-    const invoiceSheet = document.querySelector(".invoice-sheet");
 
     // Evento click del boton
     btnElement.addEventListener("click", function () {
+
+        // Hoja de plantilla, obtienene los elementos de .invoice-sheet
+        const invoiceSheet = document.querySelector(".invoice-sheet.active-sheet");
 
         // Crea linea en HTML
         const element = document.createElement("div");
