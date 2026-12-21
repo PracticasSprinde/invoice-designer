@@ -23,7 +23,7 @@ function initEditor() {
     // Inicializar selector de color de hoja
     sheetColorProperty();
 
-    // Hoja factura
+    // Contenedor de hojas
     const invoicePages = document.querySelector(".invoice-pages");
 
     // Deseleccionar elemento al pulsar hoja
@@ -31,6 +31,7 @@ function initEditor() {
 
         // Comprueba si se ha pulsado directamente sobre la hoja
         if(e.target.classList.contains("invoice-sheet")){
+            // Hoja seleccionado
             selectSheet(e.target);
             deselectElement();
         }
