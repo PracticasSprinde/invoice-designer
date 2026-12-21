@@ -38,8 +38,11 @@ function colorProperty(element, editorBar, property, existingButton = null) {
     // Función para aplicar un color
     function applyColor(color) {
 
+        // Obtener elemento activo
+        const activeElement = getActiveColorElement(element);
+
         // Aplicar el color al elemento
-        applyElementColor(element, property, color);
+        applyElementColor(activeElement, property, color);
 
         // Actualizar el indicador de color
         updateColorIndicator(colorLine, color);
@@ -93,8 +96,14 @@ function colorProperty(element, editorBar, property, existingButton = null) {
     // Abrir y cerrar panel
     colorButton.addEventListener("click", function () {
 
+        // Obtener elemento activo
+        const activeElement = getActiveColorElement(element);
+
+        // Guardar resultado
+        const activeTargets = getColorTargets(activeElement, property);
+
         // Obtener el color actual
-        const color = getCurrentColor(targetElement, property);
+        const color = getCurrentColor(activeTargets[0], property);
 
         // Marcar el color seleccionado
         updateSelectedColor(colorPanel, color);
@@ -102,6 +111,17 @@ function colorProperty(element, editorBar, property, existingButton = null) {
         // Abrir o cerrar el panel
         togglePropertyPanel(colorPanel, editorBar);
     });
+}
+
+// Obtener elemento para aplicar color de fondo
+function getActiveColorElement(element) {
+
+    // Comprobar si el elemento es la hoja
+    if(element.classList.contains("invoice-sheet")) {
+        return document.querySelector(".invoice-sheet.active-sheet");
+    } 
+
+    return element;
 }
 
 // Obtener color acutual
@@ -182,7 +202,7 @@ function updateSelectedColor(colorPanel, color) {
 
 }
 
-// Función para crear el botón de color d ela barra de propiedades
+// Función para crear el botón de color de la barra de propiedades
 function createColorButton(property, existingButton = null) {
 
     // Botón de color
@@ -214,7 +234,7 @@ function createColorButton(property, existingButton = null) {
 
 }
 
-// Función par ael color transparente
+// Función para el color transparente
 function createTransparentOption(applyColor) {
 
     // Botón de color transparente
