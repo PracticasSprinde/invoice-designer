@@ -17,6 +17,9 @@ function initEditor() {
     addSheet();
     updatePagesList();
 
+    // Activar hoja con scroll
+    selectSheetScroll();
+
     // Botón mostrar cuadrícula
     document.querySelector(".btn-grid").addEventListener("click", toggleGrid);
     
