@@ -92,7 +92,7 @@ function updatePagesList() {
         // Vista de la miniatura del panel
         const preview = createSheetPreview(sheet, 110);
         smallView.appendChild(preview);
-        
+
 
         // Crear numero de pagina de hoja
         const pageNumber = document.createElement("span");
@@ -215,4 +215,36 @@ function updateSheetColorButton(sheet) {
     // Aplicar color al indicador
     updateColorIndicator(colorLine, currentColor);
 
+}
+
+// Acualización automática de la preview
+function observeSheetChanges() {
+
+    // Obtener contenedor
+    const invoicePages = document.querySelector(".invoice-pages");
+
+    // Tiempo de actualización
+    let previewTimeout = null;
+
+    // Observador
+    const observer = new MutationObserver(function () {
+
+        // Cancelar temporizador
+        clearTimeout(previewTimeout);
+
+        // Actualizar miniaturas después de 150 ms
+        previewTimeout = setTimeout(function () {
+
+            updatePagesList();
+
+        }, 150);
+    });
+
+    // Observar cambios en las hojas
+    observer.observe(invoicePages, {
+        childList: true,
+        attributes: true,
+        subtree: true,
+        characterData: true
+    });
 }
