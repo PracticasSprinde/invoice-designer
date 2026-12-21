@@ -120,6 +120,7 @@
     gap: 8px;
     flex-shrink: 0;
     cursor: pointer;
+    position: relative;
 }
 
 /* Número de página */
@@ -132,4 +133,40 @@
 .page-item.selected .small-sheet {
     outline: 2px solid var(--color-btn-hover);
     outline-offset: 3px;
+}
+
+/* boton eliminar miniatura */
+.btn-delete-page {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 32px;
+    height: 32px;
+    font-size: 18px;
+    border-radius: 6px;
+    padding: 0;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 2;
+    background-color: color-mix(in srgb, var(--color-text-muted) 20%, var(--color-sheet));
+    color: var(--color-primary-hover-2);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s ease;
+}
+
+/* boton eliminar miniatura (hover)*/
+.btn-delete-page:hover {
+    background-color: color-mix(in srgb, var(--color-btn-delete-hover) 20%, var(--color-sheet));
+    color: var(--color-btn-delete-hover);
+}
+
+/* Mostrar papelera al pasar el ratón o recibir el foco */
+.page-item:hover .btn-delete-page,
+.btn-delete-page:focus-visible {
+    opacity: 1;
+    pointer-events: auto;
 }
