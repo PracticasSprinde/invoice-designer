@@ -9,7 +9,7 @@ function addElement(buttonId, elementClass, text, callback = null) {
     btnElement.addEventListener("click", function () {
 
         // Hoja de plantilla, obtienene los elementos de .invoice-sheet
-        const invoiceSheet = document.querySelector(".invoice-sheet.active-sheet");
+        const invoiceSheet = document.querySelector(".invoice-pages .invoice-sheet.active-sheet");
 
         // Crea linea en HTML
         const element = document.createElement("div");
@@ -54,7 +54,7 @@ function selectedElement(element) {
     selectSheet(invoiceSheet);
 
     // Obtiene todos los elementos de .invoice-sheet
-    const elements = document.querySelectorAll(".sheet-element");
+    const elements = document.querySelectorAll(".invoice-pages .sheet-element");
 
     // Recorre todos los elementos
     elements.forEach(function (item) {
@@ -83,7 +83,7 @@ function selectedElement(element) {
 function deselectElement() {
 
     // Obtener los elementos seleccionados
-    const elements = document.querySelectorAll(".sheet-element.selected");
+    const elements = document.querySelectorAll(".invoice-pages .sheet-element.selected");
 
     // Eliminar la selección
     elements.forEach(function (element) {
@@ -96,7 +96,7 @@ function deselectElement() {
     });
 
     // Obtener las celdas seleccionadas
-    const cells = document.querySelectorAll(".cell-selected");
+    const cells = document.querySelectorAll(".invoice-pages .cell-selected");
 
     // Eliminar la selección de las celdas
     cells.forEach(function (cell) {
@@ -121,7 +121,7 @@ document.addEventListener("keydown", function (event) {
     if (event.key === "Delete") {
 
         // Busca el elemento seleccionado
-        const element = document.querySelector(".sheet-element.selected");
+        const element = document.querySelector(".invoice-pages .sheet-element.selected");
 
         // Si existe, lo elimina
         if (element) {
