@@ -47,9 +47,9 @@ function addSheet() {
 
         // Desplazar hoja
         sheet.scrollIntoView({
-                behavior: "smooth",
-                block: "start"
-            });
+            behavior: "smooth",
+            block: "start"
+        });
 
     })
 }
@@ -61,12 +61,12 @@ function updatePagesList() {
     const container = document.querySelector(".pages-list");
 
     // Obtener hojas
-    const sheets = document.querySelectorAll(".invoice-pages .invoice-sheet");
+    const allSheets = document.querySelectorAll(".invoice-pages .invoice-sheet");
 
     // Limpiar contenedor
     container.innerHTML = "";
 
-    sheets.forEach(function (sheet, index) {
+    allSheets.forEach(function (sheet, index) {
 
         // Crear contenedor de hoja
         const containerSheet = document.createElement("div");
@@ -113,9 +113,9 @@ function updatePagesList() {
 function selectSheet(sheet) {
 
     // Obtener todas las hojas
-    const sheets = document.querySelectorAll(".invoice-pages .invoice-sheet");
+    const allSheets = document.querySelectorAll(".invoice-pages .invoice-sheet");
 
-    sheets.forEach(function (item) {
+    allSheets.forEach(function (item) {
 
         // Quitar resalte selector
         item.classList.remove("active-sheet");
@@ -127,4 +127,54 @@ function selectSheet(sheet) {
 
     // Actualizar selección de miniaturas
     updatePagesList();
+}
+
+// Seleccionar hoja activa con scroll
+function selectSheetScroll() {
+
+    // obtener contenedor scroll
+    const scrollContainer = document.querySelector(".editor-workspace");
+
+    // Evento de scroll
+    scrollContainer.addEventListener("scroll", function () {
+
+        // Obtener todas las hojas
+        const allSheets = document.querySelectorAll(".invoice-pages .invoice-sheet");
+
+        // Obtener limites visible contenedor
+        const containerRect = scrollContainer.getBoundingClientRect();
+
+        // Almacena hoja con mayor parte visible
+        let visibleSheet = null;
+
+        // Almacena mayor altura visible
+        let maxVisibleHeight = 0;
+
+        allSheets.forEach(function (sheet) {
+
+            // Obtener limites visible hoja
+            const sheetRect = sheet.getBoundingClientRect();
+
+            // Comparar limites superior e inferior
+            const visibleTop = Math.max(sheetRect.top, containerRect.top);
+            const visibleBottom = Math.min(sheetRect.bottom, containerRect.bottom);
+
+            // Altura visible de cada hoja
+            const visibleHeight = Math.max((visibleBottom - visibleTop), 0);
+
+            // Encontrar hoja con mayor altura
+            if (visibleHeight > maxVisibleHeight) {
+                maxVisibleHeight = visibleHeight;
+                visibleSheet = sheet;
+            }
+
+        });
+
+        // Activar hoja mas visible si no esta activada
+        if (visibleSheet != null && !visibleSheet.classList.contains("active-sheet")) {
+            selectSheet(visibleSheet);
+        }
+    });
+
+
 }
