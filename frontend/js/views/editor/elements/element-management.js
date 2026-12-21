@@ -47,6 +47,12 @@ function addElement(buttonId, elementClass, text, callback = null) {
 // Elemento seleccionado de la hoja
 function selectedElement(element) {
 
+    // Obtener padre de elemento
+    const invoiceSheet = element.parentElement;
+
+    // Activar hoja al seleccionar un elemento
+    selectSheet(invoiceSheet);
+
     // Obtiene todos los elementos de .invoice-sheet
     const elements = document.querySelectorAll(".sheet-element");
 
