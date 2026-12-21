@@ -39,6 +39,9 @@ function initEditor() {
             deselectElement();
         }
     });
+
+    // Observador para actualizar miniatura
+    observeSheetChanges();
 }
 
 // Mostrar u ocultar cuadrícula
