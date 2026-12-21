@@ -89,6 +89,11 @@ function updatePagesList() {
         const smallView = document.createElement("div");
         smallView.classList.add("small-sheet");
 
+        // Vista de la miniatura del panel
+        const preview = createSheetPreview(sheet, 110);
+        smallView.appendChild(preview);
+        
+
         // Crear numero de pagina de hoja
         const pageNumber = document.createElement("span");
         pageNumber.classList.add("page-number");
