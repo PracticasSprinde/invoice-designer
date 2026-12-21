@@ -74,7 +74,7 @@ function toggleGrid() {
 function sheetColorProperty() {
 
     // Hoja de factura
-    const invoiceSheet = document.querySelector(".invoice-sheet");
+    const invoiceSheet = document.querySelector(".invoice-pages .invoice-sheet");
 
     // Botón de color de hoja
     const colorButton = document.querySelector(".btn-color-sheet");
