@@ -39,6 +39,14 @@ function addSheet() {
         // Añadir clase de la hoja
         sheet.classList.add("invoice-sheet");
 
+        // Obtener boton cuadrícula
+        const btnGrid = document.querySelector(".btn-grid");
+
+        // Si el botón está activo, apliica cuadrícula a nueva hoja
+        if (btnGrid.classList.contains("active")) {
+            sheet.classList.add("show-grid");
+        }
+
         // Añadir hoja contenedor
         container.appendChild(sheet);
 
