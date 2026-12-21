@@ -289,7 +289,7 @@ function detectColumnResize(element) {
         cell.addEventListener("mouseleave", function () {
 
             // Evitar que la línea desaparezca durante el arrastre
-            if (isResizing) {
+            if (element.dataset.resizing === "true") {
                 return;
             }
 
@@ -446,9 +446,10 @@ function detectRowResize(element) {
         cell.addEventListener("mouseleave", function () {
 
             // Evitar que la linea desaparezca
-            if (isResizing) {
+            if (element.dataset.resizing === "true") {
                 return;
             }
+            
             resizeLine.style.display = "none";
         });
 
