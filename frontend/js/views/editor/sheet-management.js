@@ -34,7 +34,7 @@ function addSheet() {
     addButton.addEventListener("click", function () {
 
         // crear nueva hoja
-        const sheet = document.createElement("div")
+        const sheet = document.createElement("div");
 
         // Añadir clase de la hoja
         sheet.classList.add("invoice-sheet");
@@ -42,8 +42,14 @@ function addSheet() {
         // Añadir hoja contenedor
         container.appendChild(sheet);
 
-        // Añadir miniatura al panel
-        updatePagesList();
+        // Hoja activa
+        selectSheet(sheet);
+
+        // Desplazar hoja
+        sheet.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
 
     })
 }
