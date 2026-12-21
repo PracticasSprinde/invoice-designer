@@ -77,7 +77,8 @@
 .border-radius-button:hover,
 .text-align-button:hover,
 .date-format-button:hover,
-.table-borders-button {
+.table-borders-button:hover,
+.editor-properties > div:has(> .show) > button {
     color: var(--color-btn-text);
     background-color: var(--color-btn-hover);
 }
@@ -91,7 +92,8 @@
 [data-theme="dark"] .border-radius-button:hover,
 [data-theme="dark"] .text-align-button:hover,
 [data-theme="dark"] .date-format-button:hover,
-[data-theme="dark"] .table-borders-button:hover {
+[data-theme="dark"] .table-borders-button:hover,
+[data-theme="dark"] .editor-properties > div:has(> .show) > button {
     color: var(--color-text);
     background-color: var(--color-editor-hover);
 }
