@@ -59,6 +59,7 @@
 .editor-history .btn-redo:hover,
 .editor-history .btn-grid:hover,
 .editor-history .btn-color-sheet:hover,
+.editor-history .font-color-group:has(.font-color-panel.show) .btn-color-sheet,
 .element-button:hover {
     color: var(--color-btn-text);
     background-color: var(--color-btn-hover);
@@ -69,6 +70,7 @@
 [data-theme="dark"] .editor-history .btn-redo:hover,
 [data-theme="dark"] .editor-history .btn-grid:hover,
 [data-theme="dark"] .editor-history .btn-color-sheet:hover,
+[data-theme="dark"] .editor-history .font-color-group:has(.font-color-panel.show) .btn-color-sheet,
 [data-theme="dark"] .element-button:hover {
     color: var(--color-text);
     background-color: var(--color-editor-hover);
