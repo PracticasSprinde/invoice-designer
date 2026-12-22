@@ -147,6 +147,9 @@ document.addEventListener("keydown", function (event) {
 
             // Ocultar barra de propiedades
             deselectElement();
+
+            // Guardar cambio en el historial
+            saveHistory();
         }
     }
 });
