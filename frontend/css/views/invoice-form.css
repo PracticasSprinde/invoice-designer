@@ -1,1 +1,402 @@
-/* Estilos específicos del formulario de facturas */
+/* Estilos específicos del formulario de facturas *//* Vista del formulario de facturas */
+.view-invoice-form {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+}
+
+/* Cabecera del formulario */
+.invoice-form-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px;
+    flex-shrink: 0;
+    border-bottom: 3px solid var(--color-gradient-start);
+}
+
+/* Título del formulario */
+.invoice-form-header h1 {
+    margin: 0;
+    font-size: 30px;
+    color: var(--color-text);
+}
+/* Botones de la cabecera */
+.invoice-form-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Estilos comunes de los botones de cabecera */
+.invoice-form-actions button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 8px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+/* Botones cancelar y vista previa */
+.invoice-form-actions .btn-cancel,
+.invoice-form-actions .btn-preview {
+    background-color: var(--color-primary);
+    color: var(--color-text);
+}
+
+/* Hover cancelar y vista previa */
+.invoice-form-actions .btn-cancel:hover,
+.invoice-form-actions .btn-preview:hover {
+    background-color: var(--color-primary-hover);
+}
+
+/* Botón guardar */
+.invoice-form-actions .btn-save {
+    background-color: var(--color-btn-hover);
+    color: var(--color-btn-text);
+    box-shadow: var(--shadow-btn);
+}
+
+/* Hover guardar */
+.invoice-form-actions .btn-save:hover {
+    background-color: color-mix(in srgb, var(--color-btn-hover) 85%, black);
+}
+
+/* Contenido del formulario */
+.invoice-form-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 15px;
+    min-height: 0;
+    min-width: 0;
+    padding: 15px 0;
+    overflow-y: auto;
+}
+
+/* Datos generales de la factura */
+.invoice-general {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+/* Número y fecha de la factura */
+.invoice-number-date {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+/* Parte inferior del formulario */
+.invoice-bottom {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+/* Secciones del formulario */
+.invoice-information,
+.invoice-billing,
+.invoice-concepts,
+.invoice-additional,
+.invoice-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 15px;
+    min-width: 0;
+    border-radius: 10px;
+    background-color: var(--color-card);
+    border: 1px solid var(--color-separate-border);
+}
+
+/* Transparencia de los bloques inferiores */
+.invoice-additional,
+.invoice-summary {
+    background-color: color-mix(in srgb, var(--color-card) 35%, transparent);
+    backdrop-filter: blur(12px);
+}
+
+/* Títulos de las secciones */
+.invoice-form-body h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+/* Grupos de campos del formulario */
+.view-invoice-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+/* Etiquetas de los campos */
+.view-invoice-form .form-group label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-text);
+}
+
+/* Campos del formulario */
+.view-invoice-form input,
+.view-invoice-form select,
+.view-invoice-form textarea {
+    width: 100%;
+    padding: 10px 12px;
+    box-sizing: border-box;
+    border: 1px solid var(--color-primary-hover);
+    border-radius: 6px;
+    background-color: var(--color-card);
+    color: var(--color-text);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+/* Campos seleccionados */
+.view-invoice-form input:focus,
+.view-invoice-form select:focus,
+.view-invoice-form textarea:focus {
+    border-color: var(--color-text-muted);
+    box-shadow: 0 0 0 2px var(--color-btn-hover);
+}
+
+/* Texto de ayuda de los campos */
+.view-invoice-form input::placeholder,
+.view-invoice-form textarea::placeholder {
+    color: var(--color-text-muted);
+}
+
+/* Campo de notas */
+.view-invoice-form textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* Contenedor del buscador */
+.product-search {
+    position: relative;
+    width: 100%;
+}
+
+/* Campo de búsqueda */
+.product-search-input {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+/* Icono del buscador */
+.product-search-input i {
+    position: absolute;
+    left: 12px;
+    font-size: 16px;
+    color: var(--color-text-muted);
+    pointer-events: none;
+}
+
+/* Espacio para el icono */
+.product-search-input input {
+    padding-left: 38px;
+}
+
+/* Desplegable de resultados */
+.product-search-results {
+    position: absolute;
+    top: calc(100% + 5px);
+    left: 0;
+    right: 0;
+    z-index: 20;
+    max-height: 250px;
+    overflow-y: auto;
+    background-color: var(--color-card);
+    border: 1px solid var(--color-primary-hover);
+    border-radius: 8px;
+    box-shadow: var(--shadow-btn);
+}
+
+/* Ocultar resultados cuando está vacío */
+.product-search-results:empty {
+    display: none;
+}
+
+/* Contenedor de la tabla de conceptos */
+.invoice-concepts-table {
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* Tabla de conceptos */
+.invoice-concepts-table table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    color: var(--color-text);
+}
+
+/* Cabecera de la tabla */
+.invoice-concepts-table th {
+    font-size: 10px;
+    padding: 12px;
+    background-color: var(--color-primary);
+    font-weight: 600;
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* Celdas de la tabla */
+.invoice-concepts-table td {
+    padding: 10px 12px;
+    text-align: center;
+    border-bottom: 1px solid var(--color-primary-hover);
+    vertical-align: middle;
+}
+
+/* Producto y descripción */
+.invoice-concepts-table th:nth-child(1),
+.invoice-concepts-table th:nth-child(2),
+.invoice-concepts-table td:nth-child(1),
+.invoice-concepts-table td:nth-child(2) {
+    text-align: left;
+}
+
+/* Evitar saltos de línea en precios e IVA */
+.invoice-concepts-table td:nth-child(4),
+.invoice-concepts-table td:nth-child(6),
+.invoice-concepts-table td:nth-child(7) {
+    white-space: nowrap;
+}
+
+/* Campos editables de cantidad y descuento */
+.invoice-concepts-table .line-quantity,
+.invoice-concepts-table .line-discount {
+    width: 75px;
+    padding: 8px;
+    text-align: center;
+}
+
+/* Importes económicos */
+.invoice-concepts-table .line-amount {
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Columna de acciones */
+.invoice-concepts-table td:last-child {
+    white-space: nowrap;
+}
+
+/* Botones de las líneas */
+.invoice-concepts-table button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: none;
+    border-radius: 6px;
+    background-color: transparent;
+    color: var(--color-text-muted);
+    font-size: 18px;
+    cursor: pointer;
+}
+
+/* Hover botón duplicar */
+.invoice-concepts-table .btn-duplicate-line:hover {
+    background-color: var(--color-primary);
+    color: var(--color-text);
+}
+
+/* Hover botón eliminar */
+.invoice-concepts-table .btn-delete-line:hover {
+    background-color: var(--color-btn-delete-hover);
+    color: var(--color-btn-text);
+}
+
+/* Barras de desplazamiento del formulario */
+.invoice-form-body::-webkit-scrollbar,
+.invoice-concepts-table::-webkit-scrollbar,
+.product-search-results::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+/* Fondo de las barras de desplazamiento */
+.invoice-form-body::-webkit-scrollbar-track,
+.invoice-concepts-table::-webkit-scrollbar-track,
+.product-search-results::-webkit-scrollbar-track {
+    background-color: transparent;
+}
+
+/* Barra de desplazamiento */
+.invoice-form-body::-webkit-scrollbar-thumb,
+.invoice-concepts-table::-webkit-scrollbar-thumb,
+.product-search-results::-webkit-scrollbar-thumb {
+    background-color: var(--color-primary-hover-2);
+    border-radius: 10px;
+}
+
+/* Barra de desplazamiento al pasar el ratón */
+.invoice-form-body::-webkit-scrollbar-thumb:hover,
+.invoice-concepts-table::-webkit-scrollbar-thumb:hover,
+.product-search-results::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-text-muted);
+}
+
+/* Campo de descuento global */
+#global-discount {
+    width: 100px;
+    text-align: center;
+}
+
+/* Filas del resumen económico */
+.summary-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    font-size: 14px;
+    color: var(--color-text);
+}
+
+/* Importes del resumen */
+.summary-row span:last-child {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+/* Desglose de IVA */
+.invoice-tax-breakdown {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Total de la factura */
+.summary-total {
+    margin-top: 5px;
+    padding-top: 15px;
+    border-top: 2px solid var(--color-primary-hover);
+    font-size: 18px;
+    font-weight: 600;
+}
+
+/* Importe total */
+#total {
+    font-size: 26px;
+    font-weight: 700;
+}
