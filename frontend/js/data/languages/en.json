@@ -1,0 +1,11 @@
+{
+    "menu": {
+        "invoices": "Invoices",
+        "clients": "Clients",
+        "products": "Products",
+        "templates": "Templates",
+        "editor": "Editor",
+        "issuer": "My tax details",
+        "settings": "Settings"
+    }
+}

@@ -1,0 +1,11 @@
+{
+    "menu": {
+        "invoices": "Facturas",
+        "clients": "Clientes",
+        "products": "Productos",
+        "templates": "Plantillas",
+        "editor": "Editor",
+        "issuer": "Mis datos fiscales",
+        "settings": "Configuración"
+    }
+}
