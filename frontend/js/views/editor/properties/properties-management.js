@@ -89,6 +89,27 @@ function togglePropertyPanel(panel, editorBar) {
     // Abrir el panel seleccionado si estaba cerrado
     if (!isOpen) {
         panel.classList.add("show");
+
+        // Restablecer posición
+        panel.style.left = "0px";
+        panel.style.right = "auto";
+
+        // Obtener dimensiones y coordenadas
+        const panelRect = panel.getBoundingClientRect();
+
+        // Obtener ancho disponible de la ventana
+        const windowWidth = document.documentElement.clientWidth;
+
+        // Margen de seguridad
+        const margin = 15;
+
+        // Calcular cuánto sobresale el panel
+        const overflow = panelRect.right - windowWidth + margin;
+
+        // Desplazar el panel si sobresale por la derecha
+        if (overflow > 0) {
+            panel.style.left = -overflow + "px";
+        }
     }
 }
 
@@ -190,7 +211,7 @@ function dateProperties(element, editorBar) {
 }
 
 // Función para unificar las llamadas de las propiedades de tablas
-function tableProperties(element, editorBar) { 
+function tableProperties(element, editorBar) {
     textProperties(element, editorBar);
     propertySeparator(editorBar);
     colorProperties(element, editorBar);
