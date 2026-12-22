@@ -50,21 +50,6 @@ function createThemeOptions(theme) {
         "brown"
     ];
 
-    // Nombres de los colores
-    const colorNames = {
-        default: "Por defecto",
-        blue: "Azul",
-        turquoise: "Turquesa",
-        green: "Verde",
-        olive: "Oliva",
-        pink: "Rosa",
-        purple: "Morado",
-        red: "Rojo",
-        orange: "Naranja",
-        gold: "Dorado",
-        brown: "Marrón"
-    };
-
     // Crear botón para cada opción de color
     colors.forEach(function (color) {
 
@@ -76,8 +61,9 @@ function createThemeOptions(theme) {
         buttonColor.dataset.theme = theme;
         buttonColor.dataset.color = color;
 
-        // Tooltip
-        buttonColor.title = colorNames[color];
+        // Tooltip traducible
+        buttonColor.dataset.i18nTitle = "colors." + color;
+        buttonColor.title = i18next.t("colors." + color);
 
         // Aplicar el tema al pulsar la miniatura
         buttonColor.addEventListener("click", function () {
