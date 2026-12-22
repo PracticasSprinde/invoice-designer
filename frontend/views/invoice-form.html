@@ -7,20 +7,17 @@
         <!-- Botones del formulario -->
         <div class="invoice-form-actions">
 
-            <button type="button" class="btn-cancel" title="Cancelar"
-                data-i18n-title="common.cancel">
+            <button type="button" class="btn-cancel" title="Cancelar" data-i18n-title="common.cancel">
                 <i class="bi bi-x-lg"></i>
                 <span data-i18n="common.cancel">Cancelar</span>
             </button>
 
-            <button type="button" class="btn-preview" title="Vista previa"
-                data-i18n-title="common.preview">
+            <button type="button" class="btn-preview" title="Vista previa" data-i18n-title="common.preview">
                 <i class="bi bi-eye"></i>
                 <span data-i18n="common.preview">Vista previa</span>
             </button>
 
-            <button type="button" class="btn-save" title="Guardar"
-                data-i18n-title="common.save">
+            <button type="button" class="btn-save" title="Guardar" data-i18n-title="common.save">
                 <i class="bi bi-save"></i>
                 <span data-i18n="common.save">Guardar</span>
             </button>
@@ -41,8 +38,7 @@
 
                 <div class="form-group">
                     <label for="title" data-i18n="common.title">Título</label>
-                    <input type="text" id="title" maxlength="150"
-                        placeholder="Título opcional"
+                    <input type="text" id="title" maxlength="150" placeholder="Título opcional"
                         data-i18n-placeholder="invoices.optionalTitle">
                 </div>
 
@@ -50,7 +46,7 @@
 
                     <div class="form-group">
                         <label for="number" data-i18n="common.number">Número</label>
-                        <input type="text" id="number" maxlength="30">
+                        <input type="text" id="number" maxlength="30" placeholder="2026-001">
                     </div>
 
                     <div class="form-group">
@@ -113,8 +109,7 @@
 
                 <div class="product-search-input">
                     <i class="bi bi-search"></i>
-                    <input type="search" id="product-search"
-                        aria-label="Buscar producto"
+                    <input type="search" id="product-search" aria-label="Buscar producto"
                         data-i18n-aria-label="invoices.searchProduct"
                         placeholder="Buscar producto por nombre o código..."
                         data-i18n-placeholder="invoices.searchProductPlaceholder">
@@ -149,29 +144,23 @@
                             <td>GameBoy</td>
                             <td>Consola portátil</td>
                             <td>
-                                <input type="number" class="line-quantity"
-                                    aria-label="Cantidad"
-                                    data-i18n-aria-label="common.quantity"
-                                    min="1" step="1" value="1">
+                                <input type="number" class="line-quantity" aria-label="Cantidad"
+                                    data-i18n-aria-label="common.quantity" min="1" step="1" value="1">
                             </td>
                             <td>100,00 €</td>
                             <td>
-                                <input type="number" class="line-discount"
-                                    aria-label="Descuento"
-                                    data-i18n-aria-label="common.discount"
-                                    min="0" max="100" step="0.01" value="0">
+                                <input type="number" class="line-discount" aria-label="Descuento"
+                                    data-i18n-aria-label="common.discount" min="0" max="100" step="0.01" value="0">
                             </td>
                             <td>21 %</td>
                             <td class="line-amount">100,00 €</td>
                             <td>
-                                <button type="button" class="btn-duplicate-line"
-                                    title="Duplicar producto"
+                                <button type="button" class="btn-duplicate-line" title="Duplicar producto"
                                     data-i18n-title="invoices.duplicateProduct">
                                     <i class="bi bi-plus"></i>
                                 </button>
 
-                                <button type="button" class="btn-delete-line"
-                                    title="Eliminar producto"
+                                <button type="button" class="btn-delete-line" title="Eliminar producto"
                                     data-i18n-title="invoices.deleteProduct">
                                     <i class="bi bi-trash"></i>
                                 </button>
@@ -194,18 +183,15 @@
                 <h2 data-i18n="invoices.additional">Información adicional</h2>
 
                 <div class="form-group">
-                    <label for="global-discount"
-                        data-i18n="invoices.globalDiscountPercent">
+                    <label for="global-discount" data-i18n="invoices.globalDiscountPercent">
                         Descuento global (%)
                     </label>
-                    <input type="number" id="global-discount"
-                        min="0" max="100" step="0.01" value="0">
+                    <input type="number" id="global-discount" min="0" max="100" step="0.01" value="0">
                 </div>
 
                 <div class="form-group">
                     <label for="notes" data-i18n="common.notes">Notas</label>
-                    <textarea id="notes" rows="4"
-                        placeholder="Información adicional..."
+                    <textarea id="notes" rows="4" placeholder="Información adicional..."
                         data-i18n-placeholder="invoices.notesPlaceholder"></textarea>
                 </div>
 
