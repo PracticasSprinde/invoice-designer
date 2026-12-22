@@ -15,7 +15,8 @@ function borderStyleProperty(element, editorBar, property = "borderStyle") {
     const borderButton = document.createElement("button");
     borderButton.type = "button";
     borderButton.classList.add("border-style-button");
-    borderButton.title = "Tipo de borde";
+    borderButton.dataset.i18nTitle = "editor.borderStyle";
+    borderButton.title = i18next.t("editor.borderStyle");
 
     //Icono del botón
     borderButton.innerHTML = '<i class="bi bi-border-style"></i>';
@@ -49,7 +50,8 @@ function borderStyleProperty(element, editorBar, property = "borderStyle") {
         const borderOption = document.createElement("button");
         borderOption.type = "button";
         borderOption.classList.add("border-style-option");
-        borderOption.title = style;
+        borderOption.dataset.i18nTitle = "editor.borderStyles." + style;
+        borderOption.title = i18next.t(borderOption.dataset.i18nTitle);
 
         // Marcar como activo el tipo de borde actual
         if (style === currentStyle) {
@@ -63,7 +65,8 @@ function borderStyleProperty(element, editorBar, property = "borderStyle") {
 
         // Mostrar texto cuando no hay borde
         if (style === "none") {
-            borderLine.textContent = "Sin borde";
+            borderLine.dataset.i18n = "editor.borderStyles.none";
+            borderLine.textContent = i18next.t("editor.borderStyles.none");
         }
 
         // Añadir la línea al botón
@@ -153,7 +156,8 @@ function borderWidthProperty(element, editorBar, property = "borderWidth") {
     const widthButton = document.createElement("button");
     widthButton.type = "button";
     widthButton.classList.add("border-width-button");
-    widthButton.title = "Grosor del borde";
+    widthButton.dataset.i18nTitle = "editor.borderWidth";
+    widthButton.title = i18next.t("editor.borderWidth");
 
     // Icono del botón
     widthButton.innerHTML = '<i class="bi bi-border-width"></i>';
@@ -270,7 +274,8 @@ function borderRadiusProperty(element, editorBar) {
     const radiusButton = document.createElement("button");
     radiusButton.type = "button";
     radiusButton.classList.add("border-radius-button");
-    radiusButton.title = "Redondeado del borde";
+    radiusButton.dataset.i18nTitle = "editor.borderRadius";
+    radiusButton.title = i18next.t("editor.borderRadius");
 
     //Icono del botón
     radiusButton.innerHTML = '<i class="bi bi-app"></i>';
