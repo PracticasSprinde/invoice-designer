@@ -9,7 +9,8 @@ function fontFamilyProperty(element, editorBar) {
     const fontButton = document.createElement("button");
     fontButton.type = "button";
     fontButton.classList.add("font-family-button");
-    fontButton.title = "Fuente";
+    fontButton.dataset.i18nTitle = "editor.fontFamily";
+    fontButton.title = i18next.t("editor.fontFamily");
 
     // Obtener la fuente actual
     const currentFont = window.getComputedStyle(element).fontFamily.split(",")[0].replace(/['"]/g, "");
@@ -25,7 +26,8 @@ function fontFamilyProperty(element, editorBar) {
     const fontSearch = document.createElement("input");
     fontSearch.type = "text";
     fontSearch.classList.add("font-family-search");
-    fontSearch.placeholder = "Buscar fuente...";
+    fontSearch.dataset.i18nPlaceholder = "editor.searchFont";
+    fontSearch.placeholder = i18next.t("editor.searchFont");
     fontSearch.autocomplete = "off";
 
     // Añadir buscador al panel
@@ -122,19 +124,22 @@ function fontSizeProperty(element, editorBar) {
     // Boton reducir tamaño
     const decrease = document.createElement("button");
     decrease.innerHTML = '<i class="bi bi-dash"></i>';
-    decrease.title = "Reducir tamaño";
+    decrease.dataset.i18nTitle = "editor.decreaseSize";
+    decrease.title = i18next.t("editor.decreaseSize");
 
     // Tamaño de fuente
     const fontSize = document.createElement("input");
     fontSize.type = "number";
     fontSize.min = "1";
     fontSize.value = parseInt(window.getComputedStyle(element).fontSize);
-    fontSize.title = "Tamaño de fuente";
+    fontSize.dataset.i18nTitle = "editor.fontSize";
+    fontSize.title = i18next.t("editor.fontSize");
 
     // Boton aumentar tamaño
     const increase = document.createElement("button");
     increase.innerHTML = '<i class="bi bi-plus"></i>';
-    increase.title = "Aumentar tamaño";
+    increase.dataset.i18nTitle = "editor.increaseSize";
+    increase.title = i18next.t("editor.increaseSize");
 
     // Añade los elementos al grupo
     fontSizeGroup.appendChild(decrease);
@@ -183,7 +188,8 @@ function fontBoldProperty(element, editorBar) {
     // Boton Bold
     const bold = document.createElement("button");
     bold.innerHTML = '<i class="bi bi-type-bold"></i>';
-    bold.title = "Negrita";
+    bold.dataset.i18nTitle = "editor.bold";
+    bold.title = i18next.t("editor.bold");
 
     // Obtener los elementos seleccionados
     const targets = getPropertyTargets(element);
@@ -231,7 +237,8 @@ function fontItalicProperty(element, editorBar) {
     //Estilo de fuente
     const italic = document.createElement("button");
     italic.innerHTML = '<i class="bi bi-type-italic"></i>';
-    italic.title = "Cursiva"; // ToolTip
+    italic.dataset.i18nTitle = "editor.italic";
+    italic.title = i18next.t("editor.italic");
 
     // Obtener los elementos seleccionados
     const targets = getPropertyTargets(element);
@@ -279,7 +286,8 @@ function fontUnderlineProperty(element, editorBar) {
     //Estilo de fuente
     const underline = document.createElement("button");
     underline.innerHTML = '<i class="bi bi-type-underline"></i>';
-    underline.title = "Subrayado"; // ToolTip
+    underline.dataset.i18nTitle = "editor.underline";
+    underline.title = i18next.t("editor.underline");
 
     // Obtener los elementos seleccionados
     const targets = getPropertyTargets(element);
@@ -332,7 +340,8 @@ function textAlignProperty(element, editorBar) {
     const alignButton = document.createElement("button");
     alignButton.type = "button";
     alignButton.classList.add("text-align-button");
-    alignButton.title = "Alineación";
+    alignButton.dataset.i18nTitle = "editor.alignment";
+    alignButton.title = i18next.t("editor.alignment");
 
     // Panel de alineación
     const alignPanel = document.createElement("div");
@@ -340,10 +349,10 @@ function textAlignProperty(element, editorBar) {
 
     // Opciones de alineación
     const alignments = [
-        { value: "left", icon: "bi-text-left", title: "Izquierda" },
-        { value: "center", icon: "bi-text-center", title: "Centrado" },
-        { value: "right", icon: "bi-text-right", title: "Derecha" },
-        { value: "justify", icon: "bi-justify", title: "Justificado" }
+        { value: "left", icon: "bi-text-left", title: "editor.alignLeft" },
+        { value: "center", icon: "bi-text-center", title: "editor.alignCenter" },
+        { value: "right", icon: "bi-text-right", title: "editor.alignRight" },
+        { value: "justify", icon: "bi-justify", title: "editor.alignJustify" }
     ];
 
     // Obtener los elementos seleccionados
@@ -376,7 +385,8 @@ function textAlignProperty(element, editorBar) {
 
         const button = document.createElement("button");
         button.type = "button";
-        button.title = alignment.title;
+        button.dataset.i18nTitle = alignment.title;
+        button.title = i18next.t(alignment.title);
         button.innerHTML = `<i class="bi ${alignment.icon}"></i>`;
 
         // Marcar como activa la alineación actual
