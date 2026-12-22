@@ -2,34 +2,35 @@
 
     <!-- cabecera -->
     <div class="settings-header management-header">
-        <h1>Configuración</h1>
+        <h1 data-i18n="settings.title">Configuración</h1>
     </div>
 
     <div class="form-settings management-form">
 
-        <!-- formulario  -->
+        <!-- formulario -->
         <div class="form-body">
 
             <!-- idioma -->
             <div class="form-group">
-                <label for="language">Idioma</label>
-                <p>Seleccione el idioma:</p>
+                <label for="language" data-i18n="settings.language">Idioma</label>
+                <p data-i18n="settings.selectLanguage">Seleccione el idioma:</p>
+
                 <select id="language">
-                    <option value="ES">Español</option>
-                    <option value="EN">Inglés</option>
-                    <option value="FR">Francés</option>
+                    <option value="es">Español</option>
+                    <option value="en">English</option>
+                    <option value="fr">Français</option>
                 </select>
             </div>
 
             <!-- modo -->
             <div class="form-group">
-                <label for="themes">Apariencia</label>
-                <p>Seleccione el tema de la aplicación:</p>
+                <label data-i18n="settings.appearance">Apariencia</label>
+                <p data-i18n="settings.selectTheme">Seleccione el tema de la aplicación:</p>
 
                 <!-- Tema claro -->
                 <div class="theme-label">
                     <i class="bi bi-sun"></i>
-                    <span>Claro</span>
+                    <span data-i18n="settings.light">Claro</span>
                 </div>
 
                 <div id="theme-light" class="theme-options"></div>
@@ -37,7 +38,7 @@
                 <!-- Tema oscuro -->
                 <div class="theme-label">
                     <i class="bi bi-moon"></i>
-                    <span>Oscuro</span>
+                    <span data-i18n="settings.dark">Oscuro</span>
                 </div>
 
                 <div id="theme-dark" class="theme-options"></div>
