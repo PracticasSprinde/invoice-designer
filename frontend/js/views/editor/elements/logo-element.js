@@ -19,7 +19,9 @@ function initLogo(element) {
     // Texto del logo
     const span = document.createElement("span");
     span.classList.add("logo-text");
-    span.textContent = "Doble clic para añadir imagen";
+    span.dataset.i18n = "editor.addImage";
+    span.textContent = i18next.t("editor.addImage");
+
     // Añadir icono y texto
     element.appendChild(icon);
     element.appendChild(span);
@@ -298,10 +300,14 @@ function imageProperty(element, editorBar) {
 
     imageButton.type = "button";
     imageButton.classList.add("image-property-button");
-    imageButton.title = "Seleccionar imagen";
+    imageButton.dataset.i18nTitle = "editor.selectImage";
+    imageButton.title = i18next.t("editor.selectImage");
 
     // Icono y texto del botón
-    imageButton.innerHTML = `<i class="bi bi-image"></i><span>Seleccionar imagen</span>`;
+    imageButton.innerHTML = `
+        <i class="bi bi-image"></i>
+        <span data-i18n="editor.selectImage">${i18next.t("editor.selectImage")}</span>
+    `;
 
     // Añadir botón a la barra
     editorBar.appendChild(imageButton);
@@ -311,5 +317,4 @@ function imageProperty(element, editorBar) {
 
         openLogoImage(element);
     });
-
 }
