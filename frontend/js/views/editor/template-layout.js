@@ -260,11 +260,18 @@ function restoreTemplate(layout) {
     invoicePages.innerHTML = "";
 
     // Recorrer hojas guardadas
-    layout.sheets.forEach(function(sheetData){
+    layout.sheets.forEach(function (sheetData) {
 
         // Crear hoja
         const sheet = document.createElement("div");
         sheet.classList.add("invoice-sheet");
+
+        // Mantener estado de la cuadrícula
+        const btnGrid = document.querySelector(".btn-grid");
+
+        if (btnGrid.classList.contains("active")) {
+            sheet.classList.add("show-grid");
+        }
 
         // Restaurar color de fondo
         sheet.style.backgroundColor = sheetData.backgroundColor;
@@ -273,26 +280,252 @@ function restoreTemplate(layout) {
         invoicePages.appendChild(sheet);
 
         // Recorrer elementos guardados
-        sheetData.elements.forEach(function(elementData){
-            
+        sheetData.elements.forEach(function (elementData) {
+
+            // Restaurar elemento en la hoja
+            restoreElement(sheet, elementData);
         });
-
-
     });
 
     // Obtener primera hoja
     const firstSheet = invoicePages.firstElementChild;
 
     // Seleccionar primera hoja
-    if(firstSheet !== null) {
+    if (firstSheet !== null) {
         selectSheet(firstSheet);
     }
+
+    // Restablecer desplazamiento del editor
+    const scrollContainer = document.querySelector(".editor-scroll");
+    scrollContainer.scrollTop = 0;
 }
 
 // Restaurar elementos
 function restoreElement(sheet, elementData) {
 
-    
+    // obtener la clase del elemento
+    const elementClass = "editor-" + elementData.type;
 
+    // Crear elemento
+    const element = createElement(sheet, elementClass, "");
+
+    // Recuperar posicion y dimensiones
+    element.style.left = elementData.left + "px";
+    element.style.top = elementData.top + "px";
+    element.style.width = elementData.width;
+    element.style.height = elementData.height;
+
+    // Restaurar propiedades de texto
+    element.style.fontFamily = elementData.fontFamily;
+    element.style.fontSize = elementData.fontSize;
+    element.style.fontWeight = elementData.fontWeight;
+    element.style.fontStyle = elementData.fontStyle;
+    element.style.textDecoration = elementData.textDecoration;
+    element.style.textAlign = elementData.textAlign;
+
+    // Restaurar propiedades de color
+    element.style.color = elementData.color;
+    element.style.backgroundColor = elementData.backgroundColor;
+
+    // Restaurar propiedades de borde
+    element.style.borderColor = elementData.borderColor;
+    element.style.borderWidth = elementData.borderWidth;
+    element.style.borderStyle = elementData.borderStyle;
+    element.style.borderRadius = elementData.borderRadius;
+
+    // Restaurar propiedades específicas según el tipo
+    switch (elementData.type) {
+
+        case "title":
+        case "notes":
+            renderText(element, elementData.content);
+            break;
+
+        case "number":
+            element.textContent = elementData.content;
+            break;
+
+        case "date":
+            element.dataset.dateFormat = elementData.dateFormat;
+            const date = new Date(elementData.dateValue);
+            renderDate(element, date);
+            break;
+
+        case "logo":
+            initLogo(element);
+            if (elementData.image !== null) {
+                renderLogo(element, elementData.image, false);
+            }
+            break;
+
+        case "divider":
+            element.dataset.rotation = elementData.rotation;
+            element.style.transform = "rotate(" + elementData.rotation + "deg)";
+            resizeDivider(element);
+            rotateDivider(element);
+            updateDividerCursor(element);
+            clipDivider(element);
+            break;
+
+        case "issuer":
+        case "client":
+            restoreBillingData(element, elementData.content);
+            break;
+
+        case "concepts":
+        case "tax":
+        case "summary":
+            restoreTable(element, elementData);
+            break;
+    }
+}
+
+// Restaurar datos de facturación
+function restoreBillingData(element, content) {
+
+    // Recorrer los textos guardados
+    content.forEach(function (value) {
+
+        // Crear línea de texto
+        const line = document.createElement("div");
+
+        // Recuperar contenido de la línea
+        line.textContent = value;
+
+        // Añadir línea al elemento
+        element.appendChild(line);
+    });
+}
+
+// Restaurar tabla
+function restoreTable(element, elementData) {
+
+    // Obtener datos guardados de la tabla
+    const tableData = elementData.table;
+
+    // Crear tabla
+    const table = document.createElement("table");
+
+    // Asignar clase según el tipo de tabla
+    table.classList.add(elementData.type + "-table");
+
+    // Añadir tabla al elemento
+    element.appendChild(table);
+
+    // Crear grupo de columnas
+    const colgroup = document.createElement("colgroup");
+
+    // Recorrer anchos guardados
+    tableData.columns.forEach(function (width) {
+
+        // Crear columna
+        const column = document.createElement("col");
+
+        // Restaurar ancho de columna
+        column.style.width = width;
+
+        // Añadir columna al grupo
+        colgroup.appendChild(column);
+    });
+
+    // Añadir grupo de columnas a la tabla
+    table.appendChild(colgroup);
+
+    // Mantener distribución de columnas
+    table.style.tableLayout = "fixed";
+
+    // Recorrer filas guardadas
+    tableData.rows.forEach(function (rowData) {
+
+        // Crear fila
+        const row = document.createElement("tr");
+
+        // Restaurar altura de la fila
+        row.style.height = rowData.height;
+
+        // Recorrer celdas guardadas
+        rowData.cells.forEach(function (cellData) {
+
+            // Crear celda según su tipo (th o td)
+            const cell = document.createElement(cellData.type);
+
+            // Restaurar contenido
+            cell.textContent = cellData.content;
+
+            // Restaurar propiedades de la celda
+            restoreCellData(cell, cellData);
+
+            // Añadir celda a la fila
+            row.appendChild(cell);
+        });
+
+        // Añadir fila a la tabla
+        table.appendChild(row);
+    });
+
+    // Restaurar distribución de bordes
+    element.dataset.tableBorders = tableData.borders;
+
+    // Restaurar propiedades generales de los bordes
+    table.style.setProperty("--table-border-color", tableData.borderColor);
+    table.style.setProperty("--table-border-width", tableData.borderWidth);
+    table.style.setProperty("--table-border-style", tableData.borderStyle);
+
+    // Recuperar selección de celdas
+    selectTableCells(element);
+
+    // Recuperar redimensionamiento de tabla
+    resizeTable(element);
+
+    // Recuperar redimensionamiento de columnas
+    detectColumnResize(element);
+
+    // Recuperar redimensionamiento de filas
+    detectRowResize(element);
+}
+
+// Restaurar propiedades de una celda
+function restoreCellData(cell, cellData) {
+
+    // Restaurar propiedades de texto
+    cell.style.fontFamily = cellData.fontFamily;
+    cell.style.fontSize = cellData.fontSize;
+    cell.style.fontWeight = cellData.fontWeight;
+    cell.style.fontStyle = cellData.fontStyle;
+    cell.style.textDecoration = cellData.textDecoration;
+    cell.style.textAlign = cellData.textAlign;
+
+    // Restaurar propiedades de color
+    cell.style.color = cellData.color;
+    cell.style.backgroundColor = cellData.backgroundColor;
+
+    // Restaurar bordes
+    cell.style.borderTop = cellData.borderTop;
+    cell.style.borderRight = cellData.borderRight;
+    cell.style.borderBottom = cellData.borderBottom;
+    cell.style.borderLeft = cellData.borderLeft;
+
+    // Restaurar espacios interiores
+    cell.style.paddingTop = cellData.paddingTop;
+    cell.style.paddingRight = cellData.paddingRight;
+    cell.style.paddingBottom = cellData.paddingBottom;
+    cell.style.paddingLeft = cellData.paddingLeft;
+
+    // Restaurar información de bordes ocultos
+    if (cellData.savedBorderTop !== null) {
+        cell.dataset.savedBorderTop = cellData.savedBorderTop;
+    }
+
+    if (cellData.savedBorderRight !== null) {
+        cell.dataset.savedBorderRight = cellData.savedBorderRight;
+    }
+
+    if (cellData.savedBorderBottom !== null) {
+        cell.dataset.savedBorderBottom = cellData.savedBorderBottom;
+    }
+
+    if (cellData.savedBorderLeft !== null) {
+        cell.dataset.savedBorderLeft = cellData.savedBorderLeft;
+    }
 }
 
