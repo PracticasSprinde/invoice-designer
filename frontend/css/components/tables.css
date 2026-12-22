@@ -1,14 +1,14 @@
 /* Contenedor de la tabla */
 .view-management .management-table {
     border-radius: 10px;
-    overflow: auto;
+    overflow-x: auto;
+    min-width: 0;
     margin-left: -15px;
     margin-right: -15px;
     box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
     color: var(--color-text);
     background-color: var(--color-card);
 }
-
 /* Tabla */
 .view-management .management-table table {
     width: 100%;
@@ -17,9 +17,10 @@
 
 /* Cabecera tabla */
 .view-management .management-table table th {
-    padding: 20px;
+    padding: 20px clamp(8px, 1.5vw, 20px);
     text-align: center;
     background: var(--color-primary-hover);
+    white-space: nowrap;
 }
 
 /* Cabecera tabla en tema oscuro */
@@ -29,7 +30,7 @@
 
 /* Celdas tabla */
 .view-management .management-table table td {
-    padding: 5px 10px;
+    padding: 5px clamp(5px, 0.8vw, 10px);
     text-align: center;
     background: var(--color-card);
 }
@@ -95,4 +96,31 @@
 .view-management .management-table table tbody button.btn-pdf:hover {
     color: var(--color-card);
     background-color: var(--color-btn-pdf-hover);
+}
+
+/* Columna de acciones */
+.view-management .management-table table td:last-child {
+    white-space: nowrap;
+}
+
+/* Barra de desplazamiento */
+.view-management .management-table::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+/* Fondo de la barra */
+.view-management .management-table::-webkit-scrollbar-track {
+    background-color: transparent;
+}
+
+/* Control de desplazamiento */
+.view-management .management-table::-webkit-scrollbar-thumb {
+    background-color: var(--color-primary-hover-2);
+    border-radius: 10px;
+}
+
+/* Hover del control de desplazamiento */
+.view-management .management-table::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-text-muted);
 }
