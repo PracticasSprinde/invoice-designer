@@ -1,0 +1,228 @@
+<div class="view-invoice-form">
+
+    <!-- Cabecera del formulario -->
+    <div class="invoice-form-header">
+        <h1>Nueva factura</h1>
+
+        <!-- Botones del formulario -->
+        <div class="invoice-form-actions">
+
+            <button type="button" class="btn-cancel" title="Cancelar">
+                <i class="bi bi-x-lg"></i>
+                <span>Cancelar</span>
+            </button>
+
+            <button type="button" class="btn-preview" title="Vista previa">
+                <i class="bi bi-eye"></i>
+                <span>Vista previa</span>
+            </button>
+
+            <button type="button" class="btn-save" title="Guardar">
+                <i class="bi bi-save"></i>
+                <span>Guardar</span>
+            </button>
+
+        </div>
+    </div>
+
+    <!-- Contenido del formulario -->
+    <div class="invoice-form-body">
+
+        <!-- Datos generales -->
+        <div class="invoice-general">
+
+            <!-- Datos de la factura -->
+            <div class="invoice-information">
+
+                <h2>Datos de la factura</h2>
+
+                <div class="form-group">
+                    <label for="title">Título</label>
+                    <input type="text" id="title" maxlength="150"
+                        placeholder="Título opcional">
+                </div>
+
+                <div class="invoice-number-date">
+
+                    <div class="form-group">
+                        <label for="number">Número</label>
+                        <input type="text" id="number" maxlength="30">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="date">Fecha</label>
+                        <input type="date" id="date">
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+                    <label for="template">Plantilla</label>
+                    <select id="template">
+                        <option value="">Seleccionar plantilla</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <!-- Datos de facturación -->
+            <div class="invoice-billing">
+
+                <h2>Datos de facturación</h2>
+
+                <div class="form-group">
+                    <label for="issuer">Emisor</label>
+                    <select id="issuer">
+                        <option value="">Seleccionar emisor</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="client">Cliente</label>
+                    <select id="client">
+                        <option value="">Seleccionar cliente</option>
+                    </select>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Conceptos de la factura -->
+        <div class="invoice-concepts">
+
+            <h2>Conceptos</h2>
+
+            <!-- Buscador de productos -->
+            <div class="product-search">
+
+                <div class="product-search-input">
+                    <i class="bi bi-search"></i>
+                    <input type="search" id="product-search"
+                        aria-label="Buscar producto"
+                        placeholder="Buscar producto por nombre o código...">
+                </div>
+
+                <!-- Resultados de la búsqueda -->
+                <div class="product-search-results"></div>
+
+            </div>
+
+            <!-- Tabla de productos -->
+            <div class="invoice-concepts-table">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>Descripción</th>
+                            <th>Cantidad</th>
+                            <th>€/Ud.</th>
+                            <th>Dto. (%)</th>
+                            <th>IVA</th>
+                            <th>Importe</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="invoice-lines">
+
+                        <!-- Fila de ejemplo -->
+                        <tr>
+                            <td>GameBoy</td>
+                            <td>Consola portátil</td>
+                            <td>
+                                <input type="number" class="line-quantity"
+                                    aria-label="Cantidad"
+                                    min="1" step="1" value="1">
+                            </td>
+                            <td>100,00 €</td>
+                            <td>
+                                <input type="number" class="line-discount"
+                                    aria-label="Descuento"
+                                    min="0" max="100" step="0.01" value="0">
+                            </td>
+                            <td>21 %</td>
+                            <td class="line-amount">100,00 €</td>
+                            <td>
+                                <button type="button" class="btn-duplicate-line"
+                                    title="Duplicar producto">
+                                    <i class="bi bi-plus"></i>
+                                </button>
+
+                                <button type="button" class="btn-delete-line"
+                                    title="Eliminar producto">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+
+            </div>
+
+        </div>
+
+        <!-- Parte inferior del formulario -->
+        <div class="invoice-bottom">
+
+            <!-- Información adicional -->
+            <div class="invoice-additional">
+
+                <h2>Información adicional</h2>
+
+                <div class="form-group">
+                    <label for="global-discount">Descuento global (%)</label>
+                    <input type="number" id="global-discount"
+                        min="0" max="100" step="0.01" value="0">
+                </div>
+
+                <div class="form-group">
+                    <label for="notes">Notas</label>
+                    <textarea id="notes" rows="4"
+                        placeholder="Información adicional..."></textarea>
+                </div>
+
+            </div>
+
+            <!-- Resumen económico -->
+            <div class="invoice-summary">
+
+                <h2>Resumen económico</h2>
+
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span id="subtotal">100,00 €</span>
+                </div>
+
+                <div class="summary-row">
+                    <span>Descuento global</span>
+                    <span id="discount-amount">0,00 €</span>
+                </div>
+
+                <div class="summary-row">
+                    <span>Base imponible</span>
+                    <span id="taxable-base">100,00 €</span>
+                </div>
+
+                <!-- Desglose de IVA -->
+                <div class="invoice-tax-breakdown">
+                    <div class="summary-row">
+                        <span>IVA (21 %)</span>
+                        <span>21,00 €</span>
+                    </div>
+                </div>
+
+                <div class="summary-row summary-total">
+                    <span>Total</span>
+                    <span id="total">121,00 €</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
