@@ -1,77 +1,251 @@
-<div class="view-issuer view-management">
+<div class="view-invoice-form">
 
-    <!-- cabecera -->
-    <div class="issuer-header management-header">
-        <h1 data-i18n="menu.issuer">Mis datos fiscales</h1>
-    </div>
+    <!-- Cabecera del formulario -->
+    <div class="invoice-form-header">
+        <h1 data-i18n="invoices.new">Nueva factura</h1>
 
-    <!-- formulario del emisor -->
-    <div class="form-issuer management-form">
+        <!-- Botones del formulario -->
+        <div class="invoice-form-actions">
 
-        <!-- campos del formulario -->
-        <div class="form-body">
-            <div class="form-group">
-                <label for="name" data-i18n="common.name">Nombre</label>
-                <input type="text" id="name">
-            </div>
+            <button type="button" class="btn-cancel" title="Cancelar"
+                data-i18n-title="common.cancel">
+                <i class="bi bi-x-lg"></i>
+                <span data-i18n="common.cancel">Cancelar</span>
+            </button>
 
-            <div class="form-group">
-                <label for="last-name" data-i18n="common.lastName">Apellido</label>
-                <input type="text" id="last-name">
-            </div>
+            <button type="button" class="btn-preview" title="Vista previa"
+                data-i18n-title="common.preview">
+                <i class="bi bi-eye"></i>
+                <span data-i18n="common.preview">Vista previa</span>
+            </button>
 
-            <div class="form-group">
-                <label for="enterprise" data-i18n="common.enterprise">Empresa</label>
-                <input type="text" id="enterprise">
-            </div>
-
-            <div class="form-group">
-                <label for="cif-nif" data-i18n="common.taxId">CIF/NIF</label>
-                <input type="text" id="cif-nif">
-            </div>
-
-            <div class="form-group">
-                <label for="email" data-i18n="common.email">Email</label>
-                <input type="email" id="email">
-            </div>
-
-            <div class="form-group">
-                <label for="phone" data-i18n="common.phone">Teléfono</label>
-                <input type="tel" id="phone">
-            </div>
-
-            <div class="form-group">
-                <label for="address" data-i18n="common.address">Dirección</label>
-                <input type="text" id="address">
-            </div>
-
-            <div class="form-group">
-                <label for="city" data-i18n="common.city">Ciudad</label>
-                <input type="text" id="city">
-            </div>
-
-            <div class="form-group">
-                <label for="postal-code" data-i18n="common.postalCode">Cód. Postal</label>
-                <input type="text" id="postal-code">
-            </div>
-
-            <div class="form-group">
-                <label for="country" data-i18n="common.country">País</label>
-                <select id="country">
-                    <option value="ES" data-i18n="countries.ES">España</option>
-                    <option value="FR" data-i18n="countries.FR">Francia</option>
-                    <option value="PT" data-i18n="countries.PT">Portugal</option>
-                </select>
-            </div>
-        </div>
-
-        <!-- botones del formulario -->
-        <div class="form-footer">
             <button type="button" class="btn-save" title="Guardar"
                 data-i18n-title="common.save">
                 <i class="bi bi-save"></i>
                 <span data-i18n="common.save">Guardar</span>
             </button>
+
+        </div>
+    </div>
+
+    <!-- Contenido del formulario -->
+    <div class="invoice-form-body">
+
+        <!-- Datos generales -->
+        <div class="invoice-general">
+
+            <!-- Datos de la factura -->
+            <div class="invoice-information">
+
+                <h2 data-i18n="invoices.information">Datos de la factura</h2>
+
+                <div class="form-group">
+                    <label for="title" data-i18n="common.title">Título</label>
+                    <input type="text" id="title" maxlength="150"
+                        placeholder="Título opcional"
+                        data-i18n-placeholder="invoices.optionalTitle">
+                </div>
+
+                <div class="invoice-number-date">
+
+                    <div class="form-group">
+                        <label for="number" data-i18n="common.number">Número</label>
+                        <input type="text" id="number" maxlength="30">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="date" data-i18n="common.date">Fecha</label>
+
+                        <div class="date-input">
+                            <input type="date" id="date">
+                            <i class="bi bi-calendar3" aria-hidden="true"></i>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+                    <label for="template" data-i18n="common.template">Plantilla</label>
+                    <select id="template">
+                        <option value="" data-i18n="invoices.selectTemplate">
+                            Seleccionar plantilla
+                        </option>
+                    </select>
+                </div>
+
+            </div>
+
+            <!-- Datos de facturación -->
+            <div class="invoice-billing">
+
+                <h2 data-i18n="invoices.billing">Datos de facturación</h2>
+
+                <div class="form-group">
+                    <label for="issuer" data-i18n="common.issuer">Emisor</label>
+                    <select id="issuer">
+                        <option value="" data-i18n="invoices.selectIssuer">
+                            Seleccionar emisor
+                        </option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="client" data-i18n="common.client">Cliente</label>
+                    <select id="client">
+                        <option value="" data-i18n="invoices.selectClient">
+                            Seleccionar cliente
+                        </option>
+                    </select>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Conceptos de la factura -->
+        <div class="invoice-concepts">
+
+            <h2 data-i18n="common.concepts">Conceptos</h2>
+
+            <!-- Buscador de productos -->
+            <div class="product-search">
+
+                <div class="product-search-input">
+                    <i class="bi bi-search"></i>
+                    <input type="search" id="product-search"
+                        aria-label="Buscar producto"
+                        data-i18n-aria-label="invoices.searchProduct"
+                        placeholder="Buscar producto por nombre o código..."
+                        data-i18n-placeholder="invoices.searchProductPlaceholder">
+                </div>
+
+                <!-- Resultados de la búsqueda -->
+                <div class="product-search-results"></div>
+
+            </div>
+
+            <!-- Tabla de productos -->
+            <div class="invoice-concepts-table">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th data-i18n="common.product">Producto</th>
+                            <th data-i18n="common.description">Descripción</th>
+                            <th data-i18n="common.quantity">Cantidad</th>
+                            <th data-i18n="common.unitPrice">€/Ud.</th>
+                            <th data-i18n="common.discountPercent">Dto. (%)</th>
+                            <th data-i18n="common.tax">IVA</th>
+                            <th data-i18n="common.amount">Importe</th>
+                            <th data-i18n="common.actions">Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="invoice-lines">
+
+                        <!-- Fila de ejemplo -->
+                        <tr>
+                            <td>GameBoy</td>
+                            <td>Consola portátil</td>
+                            <td>
+                                <input type="number" class="line-quantity"
+                                    aria-label="Cantidad"
+                                    data-i18n-aria-label="common.quantity"
+                                    min="1" step="1" value="1">
+                            </td>
+                            <td>100,00 €</td>
+                            <td>
+                                <input type="number" class="line-discount"
+                                    aria-label="Descuento"
+                                    data-i18n-aria-label="common.discount"
+                                    min="0" max="100" step="0.01" value="0">
+                            </td>
+                            <td>21 %</td>
+                            <td class="line-amount">100,00 €</td>
+                            <td>
+                                <button type="button" class="btn-duplicate-line"
+                                    title="Duplicar producto"
+                                    data-i18n-title="invoices.duplicateProduct">
+                                    <i class="bi bi-plus"></i>
+                                </button>
+
+                                <button type="button" class="btn-delete-line"
+                                    title="Eliminar producto"
+                                    data-i18n-title="invoices.deleteProduct">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+
+            </div>
+
+        </div>
+
+        <!-- Parte inferior del formulario -->
+        <div class="invoice-bottom">
+
+            <!-- Información adicional -->
+            <div class="invoice-additional">
+
+                <h2 data-i18n="invoices.additional">Información adicional</h2>
+
+                <div class="form-group">
+                    <label for="global-discount"
+                        data-i18n="invoices.globalDiscountPercent">
+                        Descuento global (%)
+                    </label>
+                    <input type="number" id="global-discount"
+                        min="0" max="100" step="0.01" value="0">
+                </div>
+
+                <div class="form-group">
+                    <label for="notes" data-i18n="common.notes">Notas</label>
+                    <textarea id="notes" rows="4"
+                        placeholder="Información adicional..."
+                        data-i18n-placeholder="invoices.notesPlaceholder"></textarea>
+                </div>
+
+            </div>
+
+            <!-- Resumen económico -->
+            <div class="invoice-summary">
+
+                <h2 data-i18n="invoices.summary">Resumen económico</h2>
+
+                <div class="summary-row">
+                    <span data-i18n="common.subtotal">Subtotal</span>
+                    <span id="subtotal">100,00 €</span>
+                </div>
+
+                <div class="summary-row">
+                    <span data-i18n="common.globalDiscount">Descuento global</span>
+                    <span id="discount-amount">0,00 €</span>
+                </div>
+
+                <div class="summary-row">
+                    <span data-i18n="common.taxableBase">Base imponible</span>
+                    <span id="taxable-base">100,00 €</span>
+                </div>
+
+                <!-- Desglose de IVA -->
+                <div class="invoice-tax-breakdown">
+                    <div class="summary-row">
+                        <span><span data-i18n="common.tax">IVA</span> (21 %)</span>
+                        <span>21,00 €</span>
+                    </div>
+                </div>
+
+                <div class="summary-row summary-total">
+                    <span data-i18n="common.total">Total</span>
+                    <span id="total">121,00 €</span>
+                </div>
+
+            </div>
+
         </div>
 
     </div>
