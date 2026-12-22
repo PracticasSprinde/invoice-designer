@@ -2,12 +2,13 @@
 
     <!-- titulo y botón -->
     <div class="templates-header management-header">
-        <h1>Plantillas</h1>
+        <h1 data-i18n="menu.templates">Plantillas</h1>
 
         <!-- boton para crear plantilla -->
-        <button type="button" class="new-template btn-new" title="Crear plantilla">
+        <button type="button" class="new-template btn-new" title="Crear plantilla"
+            data-i18n-title="templates.create">
             <i class="bi bi-plus"></i>
-            <span>Crear plantilla</span>
+            <span data-i18n="templates.create">Crear plantilla</span>
         </button>
     </div>
 
@@ -21,7 +22,7 @@
                 <!-- hoja de la miniatura -->
                 <div class="template-sheet">
 
-                    <h5>FACTURA</h5>
+                    <h5 data-i18n="templates.invoice">FACTURA</h5>
                     <div class="template-sheet-line"></div>
                     <div class="template-sheet-line"></div>
                     <div class="template-sheet-line"></div>
@@ -31,19 +32,21 @@
                 <!-- información de la plantilla -->
                 <div class="template-info">
 
-                    <h4>Plantilla básica</h4>
-                    <span>Predeterminada</span>
+                    <h4 data-i18n="templates.basic">Plantilla básica</h4>
+                    <span data-i18n="templates.default">Predeterminada</span>
 
                 </div>
 
                 <!-- botones de accion de la plantilla -->
                 <div class="template-actions">
 
-                    <button type="button" class="btn-edit-template" title="Editar">
+                    <button type="button" class="btn-edit-template" title="Editar"
+                        data-i18n-title="common.edit">
                         <i class="bi bi-pencil"></i>
                     </button>
 
-                    <button type="button" class="btn-delete-template" title="Eliminar">
+                    <button type="button" class="btn-delete-template" title="Eliminar"
+                        data-i18n-title="common.delete">
                         <i class="bi bi-trash"></i>
                     </button>
 
