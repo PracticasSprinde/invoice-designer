@@ -56,7 +56,7 @@ function tableBordersProperty(element, editorBar) {
             // Cerrar panel al seleccionar opcion
             bordersPanel.classList.remove("show");
 
-            // obtener todos los botones
+            // Obtener todos los botones
             const options = bordersPanel.querySelectorAll(".table-borders-option");
 
             // Eliminar estado activo de los botones
@@ -68,8 +68,11 @@ function tableBordersProperty(element, editorBar) {
             // Aplicar estado activo al boton pulsado
             button.classList.add("active");
 
-            // Guardao de distribución de cada tabla
+            // Guardado de distribución de cada tabla
             element.dataset.tableBorders = item.value;
+
+            // Guardar cambio en el historial
+            saveHistory();
 
         });
 
