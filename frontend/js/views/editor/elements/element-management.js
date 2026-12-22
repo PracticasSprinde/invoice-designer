@@ -4,44 +4,52 @@ function addElement(buttonId, elementClass, text, callback = null) {
     // Botón elemento del menú
     const btnElement = document.getElementById(buttonId);
 
-
     // Evento click del boton
     btnElement.addEventListener("click", function () {
 
         // Hoja de plantilla, obtienene los elementos de .invoice-sheet
         const invoiceSheet = document.querySelector(".invoice-pages .invoice-sheet.active-sheet");
 
-        // Crea linea en HTML
-        const element = document.createElement("div");
-
-        // Añade estilo CSS
-        element.classList.add("sheet-element", elementClass);
-
-        // Elemento mostrado al añadirse a la hoja
-        element.textContent = text;
-
-        // Añade la linea dentro del HTML
-        invoiceSheet.appendChild(element);
-
-        // Mueve el elemento
-        moveElement(element);
-
-        // Ejecuta la funcionalidad específica del elemento
-        if (callback !== null) {
-            callback(element);
-        }
+        // Obtenemos el elemento
+        const element = createElement(invoiceSheet, elementClass, text, callback);
 
         // Selecciona automáticamente el elemento añadido
         selectedElement(element);
 
-        // Evento click del elemento de la hoja
-        element.addEventListener("click", function () {
-
-            // Selecciona el elemento
-            selectedElement(element);
-        });
-
     });
+}
+
+// Crear elemento
+function createElement(invoiceSheet, elementClass, text, callback = null) {
+
+    // Crea linea en HTML
+    const element = document.createElement("div");
+
+    // Añade estilo CSS
+    element.classList.add("sheet-element", elementClass);
+
+    // Elemento mostrado al añadirse a la hoja
+    element.textContent = text;
+
+    // Añade la linea dentro del HTML
+    invoiceSheet.appendChild(element);
+
+    // Mueve el elemento
+    moveElement(element);
+
+    // Ejecuta la funcionalidad específica del elemento
+    if (callback !== null) {
+        callback(element);
+    }
+
+    // Evento click del elemento de la hoja
+    element.addEventListener("click", function () {
+
+        // Selecciona el elemento
+        selectedElement(element);
+    });
+
+    return element;
 }
 
 // Elemento seleccionado de la hoja
