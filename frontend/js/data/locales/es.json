@@ -8,7 +8,6 @@
         "issuer": "Mis datos fiscales",
         "settings": "Configuración"
     },
-    
     "settings": {
         "title": "Configuración",
         "language": "Idioma",
@@ -17,5 +16,114 @@
         "selectTheme": "Seleccione el tema de la aplicación:",
         "light": "Claro",
         "dark": "Oscuro"
-    }
+    },
+    "colors": {
+        "default": "Por defecto",
+        "blue": "Azul",
+        "turquoise": "Turquesa",
+        "green": "Verde",
+        "olive": "Oliva",
+        "pink": "Rosa",
+        "purple": "Morado",
+        "red": "Rojo",
+        "orange": "Naranja",
+        "gold": "Dorado",
+        "brown": "Marrón"
+    },
+    "common": {
+        "number": "Número",
+        "date": "Fecha",
+        "client": "Cliente",
+        "total": "Total",
+        "actions": "Acciones",
+        "view": "Ver",
+        "delete": "Eliminar",
+        "edit": "Editar",
+        "close": "Cerrar",
+        "cancel": "Cancelar",
+        "save": "Guardar",
+        "name": "Nombre",
+        "lastName": "Apellido",
+        "enterprise": "Empresa",
+        "taxId": "CIF/NIF",
+        "email": "Email",
+        "phone": "Teléfono",
+        "address": "Dirección",
+        "city": "Ciudad",
+        "postalCode": "Cód. Postal",
+        "country": "País",
+        "code": "Código",
+        "description": "Descripción",
+        "category": "Categoría",
+        "unitPrice": "€/Ud.",
+        "tax": "IVA",
+        "preview": "Vista previa",
+        "title": "Título",
+        "template": "Plantilla",
+        "issuer": "Emisor",
+        "concepts": "Conceptos",
+        "product": "Producto",
+        "quantity": "Cantidad",
+        "discount": "Descuento",
+        "discountPercent": "Dto. (%)",
+        "amount": "Importe",
+        "notes": "Notas",
+        "subtotal": "Subtotal",
+        "globalDiscount": "Descuento global",
+        "taxableBase": "Base imponible",
+        "summary": "Resumen"
+    },
+    "invoices": {
+        "create": "Crear factura",
+        "downloadPdf": "Descargar PDF",
+        "new": "Nueva factura",
+        "information": "Datos de la factura",
+        "optionalTitle": "Título opcional",
+        "selectTemplate": "Seleccionar plantilla",
+        "billing": "Datos de facturación",
+        "selectIssuer": "Seleccionar emisor",
+        "selectClient": "Seleccionar cliente",
+        "searchProduct": "Buscar producto",
+        "searchProductPlaceholder": "Buscar producto por nombre o código...",
+        "duplicateProduct": "Duplicar producto",
+        "deleteProduct": "Eliminar producto",
+        "additional": "Información adicional",
+        "globalDiscountPercent": "Descuento global (%)",
+        "notesPlaceholder": "Información adicional...",
+        "summary": "Resumen económico"
+    },
+    "clients": {
+        "add": "Añadir cliente",
+        "new": "Nuevo cliente"
+    },
+    "countries": {
+        "ES": "España",
+        "FR": "Francia",
+        "PT": "Portugal"
+    },
+    "products": {
+        "add": "Añadir producto",
+        "new": "Nuevo producto"
+    },
+    "templates": {
+        "create": "Crear plantilla",
+        "invoice": "FACTURA",
+        "basic": "Plantilla básica",
+        "default": "Predeterminada"
+    },
+    "editor": {
+    "showGrid": "Mostrar cuadrícula",
+    "hideGrid": "Ocultar cuadrícula",
+    "sheetColor": "Color de hoja",
+    "undo": "Deshacer",
+    "redo": "Rehacer",
+    "logo": "Logo",
+    "divider": "Separador",
+    "taxBreakdown": "Desglose IVA",
+    "addPage": "Añadir nueva página",
+    "showPages": "Mostrar páginas",
+    "hidePages": "Ocultar páginas",
+    "pages": "Páginas"
+}
+    
 }

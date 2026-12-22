@@ -8,7 +8,6 @@
         "issuer": "My tax details",
         "settings": "Settings"
     },
-    
     "settings": {
         "title": "Settings",
         "language": "Language",
@@ -17,5 +16,114 @@
         "selectTheme": "Select the application theme:",
         "light": "Light",
         "dark": "Dark"
-    }
+    },
+    "colors": {
+        "default": "Default",
+        "blue": "Blue",
+        "turquoise": "Turquoise",
+        "green": "Green",
+        "olive": "Olive",
+        "pink": "Pink",
+        "purple": "Purple",
+        "red": "Red",
+        "orange": "Orange",
+        "gold": "Gold",
+        "brown": "Brown"
+    },
+    "common": {
+        "number": "Number",
+        "date": "Date",
+        "client": "Client",
+        "total": "Total",
+        "actions": "Actions",
+        "view": "View",
+        "delete": "Delete",
+        "edit": "Edit",
+        "close": "Close",
+        "cancel": "Cancel",
+        "save": "Save",
+        "name": "Name",
+        "lastName": "Last name",
+        "enterprise": "Company",
+        "taxId": "Tax ID",
+        "email": "Email",
+        "phone": "Phone",
+        "address": "Address",
+        "city": "City",
+        "postalCode": "Postal code",
+        "country": "Country",
+        "code": "Code",
+        "description": "Description",
+        "category": "Category",
+        "unitPrice": "€/Unit",
+        "tax": "VAT",
+        "preview": "Preview",
+        "title": "Title",
+        "template": "Template",
+        "issuer": "Issuer",
+        "concepts": "Line items",
+        "product": "Product",
+        "quantity": "Quantity",
+        "discount": "Discount",
+        "discountPercent": "Disc. (%)",
+        "amount": "Amount",
+        "notes": "Notes",
+        "subtotal": "Subtotal",
+        "globalDiscount": "Global discount",
+        "taxableBase": "Taxable amount",
+        "summary": "Summary"
+    },
+    "invoices": {
+        "create": "Create invoice",
+        "downloadPdf": "Download PDF",
+        "new": "New invoice",
+        "information": "Invoice details",
+        "optionalTitle": "Optional title",
+        "selectTemplate": "Select template",
+        "billing": "Billing details",
+        "selectIssuer": "Select issuer",
+        "selectClient": "Select client",
+        "searchProduct": "Search product",
+        "searchProductPlaceholder": "Search product by name or code...",
+        "duplicateProduct": "Duplicate product",
+        "deleteProduct": "Remove product",
+        "additional": "Additional information",
+        "globalDiscountPercent": "Global discount (%)",
+        "notesPlaceholder": "Additional information...",
+        "summary": "Financial summary"
+    },
+    "clients": {
+        "add": "Add client",
+        "new": "New client"
+    },
+    "countries": {
+        "ES": "Spain",
+        "FR": "France",
+        "PT": "Portugal"
+    },
+    "products": {
+        "add": "Add product",
+        "new": "New product"
+    },
+    "templates": {
+        "create": "Create template",
+        "invoice": "INVOICE",
+        "basic": "Basic template",
+        "default": "Default"
+    },
+    "editor": {
+    "showGrid": "Show grid",
+    "hideGrid": "Hide grid",
+    "sheetColor": "Page color",
+    "undo": "Undo",
+    "redo": "Redo",
+    "logo": "Logo",
+    "divider": "Divider",
+    "taxBreakdown": "VAT breakdown",
+    "addPage": "Add new page",
+    "showPages": "Show pages",
+    "hidePages": "Hide pages",
+    "pages": "Pages"
+}
+    
 }

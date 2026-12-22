@@ -8,7 +8,6 @@
         "issuer": "Mes données fiscales",
         "settings": "Paramètres"
     },
-    
     "settings": {
         "title": "Paramètres",
         "language": "Langue",
@@ -17,5 +16,114 @@
         "selectTheme": "Sélectionnez le thème de l’application :",
         "light": "Clair",
         "dark": "Sombre"
-    }
+    },
+    "colors": {
+        "default": "Par défaut",
+        "blue": "Bleu",
+        "turquoise": "Turquoise",
+        "green": "Vert",
+        "olive": "Olive",
+        "pink": "Rose",
+        "purple": "Violet",
+        "red": "Rouge",
+        "orange": "Orange",
+        "gold": "Doré",
+        "brown": "Marron"
+    },
+    "common": {
+        "number": "Numéro",
+        "date": "Date",
+        "client": "Client",
+        "total": "Total",
+        "actions": "Actions",
+        "view": "Voir",
+        "delete": "Supprimer",
+        "edit": "Modifier",
+        "close": "Fermer",
+        "cancel": "Annuler",
+        "save": "Enregistrer",
+        "name": "Prénom",
+        "lastName": "Nom de famille",
+        "enterprise": "Entreprise",
+        "taxId": "Identifiant fiscal",
+        "email": "E-mail",
+        "phone": "Téléphone",
+        "address": "Adresse",
+        "city": "Ville",
+        "postalCode": "Code postal",
+        "country": "Pays",
+        "code": "Code",
+        "description": "Description",
+        "category": "Catégorie",
+        "unitPrice": "€/Unité",
+        "tax": "TVA",
+        "preview": "Aperçu",
+        "title": "Titre",
+        "template": "Modèle",
+        "issuer": "Émetteur",
+        "concepts": "Lignes de facture",
+        "product": "Produit",
+        "quantity": "Quantité",
+        "discount": "Remise",
+        "discountPercent": "Rem. (%)",
+        "amount": "Montant",
+        "notes": "Notes",
+        "subtotal": "Sous-total",
+        "globalDiscount": "Remise globale",
+        "taxableBase": "Base imposable",
+        "summary": "Résumé"
+    },
+    "invoices": {
+        "create": "Créer une facture",
+        "downloadPdf": "Télécharger le PDF",
+        "new": "Nouvelle facture",
+        "information": "Informations de la facture",
+        "optionalTitle": "Titre facultatif",
+        "selectTemplate": "Sélectionner un modèle",
+        "billing": "Informations de facturation",
+        "selectIssuer": "Sélectionner un émetteur",
+        "selectClient": "Sélectionner un client",
+        "searchProduct": "Rechercher un produit",
+        "searchProductPlaceholder": "Rechercher un produit par nom ou code...",
+        "duplicateProduct": "Dupliquer le produit",
+        "deleteProduct": "Retirer le produit",
+        "additional": "Informations complémentaires",
+        "globalDiscountPercent": "Remise globale (%)",
+        "notesPlaceholder": "Informations complémentaires...",
+        "summary": "Récapitulatif financier"
+    },
+    "clients": {
+        "add": "Ajouter un client",
+        "new": "Nouveau client"
+    },
+    "countries": {
+        "ES": "Espagne",
+        "FR": "France",
+        "PT": "Portugal"
+    },
+    "products": {
+        "add": "Ajouter un produit",
+        "new": "Nouveau produit"
+    },
+    "templates": {
+        "create": "Créer un modèle",
+        "invoice": "FACTURE",
+        "basic": "Modèle de base",
+        "default": "Par défaut"
+    },
+    "editor": {
+    "showGrid": "Afficher la grille",
+    "hideGrid": "Masquer la grille",
+    "sheetColor": "Couleur de la page",
+    "undo": "Annuler",
+    "redo": "Rétablir",
+    "logo": "Logo",
+    "divider": "Séparateur",
+    "taxBreakdown": "Détail TVA",
+    "addPage": "Ajouter une page",
+    "showPages": "Afficher les pages",
+    "hidePages": "Masquer les pages",
+    "pages": "Pages"
+}
+    
 }
