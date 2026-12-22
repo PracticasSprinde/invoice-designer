@@ -84,7 +84,16 @@ function renderLogo(element, image, adjustSize = true) {
 
         // Ajustar dimensiones de la imagen
         img.onload = function () {
+
+            // Comprobar que la imagen sigue en el editor
+            if (!element.isConnected || img.parentElement !== element) {
+                return;
+            }
+
             adjustLogoSize(element, img);
+
+            // Guardar cambio en el historial
+            saveHistory();
         };
 
     }
