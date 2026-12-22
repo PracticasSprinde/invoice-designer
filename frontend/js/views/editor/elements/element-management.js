@@ -16,6 +16,9 @@ function addElement(buttonId, elementClass, text, callback = null) {
         // Selecciona automáticamente el elemento añadido
         selectedElement(element);
 
+        // Guardar cambio en el historial
+        saveHistory();
+
     });
 }
 
