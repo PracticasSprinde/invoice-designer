@@ -27,30 +27,47 @@
 
             <!-- campos del formulario -->
             <div class="form-body">
+
                 <div class="form-group">
                     <label for="code" data-i18n="common.code">Código</label>
-                    <input type="text" id="code">
+                    <input type="text" id="code"
+                        placeholder="001">
                 </div>
+
                 <div class="form-group">
-                    <label for="name" data-i18n="common.name">Nombre</label>
-                    <input type="text" id="name">
+                    <label for="name" data-i18n="products.name">Nombre</label>
+                    <input type="text" id="name"
+                        placeholder="Nombre del producto"
+                        data-i18n-placeholder="placeholders.productName">
                 </div>
+
                 <div class="form-group">
                     <label for="description" data-i18n="common.description">Descripción</label>
-                    <input type="text" id="description">
+                    <input type="text" id="description"
+                        placeholder="Descripción del producto"
+                        data-i18n-placeholder="placeholders.productDescription">
                 </div>
+
                 <div class="form-group">
                     <label for="category" data-i18n="common.category">Categoría</label>
-                    <input type="text" id="category">
+                    <input type="text" id="category"
+                        placeholder="Categoría del producto"
+                        data-i18n-placeholder="placeholders.productCategory">
                 </div>
+
                 <div class="form-group">
                     <label for="price" data-i18n="common.unitPrice">€/Ud.</label>
-                    <input type="text" id="price">
+                    <input type="text" id="price"
+                        placeholder="0,00"
+                        data-i18n-placeholder="placeholders.price">
                 </div>
+
                 <div class="form-group">
                     <label for="tax" data-i18n="common.tax">IVA</label>
-                    <input type="text" id="tax">
+                    <input type="text" id="tax"
+                        placeholder="21">
                 </div>
+
             </div>
 
             <!-- botones del formulario -->
@@ -76,7 +93,7 @@
                 <thead>
                     <tr>
                         <th data-i18n="common.code">Código</th>
-                        <th data-i18n="common.name">Nombre</th>
+                        <th data-i18n="products.name">Nombre</th>
                         <th data-i18n="common.unitPrice">€/Ud.</th>
                         <th data-i18n="common.tax">IVA</th>
                         <th data-i18n="common.actions">Acciones</th>
