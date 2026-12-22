@@ -2,7 +2,7 @@
 
     <!-- cabecera -->
     <div class="issuer-header management-header">
-        <h1>Mis datos fiscales</h1>
+        <h1 data-i18n="menu.issuer">Mis datos fiscales</h1>
     </div>
 
     <!-- formulario del emisor -->
@@ -11,70 +11,69 @@
         <!-- campos del formulario -->
         <div class="form-body">
             <div class="form-group">
-                <label for="name">Nombre</label>
+                <label for="name" data-i18n="common.name">Nombre</label>
                 <input type="text" id="name">
             </div>
 
             <div class="form-group">
-                <label for="last-name">Apellidos</label>
+                <label for="last-name" data-i18n="common.lastName">Apellido</label>
                 <input type="text" id="last-name">
             </div>
 
             <div class="form-group">
-                <label for="enterprise">Empresa</label>
+                <label for="enterprise" data-i18n="common.enterprise">Empresa</label>
                 <input type="text" id="enterprise">
             </div>
 
             <div class="form-group">
-                <label for="cif-nif">NIF/CIF</label>
+                <label for="cif-nif" data-i18n="common.taxId">CIF/NIF</label>
                 <input type="text" id="cif-nif">
             </div>
 
             <div class="form-group">
-                <label for="email">Email</label>
+                <label for="email" data-i18n="common.email">Email</label>
                 <input type="email" id="email">
             </div>
 
             <div class="form-group">
-                <label for="phone">Teléfono</label>
+                <label for="phone" data-i18n="common.phone">Teléfono</label>
                 <input type="tel" id="phone">
             </div>
 
             <div class="form-group">
-                <label for="address">Dirección</label>
+                <label for="address" data-i18n="common.address">Dirección</label>
                 <input type="text" id="address">
             </div>
 
             <div class="form-group">
-                <label for="city">Ciudad</label>
+                <label for="city" data-i18n="common.city">Ciudad</label>
                 <input type="text" id="city">
             </div>
 
             <div class="form-group">
-                <label for="postal-code">Código Postal</label>
+                <label for="postal-code" data-i18n="common.postalCode">Cód. Postal</label>
                 <input type="text" id="postal-code">
             </div>
 
             <div class="form-group">
-                    <label for="country">Pais</label>
-                    <select id="country">
-                        <option value="ES">España</option>
-                        <option value="FR">Francia</option>
-                        <option value="PT">Portugal</option>
-                    </select>
-                </div>
+                <label for="country" data-i18n="common.country">País</label>
+                <select id="country">
+                    <option value="ES" data-i18n="countries.ES">España</option>
+                    <option value="FR" data-i18n="countries.FR">Francia</option>
+                    <option value="PT" data-i18n="countries.PT">Portugal</option>
+                </select>
+            </div>
         </div>
 
         <!-- botones del formulario -->
-            <div class="form-footer">
-                <button type="button" class="btn-save">
-                    <i class="bi bi-save"></i>
-                    <span>Guardar</span>
-                </button>
-            </div>
+        <div class="form-footer">
+            <button type="button" class="btn-save" title="Guardar"
+                data-i18n-title="common.save">
+                <i class="bi bi-save"></i>
+                <span data-i18n="common.save">Guardar</span>
+            </button>
+        </div>
 
     </div>
-
-
 
 </div>
