@@ -2,7 +2,7 @@
 function addTitle() {
 
     addElement("btn-title", "editor-title", "", function (element) {
-        renderText(element, "TÍTULO");
+        renderText(element, i18next.t("editor.defaultTitle"));
     });
 }
 
@@ -10,7 +10,7 @@ function addTitle() {
 function addNotes() {
 
     addElement("btn-notes", "editor-notes", "", function (element) {
-        renderText(element, "Escribe aquí tus observaciones...");
+        renderText(element, i18next.t("editor.defaultNotes"));
     });
 }
 
@@ -46,7 +46,7 @@ function addNumber() {
 
 // Función para mostrar el número de factura
 function renderNumber(element, number) {
-    element.textContent = "Nº: " + number;
+    element.textContent = i18next.t("editor.numberPrefix") + ": " + number;
 }
 
 // Función para añadir la fecha a la hoja
@@ -72,16 +72,15 @@ function renderDate(element, date) {
         element.dataset.dateFormat = "long";
     }
 
-    // Formatedo de fecha
-    const formattedDate = date.toLocaleDateString("es-ES", {
+    // Formateo de fecha
+    const formattedDate = date.toLocaleDateString(i18next.language, {
         day: "2-digit",
         month: element.dataset.dateFormat,
         year: "numeric"
     });
 
     // Establecer fecha en elemento
-    element.textContent = "Fecha: " + formattedDate.replaceAll(" de ", " ");
-
+    element.textContent = i18next.t("common.date") + ": " + formattedDate.replaceAll(" de ", " ");
 }
 
 // Función para cambiar el formato de fecha
@@ -95,7 +94,8 @@ function dateFormatproperty(element, editorBar) {
     const dateButton = document.createElement("button");
     dateButton.type = "button";
     dateButton.classList.add("date-format-button");
-    dateButton.title = "Formato de fecha";
+    dateButton.dataset.i18nTitle = "editor.dateFormat";
+    dateButton.title = i18next.t("editor.dateFormat");
 
     // icon
     dateButton.innerHTML = `
@@ -125,7 +125,7 @@ function dateFormatproperty(element, editorBar) {
         button.type = "button";
         button.classList.add("date-format-option");
         button.value = date;
-        button.textContent = today.toLocaleDateString("es-ES", {
+        button.textContent = today.toLocaleDateString(i18next.language, {
             day: "2-digit",
             month: date,
             year: "numeric"
