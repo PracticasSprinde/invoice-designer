@@ -2,12 +2,13 @@
 
     <!-- titulo y botón -->
     <div class="invoices-header management-header">
-        <h1>Facturas</h1>
+        <h1 data-i18n="menu.invoices">Facturas</h1>
 
         <!-- boton para crear factura -->
-        <button type="button" class="new-invoice btn-new" title="Crear factura">
+        <button type="button" class="new-invoice btn-new" title="Crear factura"
+            data-i18n-title="invoices.create">
             <i class="bi bi-plus"></i>
-            <span>Crear factura</span>
+            <span data-i18n="invoices.create">Crear factura</span>
         </button>
     </div>
 
@@ -18,11 +19,11 @@
 
                 <thead>
                     <tr>
-                        <th>Número</th>
-                        <th>Fecha</th>
-                        <th>Cliente</th>
-                        <th>Total</th>
-                        <th>Acciones</th>
+                        <th data-i18n="common.number">Número</th>
+                        <th data-i18n="common.date">Fecha</th>
+                        <th data-i18n="common.client">Cliente</th>
+                        <th data-i18n="common.total">Total</th>
+                        <th data-i18n="common.actions">Acciones</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -32,13 +33,16 @@
                         <td>Ana</td>
                         <td>300,95</td>
                         <td>
-                            <button type="button" class="btn-edit" title="Editar">
+                            <button type="button" class="btn-edit" title="Ver"
+                                data-i18n-title="common.view">
                                 <i class="bi bi-eye"></i>
                             </button>
-                            <button type="button" class="btn-delete" title="Eliminar">
+                            <button type="button" class="btn-delete" title="Eliminar"
+                                data-i18n-title="common.delete">
                                 <i class="bi bi-trash"></i>
                             </button>
-                            <button type="button" class="btn-pdf" title="Descargar PDF">
+                            <button type="button" class="btn-pdf" title="Descargar PDF"
+                                data-i18n-title="invoices.downloadPdf">
                                 <i class="bi bi-file-pdf"></i>
                             </button>
                         </td>
@@ -49,13 +53,16 @@
                         <td>Carlos</td>
                         <td>50,45</td>
                         <td>
-                            <button type="button" class="btn-edit" title="Ver">
+                            <button type="button" class="btn-edit" title="Ver"
+                                data-i18n-title="common.view">
                                 <i class="bi bi-eye"></i>
                             </button>
-                            <button type="button" class="btn-delete" title="Eliminar">
+                            <button type="button" class="btn-delete" title="Eliminar"
+                                data-i18n-title="common.delete">
                                 <i class="bi bi-trash"></i>
                             </button>
-                            <button type="button" class="btn-pdf" title="Descargar PDF">
+                            <button type="button" class="btn-pdf" title="Descargar PDF"
+                                data-i18n-title="invoices.downloadPdf">
                                 <i class="bi bi-file-pdf"></i>
                             </button>
                         </td>
