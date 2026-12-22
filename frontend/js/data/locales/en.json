@@ -103,7 +103,8 @@
     },
     "products": {
         "add": "Add product",
-        "new": "New product"
+        "new": "New product",
+        "name": "Name"
     },
     "templates": {
         "create": "Create template",
@@ -112,18 +113,30 @@
         "default": "Default"
     },
     "editor": {
-    "showGrid": "Show grid",
-    "hideGrid": "Hide grid",
-    "sheetColor": "Page color",
-    "undo": "Undo",
-    "redo": "Redo",
-    "logo": "Logo",
-    "divider": "Divider",
-    "taxBreakdown": "VAT breakdown",
-    "addPage": "Add new page",
-    "showPages": "Show pages",
-    "hidePages": "Hide pages",
-    "pages": "Pages"
-}
-    
+        "showGrid": "Show grid",
+        "hideGrid": "Hide grid",
+        "sheetColor": "Page color",
+        "undo": "Undo",
+        "redo": "Redo",
+        "logo": "Logo",
+        "divider": "Divider",
+        "taxBreakdown": "VAT breakdown",
+        "addPage": "Add new page",
+        "showPages": "Show pages",
+        "hidePages": "Hide pages",
+        "pages": "Pages"
+    },
+    "placeholders": {
+        "name": "Enter first name",
+        "lastName": "Enter last name",
+        "enterprise": "Company name",
+        "email": "example@example.com",
+        "address": "Street and number",
+        "city": "Enter city",
+        "productName": "Product name",
+        "productDescription": "Product description",
+        "productCategory": "Product category",
+        "price": "0.00",
+        "templateName": "Template name"
+    }
 }
