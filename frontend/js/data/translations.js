@@ -42,6 +42,18 @@ function applyTranslations() {
 
     });
 
+    // Obtener los tooltips traducibles
+    const tooltips = document.querySelectorAll("[data-i18n-title]");
+
+    tooltips.forEach(function (element) {
+
+        // Obtener la clave de traducción
+        const key = element.dataset.i18nTitle;
+
+        // Traducir el tooltip
+        element.title = i18next.t(key);
+    });
+
 }
 
 
