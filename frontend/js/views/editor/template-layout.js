@@ -248,10 +248,24 @@ function getCellData(cell) {
 }
 
 // Restaurar plantilla
-function restoreTemplate(layout) {
+function restoreTemplate(layout, keepPosition = false) {
 
     // Contenedor de hoja
     const invoicePages = document.querySelector(".invoice-pages");
+
+    // Contenedor del desplazamiento
+    const scrollContainer = document.querySelector(".editor-scroll");
+
+    // Obtener hojas actuales
+    const currentSheets = Array.from(invoicePages.children);
+
+    // Obtener índice de la hoja activa
+    const activeIndex = currentSheets.findIndex(function (sheet) {
+        return sheet.classList.contains("active-sheet");
+    });
+
+    // Guardar posición del desplazamiento
+    const scrollPosition = scrollContainer.scrollTop;
 
     // Deseleccionar elementos
     deselectElement();
@@ -287,17 +301,37 @@ function restoreTemplate(layout) {
         });
     });
 
-    // Obtener primera hoja
-    const firstSheet = invoicePages.firstElementChild;
+    // Obtener hojas restauradas
+    const restoredSheets = invoicePages.children;
 
-    // Seleccionar primera hoja
-    if (firstSheet !== null) {
-        selectSheet(firstSheet);
+    // Comprobar que existen hojas
+    if (restoredSheets.length === 0) {
+        return;
     }
 
-    // Restablecer desplazamiento del editor
-    const scrollContainer = document.querySelector(".editor-scroll");
-    scrollContainer.scrollTop = 0;
+    // Mantener posición si se restaura desde el historial
+    if (keepPosition === true) {
+
+        // Limitar índice a las hojas disponibles
+        const newIndex = Math.max(
+            0,
+            Math.min(activeIndex, restoredSheets.length - 1)
+        );
+
+        // Seleccionar hoja correspondiente
+        selectSheet(restoredSheets[newIndex]);
+
+        // Recuperar desplazamiento anterior
+        scrollContainer.scrollTop = scrollPosition;
+
+    } else {
+
+        // Seleccionar primera hoja
+        selectSheet(restoredSheets[0]);
+
+        // Restablecer desplazamiento
+        scrollContainer.scrollTop = 0;
+    }
 }
 
 // Restaurar elementos
