@@ -99,11 +99,11 @@ def create_template(data: TemplateCreate, db: Session = Depends(get_db)):
 
 # Obtener todas las plantillas del emisor
 @router.get("/", response_model=list[TemplateSchema], summary="Get list of templates")
-def list_clients(issuer_id: int = Query(...), db: Session = Depends(get_db)):
+def list_templates(issuer_id: int = Query(...), db: Session = Depends(get_db)):
     return templates_repo.list_templates(issuer_id, db)
 
 # Obtener plantilla por ID
-@router.get("/{templet_id}", response_model=TemplateSchema, summary="Get a template by ID")
+@router.get("/{template_id}", response_model=TemplateSchema, summary="Get a template by ID")
 def get_template(template_id:int, issuer_id: int = Query(...), db: Session = Depends(get_db)):
     template = templates_repo.get_template(template_id, issuer_id, db)
     
