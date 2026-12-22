@@ -52,6 +52,9 @@ function colorProperty(element, editorBar, property, existingButton = null) {
 
         // Cerrar el panel
         colorPanel.classList.remove("show");
+
+        // Guardar cambio en el historial
+        saveHistory();
     }
 
     // Mostrar la opción transparente excepto para la hoja
@@ -117,9 +120,9 @@ function colorProperty(element, editorBar, property, existingButton = null) {
 function getActiveColorElement(element) {
 
     // Comprobar si el elemento es la hoja
-    if(element.classList.contains("invoice-sheet")) {
+    if (element.classList.contains("invoice-sheet")) {
         return document.querySelector(".invoice-pages .invoice-sheet.active-sheet");
-    } 
+    }
 
     return element;
 }
