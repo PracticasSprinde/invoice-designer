@@ -70,6 +70,9 @@ function fontFamilyProperty(element, editorBar) {
 
             // Cerrar el panel
             fontPanel.classList.remove("show");
+
+            // Guardar cambio en el historial
+            saveHistory();
         });
 
         // Añadir la opción al panel
@@ -150,16 +153,27 @@ function fontSizeProperty(element, editorBar) {
         }
     });
 
+    // Guardar cambio al confirmar el tamaño
+    fontSize.addEventListener("change", function () {
+        saveHistory();
+    });
+
     // Reduce tamaño de fuente
     decrease.addEventListener("click", function () {
         fontSize.value = Math.max(1, Number(fontSize.value) - 1);
         element.style.fontSize = fontSize.value + "px";
+
+        // Guardar cambio en el historial
+        saveHistory();
     });
 
     // Aumenta tamaño de fuente
     increase.addEventListener("click", function () {
         fontSize.value = Number(fontSize.value) + 1;
         element.style.fontSize = fontSize.value + "px";
+
+        // Guardar cambio en el historial
+        saveHistory();
     });
 }
 
@@ -202,6 +216,9 @@ function fontBoldProperty(element, editorBar) {
         });
 
         bold.classList.toggle("active", !isBold);
+
+        // Guardar cambio en el historial
+        saveHistory();
     });
 
     // Añade boton a bar
@@ -247,6 +264,9 @@ function fontItalicProperty(element, editorBar) {
 
         // Actualizar estado del botón
         italic.classList.toggle("active", !isItalic);
+
+        // Guardar cambio en el historial
+        saveHistory();
     });
 
     // Añade boton a bar
@@ -292,6 +312,9 @@ function fontUnderlineProperty(element, editorBar) {
 
         // Actualizar estado del botón
         underline.classList.toggle("active", !isUnderline);
+
+        // Guardar cambio en el historial
+        saveHistory();
     });
 
     // Añade boton a bar
@@ -390,6 +413,9 @@ function textAlignProperty(element, editorBar) {
 
             // Cerrar el panel
             alignPanel.classList.remove("show");
+
+            // Guardar cambio en el historial
+            saveHistory();
         });
 
         alignPanel.appendChild(button);
