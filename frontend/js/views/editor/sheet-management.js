@@ -14,8 +14,13 @@ function togglePagesPanel() {
         icon.classList.toggle("bi-chevron-left", !isOpen);
         icon.classList.toggle("bi-chevron-right", isOpen);
 
+        // Actualizar clave de traducción
+        button.dataset.i18nTitle = isOpen
+            ? "editor.hidePages"
+            : "editor.showPages";
+
         // Actualizar tooltip
-        button.title = isOpen ? "Ocultar páginas" : "Mostrar páginas";
+        button.title = i18next.t(button.dataset.i18nTitle);
 
         // Estado de apertura accesible
         button.setAttribute("aria-expanded", isOpen);
@@ -112,8 +117,10 @@ function updatePagesList() {
             containerSheet.appendChild(deleButton);
         }
 
-        // Mostrar número página
-        pageNumber.textContent = "Página " + (index + 1);
+        // Mostrar número de página traducido
+        pageNumber.textContent = i18next.t("editor.page", {
+            number: index + 1
+        });
 
         // Desplazarse hasta la hoja seleccionada
         containerSheet.addEventListener("click", function () {
@@ -134,13 +141,21 @@ function updatePagesList() {
 // Botón para eliminar hoja y miniatura
 function createDeletePageButton(sheet) {
 
-    // crear botón
+    // Crear botón
     const deleteButton = document.createElement("button");
     deleteButton.type = "button";
     deleteButton.classList.add("btn-delete-page");
-    deleteButton.title = "Eliminar página";
+
+    // Traducir tooltip
+    deleteButton.dataset.i18nTitle = "editor.deletePage";
+    deleteButton.title = i18next.t("editor.deletePage");
+
+    // Añadir icono
     deleteButton.innerHTML = `<i class="bi bi-trash"></i>`;
-    deleteButton.setAttribute("aria-label", "Eliminar página");
+
+    // Traducir etiqueta de accesibilidad
+    deleteButton.dataset.i18nAriaLabel = "editor.deletePage";
+    deleteButton.setAttribute("aria-label", i18next.t("editor.deletePage"));
 
     // Evento para eliminar hoja
     deleteButton.addEventListener("click", function (event) {
@@ -167,7 +182,7 @@ function deleteSheet(sheet) {
 
     // Mensaje de confirmación
     if (elements.length > 0) {
-        const confirmed = confirm("¿Seguro que quieres eliminar esta página y su contenido?");
+        const confirmed = confirm(i18next.t("editor.confirmDeletePage"));
 
         if (confirmed === false) {
             return;
