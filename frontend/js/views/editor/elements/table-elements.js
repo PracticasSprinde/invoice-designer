@@ -4,7 +4,15 @@ function addConcepts() {
     addElement("btn-concepts", "editor-concepts", "", function (element) {
 
         // Cabeceras de tabla
-        const headers = ["Art.", "Desc.", "Cant.", "€/Ud", "Dto.", "IVA", "Total"];
+        const headers = [
+            i18next.t("editor.articleShort"),
+            i18next.t("editor.descriptionShort"),
+            i18next.t("editor.quantityShort"),
+            i18next.t("common.unitPrice"),
+            i18next.t("editor.discountShort"),
+            i18next.t("common.tax"),
+            i18next.t("common.total")
+        ];
 
         // Campos de la tabla
         const fields = [
@@ -43,7 +51,11 @@ function addTax() {
     addElement("btn-tax", "editor-tax", "", function (element) {
 
         // Cabeceras de la tabla
-        const headers = ["IVA", "Base imponible", "Cuota"];
+        const headers = [
+            i18next.t("common.tax"),
+            i18next.t("common.taxableBase"),
+            i18next.t("editor.taxAmount")
+        ];
 
         // Campos de la tabla
         const fields = ["taxRate", "base", "amount"];
@@ -76,19 +88,19 @@ function addSummary() {
         // Array de filas
         const summaryData = [
             {
-                label: "Subtotal",
+                label: i18next.t("common.subtotal"),
                 amount: "100.00€"
             }, {
-                label: "Descuento (10%)",
+                label: i18next.t("common.discount") + " (10%)",
                 amount: "-10.00€"
             }, {
-                label: "Base imponible",
+                label: i18next.t("common.taxableBase"),
                 amount: "90.00€"
             }, {
-                label: "IVA",
+                label: i18next.t("common.tax"),
                 amount: "18.90 €"
             }, {
-                label: "Total",
+                label: i18next.t("common.total"),
                 amount: "108.90€"
             }
         ];
