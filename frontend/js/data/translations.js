@@ -20,6 +20,9 @@ async function initTranslations() {
         }
     });
 
+    // Actualizar el idioma del documento
+    document.documentElement.lang = language;
+
     // Aplicar las traducciones
     applyTranslations();
 }
@@ -31,31 +34,43 @@ function applyTranslations() {
     // Obtener los elementos traducibles
     const elements = document.querySelectorAll("[data-i18n]");
 
-    // Recorrer los elementos
     elements.forEach(function (element) {
 
-        // Obtener la clave de traducción
         const key = element.dataset.i18n;
 
-        // Aplicar el texto traducido
         element.textContent = i18next.t(key);
-
     });
 
-    // Obtener los tooltips traducibles
+    // Traducir los tooltips
     const tooltips = document.querySelectorAll("[data-i18n-title]");
 
     tooltips.forEach(function (element) {
 
-        // Obtener la clave de traducción
         const key = element.dataset.i18nTitle;
 
-        // Traducir el tooltip
         element.title = i18next.t(key);
     });
 
-}
+    // Traducir los placeholders
+    const placeholders = document.querySelectorAll("[data-i18n-placeholder]");
 
+    placeholders.forEach(function (element) {
+
+        const key = element.dataset.i18nPlaceholder;
+
+        element.placeholder = i18next.t(key);
+    });
+
+    // Traducir las etiquetas de accesibilidad
+    const ariaLabels = document.querySelectorAll("[data-i18n-aria-label]");
+
+    ariaLabels.forEach(function (element) {
+
+        const key = element.dataset.i18nAriaLabel;
+
+        element.setAttribute("aria-label", i18next.t(key));
+    });
+}
 
 // Función para cambiar el idioma
 async function changeLanguage(language) {
