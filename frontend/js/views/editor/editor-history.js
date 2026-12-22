@@ -31,10 +31,15 @@ function saveHistory() {
     // Eliminar estados posteriores
     editorHistory = editorHistory.slice(0, historyIndex + 1);
 
-    // Guardar nuevo estado
+    // Añadir estado al historial
     editorHistory.push(layout);
 
-    // Actualizar posición del historial
+    // Limitar historial a 50 estados
+    if (editorHistory.length > 50) {
+        editorHistory.shift();
+    }
+
+    // Actualizar posición actual del historial
     historyIndex = editorHistory.length - 1;
 
     // Actualizar botones del historial
