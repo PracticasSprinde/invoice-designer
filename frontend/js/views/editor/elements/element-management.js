@@ -168,6 +168,9 @@ function resizeEvents(resize, onStop = null) {
         if (onStop !== null) {
             onStop();
         }
+
+        // Guardar cambio en el historial
+        saveHistory();
     }
 
     // Eventos del ratón
