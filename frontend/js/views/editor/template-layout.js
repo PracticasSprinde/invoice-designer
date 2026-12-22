@@ -488,8 +488,6 @@ function restoreTable(element, elementData) {
 function restoreCellData(cell, cellData) {
 
     // Restaurar propiedades de texto
-    cell.style.fontFamily = cellData.fontFamily;
-    cell.style.fontSize = cellData.fontSize;
     cell.style.fontWeight = cellData.fontWeight;
     cell.style.fontStyle = cellData.fontStyle;
     cell.style.textDecoration = cellData.textDecoration;
