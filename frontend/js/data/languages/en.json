@@ -7,5 +7,15 @@
         "editor": "Editor",
         "issuer": "My tax details",
         "settings": "Settings"
+    },
+    
+    "settings": {
+        "title": "Settings",
+        "language": "Language",
+        "selectLanguage": "Select your language:",
+        "appearance": "Appearance",
+        "selectTheme": "Select the application theme:",
+        "light": "Light",
+        "dark": "Dark"
     }
 }

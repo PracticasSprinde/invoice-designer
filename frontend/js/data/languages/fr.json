@@ -7,5 +7,15 @@
         "editor": "Éditeur",
         "issuer": "Mes données fiscales",
         "settings": "Paramètres"
+    },
+    
+    "settings": {
+        "title": "Paramètres",
+        "language": "Langue",
+        "selectLanguage": "Sélectionnez la langue :",
+        "appearance": "Apparence",
+        "selectTheme": "Sélectionnez le thème de l’application :",
+        "light": "Clair",
+        "dark": "Sombre"
     }
 }
