@@ -103,7 +103,8 @@
     },
     "products": {
         "add": "Añadir producto",
-        "new": "Nuevo producto"
+        "new": "Nuevo producto",
+        "name": "Nombre"
     },
     "templates": {
         "create": "Crear plantilla",
@@ -112,18 +113,30 @@
         "default": "Predeterminada"
     },
     "editor": {
-    "showGrid": "Mostrar cuadrícula",
-    "hideGrid": "Ocultar cuadrícula",
-    "sheetColor": "Color de hoja",
-    "undo": "Deshacer",
-    "redo": "Rehacer",
-    "logo": "Logo",
-    "divider": "Separador",
-    "taxBreakdown": "Desglose IVA",
-    "addPage": "Añadir nueva página",
-    "showPages": "Mostrar páginas",
-    "hidePages": "Ocultar páginas",
-    "pages": "Páginas"
-}
-    
+        "showGrid": "Mostrar cuadrícula",
+        "hideGrid": "Ocultar cuadrícula",
+        "sheetColor": "Color de hoja",
+        "undo": "Deshacer",
+        "redo": "Rehacer",
+        "logo": "Logo",
+        "divider": "Separador",
+        "taxBreakdown": "Desglose IVA",
+        "addPage": "Añadir nueva página",
+        "showPages": "Mostrar páginas",
+        "hidePages": "Ocultar páginas",
+        "pages": "Páginas"
+    },
+    "placeholders": {
+        "name": "Introducir nombre",
+        "lastName": "Introducir apellido",
+        "enterprise": "Nombre de la empresa",
+        "email": "ejemplo@example.com",
+        "address": "Calle y número",
+        "city": "Introducir ciudad",
+        "productName": "Nombre del producto",
+        "productDescription": "Descripción del producto",
+        "productCategory": "Categoría del producto",
+        "price": "0,00",
+        "templateName": "Nombre de la plantilla"
+    }
 }
