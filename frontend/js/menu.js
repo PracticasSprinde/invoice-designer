@@ -22,6 +22,11 @@ async function loadView(name) {
     initInvoices();
   }
 
+  // Inicializar la vista del formulario de facturas
+  if (name === "invoice-form") {
+    initInvoiceForm();
+  }
+
   // Inicializar la vista de emisor
   if (name === "issuer") {
     initIssuer();
@@ -37,7 +42,7 @@ async function loadView(name) {
     initEditor();
   }
 
-   // Inicializar la vista de configuración
+  // Inicializar la vista de configuración
   if (name === "settings") {
     initSettings();
   }
