@@ -220,15 +220,18 @@ function createColorButton(property, existingButton = null) {
         // Botón según la propiedad de color
         if (property === "color") {
             colorButton.innerHTML = '<span>A</span><span class="font-color-line"></span>';
-            colorButton.title = "Color de fuente";
+            colorButton.dataset.i18nTitle = "editor.fontColor";
+            colorButton.title = i18next.t("editor.fontColor");
 
         } else if (property === "backgroundColor") {
             colorButton.innerHTML = '<i class="bi bi-paint-bucket"></i><span class="font-color-line"></span>';
-            colorButton.title = "Color de fondo";
+            colorButton.dataset.i18nTitle = "editor.backgroundColor";
+            colorButton.title = i18next.t("editor.backgroundColor");
 
         } else if (property === "borderColor" || property === "--table-border-color") {
             colorButton.innerHTML = '<i class="bi bi-pencil"></i><span class="font-color-line"></span>';
-            colorButton.title = "Color del borde";
+            colorButton.dataset.i18nTitle = "editor.borderColor";
+            colorButton.title = i18next.t("editor.borderColor");
         }
     }
 
@@ -245,7 +248,10 @@ function createTransparentOption(applyColor) {
     transparentButton.type = "button";
     transparentButton.classList.add("transparent-color-button");
     transparentButton.dataset.color = "transparent";
-    transparentButton.innerHTML = `<span class="transparent-color-icon"></span><span>Transparente</span>`;
+    transparentButton.innerHTML = `
+        <span class="transparent-color-icon"></span>
+        <span data-i18n="editor.transparent">${i18next.t("editor.transparent")}</span>
+    `;
 
     // Aplicar color transparente
     transparentButton.addEventListener("click", function () {
@@ -298,7 +304,10 @@ function createCustomColorPanel(colorPanel, currentColor, isTransparent, applyCo
     const customButton = document.createElement("button");
     customButton.type = "button";
     customButton.classList.add("font-color-custom");
-    customButton.innerHTML = `<span class="custom-color-icon"><i class="bi bi-plus"></i></span><span>Color personalizado</span>`;
+    customButton.innerHTML = `
+        <span class="custom-color-icon"><i class="bi bi-plus"></i></span>
+        <span data-i18n="editor.customColor">${i18next.t("editor.customColor")}</span>
+    `;
 
     // Selector personalizado
     const customColor = document.createElement("input");
