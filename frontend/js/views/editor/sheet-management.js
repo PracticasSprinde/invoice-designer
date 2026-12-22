@@ -59,6 +59,9 @@ function addSheet() {
             block: "start"
         });
 
+        // Guardar cambio en el historial
+        saveHistory();
+
     })
 }
 
@@ -186,9 +189,12 @@ function deleteSheet(sheet) {
     sheet.remove();
 
     // Siguiente página activada
-    if(isActive === true) {
+    if (isActive === true) {
         selectSheet(nextSheet);
     }
+
+    // Guardar cambio en el historial
+    saveHistory();
 }
 
 // Seleccionar hoja activa
