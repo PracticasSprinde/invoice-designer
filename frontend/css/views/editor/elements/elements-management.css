@@ -27,6 +27,7 @@
 .editable-text {
     cursor: text;
     outline: none;
+    font-family: inherit;
 }
 
 /* Guías de alineación */
