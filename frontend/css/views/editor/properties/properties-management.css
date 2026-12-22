@@ -1,27 +1,6 @@
 /* Panel propiedades */
 .editor-properties {
-    width: fit-content;
-    max-width: 100%;
-    height: 40px;
-    min-height: 40px;
-    flex-shrink: 0;
-    padding: 6px;
-    margin-top: 8px;
-    border-radius: 8px;
-    display: flex;
-    visibility: hidden;
-    align-items: center;
-    gap: clamp(3px, 0.7vw, 10px);
-    justify-content: center;
-    background-color: var(--color-card);
-    border: 1px solid var(--color-separate-border);
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
-}
-
-/*
-.editor-properties {
-    position: sticky;
-    top: 8px;
+    position: relative;
     z-index: 25;
     width: fit-content;
     max-width: 100%;
@@ -40,7 +19,6 @@
     border: 1px solid var(--color-separate-border);
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
 }
-    */
 
 /* Campos de propiedades */
 .editor-properties input,
@@ -55,7 +33,7 @@
 }
 
 /* Selector de familia de fuente */
-.editor-properties > select {
+.editor-properties>select {
     width: clamp(80px, 10vw, 150px);
     min-width: 0;
 }
@@ -68,7 +46,7 @@
 }
 
 /* Botones de propiedades */
-.editor-properties > button,
+.editor-properties>button,
 .font-family-button,
 .font-color-button,
 .border-style-button,
@@ -94,7 +72,7 @@
 
 /* Hover botones de propiedades */
 .font-size-group button:hover,
-.editor-properties > button:hover,
+.editor-properties>button:hover,
 .font-color-button:hover,
 .border-style-button:hover,
 .border-width-button:hover,
@@ -102,14 +80,14 @@
 .text-align-button:hover,
 .date-format-button:hover,
 .table-borders-button:hover,
-.editor-properties > div:has(> .show) > button {
+.editor-properties>div:has(> .show)>button {
     color: var(--color-btn-text);
     background-color: var(--color-btn-hover);
 }
 
 /* Hover botones de propiedades en tema oscuro */
 [data-theme="dark"] .font-size-group button:hover,
-[data-theme="dark"] .editor-properties > button:hover,
+[data-theme="dark"] .editor-properties>button:hover,
 [data-theme="dark"] .font-color-button:hover,
 [data-theme="dark"] .border-style-button:hover,
 [data-theme="dark"] .border-width-button:hover,
@@ -117,7 +95,7 @@
 [data-theme="dark"] .text-align-button:hover,
 [data-theme="dark"] .date-format-button:hover,
 [data-theme="dark"] .table-borders-button:hover,
-[data-theme="dark"] .editor-properties > div:has(> .show) > button {
+[data-theme="dark"] .editor-properties>div:has(> .show)>button {
     color: var(--color-text);
     background-color: var(--color-editor-hover);
 }
