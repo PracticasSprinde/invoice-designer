@@ -23,19 +23,4 @@ function initInvoiceForm() {
         loadView("invoices");
     });
 
-    // Inicializar calendario
-    initInvoiceCalendar();
-
-}
-
-// Inicializar el calendario de facturas
-function initInvoiceCalendar() {
-
-    flatpickr("#date", {
-        locale: "es",
-        dateFormat: "d/m/Y",
-        defaultDate: new Date(),
-        disableMobile: true
-    });
-
 }
