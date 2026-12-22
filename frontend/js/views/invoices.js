@@ -1,31 +1,26 @@
-// Funcion para inicializar la vista de facturas
+// Función para inicializar la vista de facturas
 function initInvoices() {
 
-    // Boton abrir el formulario
+    // Botón para crear una factura
     const btnNewInvoice = document.querySelector(".new-invoice");
 
-    // Boton para cerrar el modal de facturas
-    const btnCloseModal = document.querySelector(".btn-close-modal");
-
-    // Boton para cancelar el modal de facturas
-    const btnCancelModal = document.querySelector(".btn-cancel");
-
-    // Modal de facturas
-    const modalInvoices = document.querySelector(".modal-invoices");
-
-    // Evento, abre formulario
+    // Abre la vista del formulario
     btnNewInvoice.addEventListener("click", function () {
-        modalInvoices.style.display = "flex";
+        loadView("invoice-form");
     });
 
-    // Evento, cierra formulario
-    btnCloseModal.addEventListener("click", function() {
-        modalInvoices.style.display = "none";
+}
 
+
+// Función para inicializar el formulario de facturas
+function initInvoiceForm() {
+
+    // Botón cancelar
+    const btnCancel = document.querySelector(".invoice-form-actions .btn-cancel");
+
+    // Volver al listado de facturas
+    btnCancel.addEventListener("click", function () {
+        loadView("invoices");
     });
 
-    // Evento, cancela formulario
-    btnCancelModal.addEventListener("click", function() {
-        modalInvoices.style.display = "none";
-    })
 }
