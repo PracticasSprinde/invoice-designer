@@ -94,7 +94,7 @@ function restoreHistory() {
         const layout = editorHistory[historyIndex];
 
         // Restaurar plantilla
-        restoreTemplate(layout);
+        restoreTemplate(layout, true);
 
     } finally {
 
