@@ -235,6 +235,7 @@
     box-sizing: border-box;
     min-width: 0;
     scroll-padding-top: 10px;
+    scrollbar-gutter: stable;
 }
 
 /* Barra de desplazamiento del editor */
@@ -367,6 +368,6 @@
 
     /* Espacio para el panel lateral de páginas */
     .editor-scroll {
-        padding-right: 45px;
+        padding-right: 60px;
     }
 }
