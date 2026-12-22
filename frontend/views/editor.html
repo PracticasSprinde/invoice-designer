@@ -9,22 +9,26 @@
             <div class="editor-history">
 
                 <!-- boton mostrar cuadrícula -->
-                <button type="button" class="btn-grid" title="Mostrar cuadrícula">
+                <button type="button" class="btn-grid" title="Mostrar cuadrícula"
+                    data-i18n-title="editor.showGrid">
                     <i class="bi bi-grid-3x3"></i>
                 </button>
 
                 <!-- botón color hoja -->
-                <button type="button" class="btn-color-sheet" title="Color de hoja">
+                <button type="button" class="btn-color-sheet" title="Color de hoja"
+                    data-i18n-title="editor.sheetColor">
                     <span class="sheet-color-circle"></span>
                 </button>
 
                 <!-- boton deshacer -->
-                <button type="button" class="btn-undo" title="Deshacer">
+                <button type="button" class="btn-undo" title="Deshacer"
+                    data-i18n-title="editor.undo">
                     <i class="bi bi-arrow-counterclockwise"></i>
                 </button>
 
                 <!-- boton rehacer -->
-                <button type="button" class="btn-redo" title="Rehacer">
+                <button type="button" class="btn-redo" title="Rehacer"
+                    data-i18n-title="editor.redo">
                     <i class="bi bi-arrow-clockwise"></i>
                 </button>
 
@@ -37,9 +41,10 @@
                 <input type="text" class="form-control" value="Plantilla básica">
 
                 <!-- boton guardar -->
-                <button type="button" class="btn-save-template" title="Guardar">
+                <button type="button" class="btn-save-template" title="Guardar"
+                    data-i18n-title="common.save">
                     <i class="bi bi-save"></i>
-                    <span>Guardar</span>
+                    <span data-i18n="common.save">Guardar</span>
                 </button>
             </div>
 
@@ -48,7 +53,6 @@
     </header>
 
     <!-- panel editor -->
-
     <div class="editor-main">
 
         <!-- panel herramientas -->
@@ -58,69 +62,80 @@
             <div class="elements-list">
 
                 <!-- titulo -->
-                <button type="button" class="element-button" id="btn-title" title="Título">
+                <button type="button" class="element-button" id="btn-title" title="Título"
+                    data-i18n-title="common.title">
                     <i class="bi bi-type"></i>
-                    <span>Título</span>
+                    <span data-i18n="common.title">Título</span>
                 </button>
 
                 <!-- logo -->
-                <button type="button" class="element-button" id="btn-logo" title="Logo">
+                <button type="button" class="element-button" id="btn-logo" title="Logo"
+                    data-i18n-title="editor.logo">
                     <i class="bi bi-image"></i>
-                    <span>Logo</span>
+                    <span data-i18n="editor.logo">Logo</span>
                 </button>
 
                 <!-- emisor -->
-                <button type="button" class="element-button" id="btn-issuer" title="Emisor">
+                <button type="button" class="element-button" id="btn-issuer" title="Emisor"
+                    data-i18n-title="common.issuer">
                     <i class="bi bi-person"></i>
-                    <span>Emisor</span>
+                    <span data-i18n="common.issuer">Emisor</span>
                 </button>
 
                 <!-- cliente -->
-                <button type="button" class="element-button" id="btn-client" title="Cliente">
+                <button type="button" class="element-button" id="btn-client" title="Cliente"
+                    data-i18n-title="common.client">
                     <i class="bi bi-person-vcard"></i>
-                    <span>Cliente</span>
+                    <span data-i18n="common.client">Cliente</span>
                 </button>
 
                 <!-- fecha -->
-                <button type="button" class="element-button" id="btn-date" title="Fecha">
+                <button type="button" class="element-button" id="btn-date" title="Fecha"
+                    data-i18n-title="common.date">
                     <i class="bi bi-calendar3"></i>
-                    <span>Fecha</span>
+                    <span data-i18n="common.date">Fecha</span>
                 </button>
 
                 <!-- numero factura -->
-                <button type="button" class="element-button" id="btn-number" title="Número">
+                <button type="button" class="element-button" id="btn-number" title="Número"
+                    data-i18n-title="common.number">
                     <i class="bi bi-hash"></i>
-                    <span>Número</span>
+                    <span data-i18n="common.number">Número</span>
                 </button>
 
                 <!-- separador -->
-                <button type="button" class="element-button" id="btn-divider" title="Separador">
+                <button type="button" class="element-button" id="btn-divider" title="Separador"
+                    data-i18n-title="editor.divider">
                     <i class="bi bi-hr"></i>
-                    <span>Separador</span>
+                    <span data-i18n="editor.divider">Separador</span>
                 </button>
 
                 <!-- conceptos -->
-                <button type="button" class="element-button" id="btn-concepts" title="Conceptos">
+                <button type="button" class="element-button" id="btn-concepts" title="Conceptos"
+                    data-i18n-title="common.concepts">
                     <i class="bi bi-card-list"></i>
-                    <span>Conceptos</span>
+                    <span data-i18n="common.concepts">Conceptos</span>
                 </button>
 
                 <!-- iva -->
-                <button type="button" class="element-button" id="btn-tax" title="Desglose IVA">
+                <button type="button" class="element-button" id="btn-tax" title="Desglose IVA"
+                    data-i18n-title="editor.taxBreakdown">
                     <i class="bi bi-percent"></i>
-                    <span>Desglose IVA</span>
+                    <span data-i18n="editor.taxBreakdown">Desglose IVA</span>
                 </button>
 
                 <!-- resumen -->
-                <button type="button" class="element-button" id="btn-summary" title="Resumen">
+                <button type="button" class="element-button" id="btn-summary" title="Resumen"
+                    data-i18n-title="common.summary">
                     <i class="bi bi-calculator"></i>
-                    <span>Resumen</span>
+                    <span data-i18n="common.summary">Resumen</span>
                 </button>
 
                 <!-- notas -->
-                <button type="button" class="element-button" id="btn-notes" title="Notas">
+                <button type="button" class="element-button" id="btn-notes" title="Notas"
+                    data-i18n-title="common.notes">
                     <i class="bi bi-sticky"></i>
-                    <span>Notas</span>
+                    <span data-i18n="common.notes">Notas</span>
                 </button>
             </div>
 
@@ -148,9 +163,10 @@
                 </div>
 
                 <!-- boton añadir hoja -->
-                <button type="button" class="btn-add-page">
+                <button type="button" class="btn-add-page" title="Añadir nueva página"
+                    data-i18n-title="editor.addPage">
                     <i class="bi bi-plus-lg"></i>
-                    <span>Añadir nueva página</span>
+                    <span data-i18n="editor.addPage">Añadir nueva página</span>
                 </button>
 
             </div>
@@ -161,7 +177,8 @@
         <aside class="editor-pages-panel">
 
             <!-- Botón abrir y cerrar panel -->
-            <button type="button" class="btn-toggle-pages" title="Mostrar páginas">
+            <button type="button" class="btn-toggle-pages" title="Mostrar páginas"
+                data-i18n-title="editor.showPages">
                 <i class="bi bi-chevron-left"></i>
             </button>
 
@@ -170,7 +187,7 @@
 
                 <!-- Cabecera del panel -->
                 <div class="pages-panel-header">
-                    <h3>Páginas</h3>
+                    <h3 data-i18n="editor.pages">Páginas</h3>
                 </div>
 
                 <!-- Contenedor de miniaturas -->
