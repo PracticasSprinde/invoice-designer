@@ -120,6 +120,9 @@ function borderStyleProperty(element, editorBar, property = "borderStyle") {
         // Añadir el botón al panel
         borderPanel.appendChild(borderOption);
 
+        // Guardar cambio en el historial
+        saveHistory();
+
     });
 
     // Añadir elementos a la barra de propiedades
@@ -236,6 +239,9 @@ function borderWidthProperty(element, editorBar, property = "borderWidth") {
 
             // Cerrar el panel
             widthPanel.classList.remove("show");
+
+            // Guardar cambio en el historial
+            saveHistory();
         });
 
         // Añadir opción al panel
@@ -325,6 +331,9 @@ function borderRadiusProperty(element, editorBar) {
 
             //Cerrar el panel
             radiusPanel.classList.remove("show");
+
+            // Guardar cambio en el historial
+            saveHistory();
         });
 
         // Añadir opción a panel
