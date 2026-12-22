@@ -1,6 +1,10 @@
 // Funcion para inicializar la vista del editor
 function initEditor() {
 
+    // Traducir el nombre inicial de la plantilla
+    const templateName = document.querySelector(".editor-controls .form-control");
+    templateName.value = i18next.t("templates.basic");
+
     // Inicializar elementos del editor
     addTitle();
     addLogo();
@@ -34,7 +38,7 @@ function initEditor() {
 
         // Comprueba si se ha pulsado directamente sobre la hoja
         if (e.target.classList.contains("invoice-sheet")) {
-            // Hoja seleccionado
+            // Hoja seleccionada
             selectSheet(e.target);
             deselectElement();
         }
@@ -50,7 +54,7 @@ function initEditor() {
 // Mostrar u ocultar cuadrícula
 function toggleGrid() {
 
-    // obtener todas las hojas
+    // Obtener todas las hojas
     const allSheets = document.querySelectorAll(".invoice-pages .invoice-sheet");
 
     // Botón de cuadrícula
@@ -69,8 +73,13 @@ function toggleGrid() {
     // Cambia el estado visual del botón
     btnGrid.classList.toggle("active", gridActive);
 
-    // Actualiza el tooltip
-    btnGrid.title = gridActive ? "Ocultar cuadrícula" : "Mostrar cuadrícula";
+    // Actualiza la clave de traducción del tooltip
+    btnGrid.dataset.i18nTitle = gridActive
+        ? "editor.hideGrid"
+        : "editor.showGrid";
+
+    // Actualiza el tooltip traducido
+    btnGrid.title = i18next.t(btnGrid.dataset.i18nTitle);
 
     // Actualiza el estado de accesibilidad
     btnGrid.setAttribute("aria-pressed", gridActive);
@@ -91,4 +100,3 @@ function sheetColorProperty() {
     // Mostrar selector de colores
     colorProperty(invoiceSheet, editorHistory, "backgroundColor", colorButton);
 }
-
