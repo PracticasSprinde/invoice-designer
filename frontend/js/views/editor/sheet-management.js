@@ -226,7 +226,7 @@ function selectSheet(sheet) {
 function selectSheetScroll() {
 
     // obtener contenedor scroll
-    const scrollContainer = document.querySelector(".editor-workspace");
+    const scrollContainer = document.querySelector(".editor-scroll");
 
     // Evento de scroll
     scrollContainer.addEventListener("scroll", function () {
