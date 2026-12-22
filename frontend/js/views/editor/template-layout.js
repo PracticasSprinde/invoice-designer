@@ -247,3 +247,52 @@ function getCellData(cell) {
     return cellData;
 }
 
+// Restaurar plantilla
+function restoreTemplate(layout) {
+
+    // Contenedor de hoja
+    const invoicePages = document.querySelector(".invoice-pages");
+
+    // Deseleccionar elementos
+    deselectElement();
+
+    // Eliminar hojas actuales
+    invoicePages.innerHTML = "";
+
+    // Recorrer hojas guardadas
+    layout.sheets.forEach(function(sheetData){
+
+        // Crear hoja
+        const sheet = document.createElement("div");
+        sheet.classList.add("invoice-sheet");
+
+        // Restaurar color de fondo
+        sheet.style.backgroundColor = sheetData.backgroundColor;
+
+        // Añadir hoja al contenedor
+        invoicePages.appendChild(sheet);
+
+        // Recorrer elementos guardados
+        sheetData.elements.forEach(function(elementData){
+            
+        });
+
+
+    });
+
+    // Obtener primera hoja
+    const firstSheet = invoicePages.firstElementChild;
+
+    // Seleccionar primera hoja
+    if(firstSheet !== null) {
+        selectSheet(firstSheet);
+    }
+}
+
+// Restaurar elementos
+function restoreElement(sheet, elementData) {
+
+    
+
+}
+
