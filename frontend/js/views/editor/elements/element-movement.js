@@ -90,6 +90,9 @@ function moveElement(element) {
             overlappingElements.forEach(function (otherElement) {
                 otherElement.classList.remove("overlapping");
             });
+
+            // Guardar cambio en el historial
+            saveHistory();
         }
 
         // Eventos del ratón
