@@ -46,6 +46,9 @@ async function loadView(name) {
   if (name === "settings") {
     initSettings();
   }
+
+  // Aplicar las traducciones a la vista cargada
+  applyTranslations();
 }
 
 // Detecta los clicks del menú
@@ -65,9 +68,21 @@ document.querySelectorAll("nav a").forEach((link) => {
   });
 });
 
-// Cargar el tema seleccionado
-loadTheme();
+// Función para inicializar la aplicación
+async function initApp() {
 
-// Ejecuta la función
-loadView("invoices");
-document.querySelector('[data-view="invoices"]').classList.add("active");
+  // Cargar el tema seleccionado
+  loadTheme();
+
+  // Inicializar las traducciones
+  await initTranslations();
+
+  // Cargar la vista inicial
+  await loadView("invoices");
+
+  // Marcar la vista inicial como activa
+  document.querySelector('[data-view="invoices"]').classList.add("active");
+}
+
+// Inicializar la aplicación
+initApp();
