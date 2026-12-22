@@ -5,6 +5,8 @@ function initSettings() {
     createThemeOptions("dark");
 
     updateThemeSelection();
+
+    initLanguageSelection();
 }
 
 // Función cargar el tema seleccionado
@@ -124,5 +126,23 @@ function updateThemeSelection() {
 
     });
 
+}
+
+// Función para inicializar el selector de idioma
+function initLanguageSelection() {
+
+    // Obtener el selector de idioma
+    const languageSelect = document.getElementById("language");
+
+    // Mostrar el idioma seleccionado
+    languageSelect.value = i18next.language;
+
+    // Detectar el cambio de idioma
+    languageSelect.addEventListener("change", function () {
+
+        // Aplicar el idioma seleccionado
+        changeLanguage(languageSelect.value);
+
+    });
 }
 
