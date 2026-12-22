@@ -42,6 +42,9 @@ function initEditor() {
 
     // Observador para actualizar miniatura
     observeSheetChanges();
+
+    // Inicializar historial
+    initHistory();
 }
 
 // Mostrar u ocultar cuadrícula
