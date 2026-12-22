@@ -15,7 +15,8 @@ function tableBordersProperty(element, editorBar) {
     bordersButton.type = "button";
     bordersButton.classList.add("table-borders-button");
     bordersButton.innerHTML = createBorderIcon(currentBorders);
-    bordersButton.title = "Bordes de tabla";
+    bordersButton.dataset.i18nTitle = "editor.tableBorders";
+    bordersButton.title = i18next.t("editor.tableBorders");
 
     // Crear panel
     const bordersPanel = document.createElement("div");
@@ -23,12 +24,12 @@ function tableBordersProperty(element, editorBar) {
 
     // Array de opciones
     const borders = [
-        { value: "all", title: "Todos los bordes" },
-        { value: "outer", title: "Bordes exteriores" },
-        { value: "inner", title: "Bordes interiores" },
-        { value: "horizontal", title: "Bordes horizontales" },
-        { value: "vertical", title: "Bordes verticales" },
-        { value: "none", title: "Sin borde" }
+        { value: "all", title: "editor.borderOptions.all" },
+        { value: "outer", title: "editor.borderOptions.outer" },
+        { value: "inner", title: "editor.borderOptions.inner" },
+        { value: "horizontal", title: "editor.borderOptions.horizontal" },
+        { value: "vertical", title: "editor.borderOptions.vertical" },
+        { value: "none", title: "editor.borderStyles.none" }
     ];
 
     // Crear botones para cada borde
@@ -38,7 +39,8 @@ function tableBordersProperty(element, editorBar) {
         const button = document.createElement("button");
         button.type = "button";
         button.classList.add("table-borders-option");
-        button.title = item.title;
+        button.dataset.i18nTitle = item.title;
+        button.title = i18next.t(item.title);
         button.innerHTML = createBorderIcon(item.value);
 
         // Aplicar botón activo si el valor y el boton actual son iguales
