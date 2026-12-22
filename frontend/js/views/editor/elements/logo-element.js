@@ -3,28 +3,36 @@ function addLogo() {
 
     addElement("btn-logo", "editor-logo", "", function (element) {
 
-        // Icono del logo
-        const icon = document.createElement("i");
-        icon.classList.add("bi", "bi-image");
-
-        // Texto del logo
-        const span = document.createElement("span");
-        span.classList.add("logo-text");
-        span.textContent = "Doble clic para añadir imagen";
-        // Añadir icono y texto
-        element.appendChild(icon);
-        element.appendChild(span);
-
-        // Abrir selector de imagen con doble clic
-        element.addEventListener("dblclick", function () {
-
-            openLogoImage(element);
-        });
-
-        // Redimensionamiento
-        resizeElement(element);
+        // Iniciar logo
+        initLogo(element);
 
     });
+}
+
+// Inicializar elemento logo
+function initLogo(element) {
+
+    // Icono del logo
+    const icon = document.createElement("i");
+    icon.classList.add("bi", "bi-image");
+
+    // Texto del logo
+    const span = document.createElement("span");
+    span.classList.add("logo-text");
+    span.textContent = "Doble clic para añadir imagen";
+    // Añadir icono y texto
+    element.appendChild(icon);
+    element.appendChild(span);
+
+    // Abrir selector de imagen con doble clic
+    element.addEventListener("dblclick", function () {
+
+        openLogoImage(element);
+    });
+
+    // Redimensionamiento
+    resizeElement(element);
+
 }
 
 // Función para abrir el selector de imagen
@@ -66,15 +74,20 @@ function openLogoImage(element) {
 }
 
 // Función para mostrar la imagen del logo
-function renderLogo(element, image) {
+function renderLogo(element, image, adjustSize = true) {
 
     // Crear elemento imagen
     const img = document.createElement("img");
 
-    // Ajustar dimensiones de la imagen
-    img.onload = function () {
-        adjustLogoSize(element, img);
-    };
+    // Ajustar dimensiones solo si es necesario
+    if (adjustSize === true) {
+
+        // Ajustar dimensiones de la imagen
+        img.onload = function () {
+            adjustLogoSize(element, img);
+        };
+
+    }
 
     // Imagen obtenida
     img.src = image;
