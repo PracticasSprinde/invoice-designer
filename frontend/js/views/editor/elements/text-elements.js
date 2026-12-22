@@ -29,6 +29,11 @@ function renderText(element, text) {
 
     // Añadir texto al elemento
     element.appendChild(textContent);
+
+    // Guardar cambios al finalizar la edición del texto
+    textContent.addEventListener("blur", function () {
+        saveHistory();
+    });
 }
 
 // Función para añadir el número a la hoja
@@ -153,6 +158,9 @@ function dateFormatproperty(element, editorBar) {
 
             // Cerrar panel
             datePanel.classList.remove("show");
+
+            // Guardar cambio en el historial
+            saveHistory();
         });
 
         // Añade boton al panel
