@@ -26,3 +26,42 @@ const availableCountries = [
     "UG", "UM", "US", "UY", "UZ", "VA", "VC", "VE", "VG", "VI",
     "VN", "VU", "WF", "WS", "YE", "YT", "ZA", "ZM", "ZW"
 ];
+
+
+// Cargar países en selector
+function loadCountries(select) {
+
+    // Obtener los nombres de los países según el idioma
+    const countryNames = new Intl.DisplayNames(
+        [i18next.language],
+        { type: "region" }
+    );
+
+    // Limpiar el selector
+    select.innerHTML = "";
+
+    // Ordenar países según su nombre traducido
+    const sortedCountries = [...availableCountries].sort(function (a, b) {
+        return countryNames.of(a).localeCompare(
+            countryNames.of(b),
+            i18next.language
+        );
+    });
+
+    // Recorrer los países
+    sortedCountries.forEach(function (country) {
+
+        // Crear opción
+        const option = document.createElement("option");
+
+        option.value = country;
+        option.textContent = countryNames.of(country);
+
+        // Añadir opción al selector
+        select.appendChild(option);
+    });
+
+    // Seleccionar España por defecto
+    select.value = "ES";
+}
+
