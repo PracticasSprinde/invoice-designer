@@ -1,6 +1,10 @@
 // Funcion para inicializar la vista de clientes
 function initClients() {
 
+    // Cargar selector de países
+    const countrySelect = document.getElementById("country");
+    loadCountries(countrySelect);
+
     // Boton abrir el formulario
     const btnNewClient = document.querySelector(".new-client");
 
@@ -19,13 +23,13 @@ function initClients() {
     });
 
     // Evento, cierra formulario
-    btnCloseModal.addEventListener("click", function() {
+    btnCloseModal.addEventListener("click", function () {
         modalClients.style.display = "none";
 
     });
 
     // Evento, cancela formulario
-    btnCancelModal.addEventListener("click", function() {
+    btnCancelModal.addEventListener("click", function () {
         modalClients.style.display = "none";
     })
 }
