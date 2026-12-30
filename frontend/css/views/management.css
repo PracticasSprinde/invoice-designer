@@ -32,7 +32,6 @@
     background-color: var(--color-btn-hover);
     color: var(--color-btn-text);
     border: 2px solid transparent;
-    box-shadow: var(--shadow-btn);
     cursor: pointer;
     display: flex;
     align-items: center;
