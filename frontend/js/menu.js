@@ -49,6 +49,9 @@ async function loadView(name) {
 
   // Aplicar las traducciones a la vista cargada
   applyTranslations();
+
+  // Completar filas vacías de las tablas
+  fillEmptyRows();
 }
 
 // Detecta los clicks del menú
