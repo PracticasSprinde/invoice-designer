@@ -5,8 +5,7 @@
         <h1 data-i18n="menu.clients">Clientes</h1>
 
         <!-- boton para añadir clientes -->
-        <button type="button" class="new-client btn-new" title="Añadir cliente"
-            data-i18n-title="clients.add">
+        <button type="button" class="new-client btn-new" title="Añadir cliente" data-i18n-title="clients.add">
             <i class="bi bi-plus"></i>
             <span data-i18n="clients.add">Añadir cliente</span>
         </button>
@@ -19,8 +18,7 @@
         <div class="form-clients management-form">
             <div class="form-header">
                 <h2 data-i18n="clients.new">Nuevo cliente</h2>
-                <button type="button" class="btn-close-modal" title="Cerrar"
-                    data-i18n-title="common.close">
+                <button type="button" class="btn-close-modal" title="Cerrar" data-i18n-title="common.close">
                     <i class="bi bi-x-lg"></i>
                 </button>
             </div>
@@ -30,62 +28,53 @@
 
                 <div class="form-group">
                     <label for="name" data-i18n="common.name">Nombre</label>
-                    <input type="text" id="name"
-                        placeholder="Introducir nombre"
+                    <input type="text" id="name" placeholder="Introducir nombre"
                         data-i18n-placeholder="placeholders.name">
                 </div>
 
                 <div class="form-group">
                     <label for="last-name" data-i18n="common.lastName">Apellido</label>
-                    <input type="text" id="last-name"
-                        placeholder="Introducir apellido"
+                    <input type="text" id="last-name" placeholder="Introducir apellido"
                         data-i18n-placeholder="placeholders.lastName">
                 </div>
 
                 <div class="form-group">
                     <label for="enterprise" data-i18n="common.enterprise">Empresa</label>
-                    <input type="text" id="enterprise"
-                        placeholder="Nombre de la empresa"
+                    <input type="text" id="enterprise" placeholder="Nombre de la empresa"
                         data-i18n-placeholder="placeholders.enterprise">
                 </div>
 
                 <div class="form-group">
                     <label for="cif-nif" data-i18n="common.taxId">CIF/NIF</label>
-                    <input type="text" id="cif-nif"
-                        placeholder="12345678Z">
+                    <input type="text" id="cif-nif" placeholder="12345678Z">
                 </div>
 
                 <div class="form-group">
                     <label for="email" data-i18n="common.email">Email</label>
-                    <input type="email" id="email"
-                        placeholder="ejemplo@example.com"
+                    <input type="email" id="email" placeholder="ejemplo@example.com"
                         data-i18n-placeholder="placeholders.email">
                 </div>
 
                 <div class="form-group">
                     <label for="phone" data-i18n="common.phone">Teléfono</label>
-                    <input type="tel" id="phone"
-                        placeholder="600 000 000">
+                    <input type="tel" id="phone" placeholder="600 000 000">
                 </div>
 
                 <div class="form-group">
                     <label for="address" data-i18n="common.address">Dirección</label>
-                    <input type="text" id="address"
-                        placeholder="Calle y número"
+                    <input type="text" id="address" placeholder="Calle y número"
                         data-i18n-placeholder="placeholders.address">
                 </div>
 
                 <div class="form-group">
                     <label for="city" data-i18n="common.city">Ciudad</label>
-                    <input type="text" id="city"
-                        placeholder="Introducir ciudad"
+                    <input type="text" id="city" placeholder="Introducir ciudad"
                         data-i18n-placeholder="placeholders.city">
                 </div>
 
                 <div class="form-group">
                     <label for="postal-code" data-i18n="common.postalCode">Cód. Postal</label>
-                    <input type="text" id="postal-code"
-                        placeholder="07000">
+                    <input type="text" id="postal-code" placeholder="07000">
                 </div>
 
                 <div class="form-group">
@@ -97,13 +86,11 @@
 
             <!-- botones del formulario -->
             <div class="form-footer">
-                <button type="button" class="btn-cancel" title="Cancelar"
-                    data-i18n-title="common.cancel">
+                <button type="button" class="btn-cancel" title="Cancelar" data-i18n-title="common.cancel">
                     <i class="bi bi-x-lg"></i>
                     <span data-i18n="common.cancel">Cancelar</span>
                 </button>
-                <button type="button" class="btn-save" title="Guardar"
-                    data-i18n-title="common.save">
+                <button type="button" class="btn-save" title="Guardar" data-i18n-title="common.save">
                     <i class="bi bi-save"></i>
                     <span data-i18n="common.save">Guardar</span>
                 </button>
@@ -111,8 +98,18 @@
         </div>
     </div>
 
-    <!-- tabla de clientes -->
+
     <section>
+
+        <!-- Buscador -->
+        <div class="management-search">
+            <i class="bi bi-search" aria-hidden="true"></i>
+            <input type="search" class="search-input" placeholder="Buscar cliente..."
+                data-i18n-placeholder="clients.search" aria-label="Buscar cliente"
+                data-i18n-aria-label="clients.searchLabel">
+        </div>
+
+        <!-- tabla de clientes -->
         <div class="table-clients management-table">
             <table>
 
@@ -130,12 +127,10 @@
                         <td>11111111T</td>
                         <td>ana@gmail.com</td>
                         <td>
-                            <button type="button" class="btn-edit" title="Editar"
-                                data-i18n-title="common.edit">
+                            <button type="button" class="btn-edit" title="Editar" data-i18n-title="common.edit">
                                 <i class="bi bi-pencil"></i>
                             </button>
-                            <button type="button" class="btn-delete" title="Eliminar"
-                                data-i18n-title="common.delete">
+                            <button type="button" class="btn-delete" title="Eliminar" data-i18n-title="common.delete">
                                 <i class="bi bi-trash"></i>
                             </button>
                         </td>
@@ -145,12 +140,10 @@
                         <td>22222222T</td>
                         <td>calros@gmail.com</td>
                         <td>
-                            <button type="button" class="btn-edit" title="Editar"
-                                data-i18n-title="common.edit">
+                            <button type="button" class="btn-edit" title="Editar" data-i18n-title="common.edit">
                                 <i class="bi bi-pencil"></i>
                             </button>
-                            <button type="button" class="btn-delete" title="Eliminar"
-                                data-i18n-title="common.delete">
+                            <button type="button" class="btn-delete" title="Eliminar" data-i18n-title="common.delete">
                                 <i class="bi bi-trash"></i>
                             </button>
                         </td>

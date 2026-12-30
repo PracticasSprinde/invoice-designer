@@ -5,8 +5,7 @@
         <h1 data-i18n="menu.products">Productos</h1>
 
         <!-- boton para añadir productos -->
-        <button type="button" class="new-product btn-new" title="Añadir producto"
-            data-i18n-title="products.add">
+        <button type="button" class="new-product btn-new" title="Añadir producto" data-i18n-title="products.add">
             <i class="bi bi-plus"></i>
             <span data-i18n="products.add">Añadir producto</span>
         </button>
@@ -19,8 +18,7 @@
         <div class="form-products management-form">
             <div class="form-header">
                 <h2 data-i18n="products.new">Nuevo producto</h2>
-                <button type="button" class="btn-close-modal" title="Cerrar"
-                    data-i18n-title="common.close">
+                <button type="button" class="btn-close-modal" title="Cerrar" data-i18n-title="common.close">
                     <i class="bi bi-x-lg"></i>
                 </button>
             </div>
@@ -30,55 +28,46 @@
 
                 <div class="form-group">
                     <label for="code" data-i18n="common.code">Código</label>
-                    <input type="text" id="code"
-                        placeholder="001">
+                    <input type="text" id="code" placeholder="001">
                 </div>
 
                 <div class="form-group">
                     <label for="name" data-i18n="products.name">Nombre</label>
-                    <input type="text" id="name"
-                        placeholder="Nombre del producto"
+                    <input type="text" id="name" placeholder="Nombre del producto"
                         data-i18n-placeholder="placeholders.productName">
                 </div>
 
                 <div class="form-group">
                     <label for="description" data-i18n="common.description">Descripción</label>
-                    <input type="text" id="description"
-                        placeholder="Descripción del producto"
+                    <input type="text" id="description" placeholder="Descripción del producto"
                         data-i18n-placeholder="placeholders.productDescription">
                 </div>
 
                 <div class="form-group">
                     <label for="category" data-i18n="common.category">Categoría</label>
-                    <input type="text" id="category"
-                        placeholder="Categoría del producto"
+                    <input type="text" id="category" placeholder="Categoría del producto"
                         data-i18n-placeholder="placeholders.productCategory">
                 </div>
 
                 <div class="form-group">
                     <label for="price" data-i18n="common.unitPrice">€/Ud.</label>
-                    <input type="text" id="price"
-                        placeholder="0,00"
-                        data-i18n-placeholder="placeholders.price">
+                    <input type="text" id="price" placeholder="0,00" data-i18n-placeholder="placeholders.price">
                 </div>
 
                 <div class="form-group">
                     <label for="tax" data-i18n="common.tax">IVA</label>
-                    <input type="text" id="tax"
-                        placeholder="21">
+                    <input type="text" id="tax" placeholder="21">
                 </div>
 
             </div>
 
             <!-- botones del formulario -->
             <div class="form-footer">
-                <button type="button" class="btn-cancel" title="Cancelar"
-                    data-i18n-title="common.cancel">
+                <button type="button" class="btn-cancel" title="Cancelar" data-i18n-title="common.cancel">
                     <i class="bi bi-x-lg"></i>
                     <span data-i18n="common.cancel">Cancelar</span>
                 </button>
-                <button type="button" class="btn-save" title="Guardar"
-                    data-i18n-title="common.save">
+                <button type="button" class="btn-save" title="Guardar" data-i18n-title="common.save">
                     <i class="bi bi-save"></i>
                     <span data-i18n="common.save">Guardar</span>
                 </button>
@@ -86,8 +75,17 @@
         </div>
     </div>
 
-    <!-- tabla de productos -->
+
     <section>
+        <!-- Buscador -->
+        <div class="management-search">
+            <i class="bi bi-search" aria-hidden="true"></i>
+            <input type="search" class="search-input" placeholder="Buscar producto..."
+                data-i18n-placeholder="products.search" aria-label="Buscar producto"
+                data-i18n-aria-label="products.searchLabel">
+        </div>
+
+        <!-- tabla de productos -->
         <div class="table-products management-table">
             <table>
                 <thead>
@@ -107,12 +105,10 @@
                         <td>199,99</td>
                         <td>21%</td>
                         <td>
-                            <button type="button" class="btn-edit" title="Editar"
-                                data-i18n-title="common.edit">
+                            <button type="button" class="btn-edit" title="Editar" data-i18n-title="common.edit">
                                 <i class="bi bi-pencil"></i>
                             </button>
-                            <button type="button" class="btn-delete" title="Eliminar"
-                                data-i18n-title="common.delete">
+                            <button type="button" class="btn-delete" title="Eliminar" data-i18n-title="common.delete">
                                 <i class="bi bi-trash"></i>
                             </button>
                         </td>
@@ -123,12 +119,10 @@
                         <td>499,95</td>
                         <td>21%</td>
                         <td>
-                            <button type="button" class="btn-edit" title="Editar"
-                                data-i18n-title="common.edit">
+                            <button type="button" class="btn-edit" title="Editar" data-i18n-title="common.edit">
                                 <i class="bi bi-pencil"></i>
                             </button>
-                            <button type="button" class="btn-delete" title="Eliminar"
-                                data-i18n-title="common.delete">
+                            <button type="button" class="btn-delete" title="Eliminar" data-i18n-title="common.delete">
                                 <i class="bi bi-trash"></i>
                             </button>
                         </td>
