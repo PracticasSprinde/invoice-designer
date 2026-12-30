@@ -1,18 +1,29 @@
+/* Separación del título del tema claro */
+.view-settings .form-group p + .theme-label {
+    margin-top: 15px;
+}
+
 /* Distribución miniaturas */
 .theme-options {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+    gap: 12px;
     margin-top: 8px;
+    margin-bottom: 30px;
+}
+
+/* Separación entre temas claros y oscuros */
+.theme-options:last-child {
     margin-bottom: 20px;
 }
 
 /* Forma de las miniaturas */
 .theme-option {
-    width: 100px;
-    height: 65px;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 100 / 65;
     border-radius: 10px;
-    border: 2px solid transparent;
+    border: none;
     cursor: pointer;
     padding: 0;
     overflow: hidden;
@@ -31,7 +42,7 @@
     pointer-events: none;
 
     background: var(--color-gradient-start);
-    opacity: 0.60;
+    opacity: 0.85;
 
     clip-path: shape(
         from 0% 100%,
@@ -44,7 +55,7 @@
 
 /* Primera onda de la miniatura oscura */
 .theme-option[data-theme="dark"]::before {
-    opacity: 0.20;
+    opacity: 0.40;
 }
 
 /* Segunda onda de la miniatura */
@@ -58,7 +69,7 @@
     pointer-events: none;
 
     background: var(--color-primary-hover-2);
-    opacity: 0.40;
+    opacity: 0.70;
 
     clip-path: shape(
         from 0% 100%,
@@ -72,7 +83,7 @@
 /* Segunda onda de la miniatura oscura */
 .theme-option[data-theme="dark"]::after {
     background: var(--color-gradient-start);
-    opacity: 0.25;
+    opacity: 0.65;
 }
 
 /* Miniatura seleccionada */
