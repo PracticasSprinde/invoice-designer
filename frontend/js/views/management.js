@@ -18,12 +18,15 @@ function fillEmptyRows() {
     // Obtener número de columnas
     const columns = thead.rows[0].cells.length;
 
+    // Altura de las filas
+    const rowHeight = 44;
+
     // Calcular espacio disponible
     const availableHeight = container.clientHeight - table.offsetHeight;
 
     // Calcular número de filas vacías
-    const emptyRows = Math.max(0, Math.floor(availableHeight / 47));
-    const remainingHeight = Math.max(0, availableHeight - emptyRows * 47);
+    const emptyRows = Math.max(0, Math.floor(availableHeight / rowHeight));
+    const remainingHeight = Math.max(0, availableHeight - emptyRows * rowHeight);
 
     // Crear filas vacías
     for (let i = 0; i < emptyRows; i++) {
@@ -41,13 +44,13 @@ function fillEmptyRows() {
         tbody.appendChild(row);
     }
 
-    // Ajustar la última fila al espacio restante
+    // Repartir el espacio restante entre las filas vacías
     if (emptyRows > 0) {
 
-        const lastRow = tbody.lastElementChild;
+        const extraHeight = remainingHeight / emptyRows;
 
-        lastRow.querySelectorAll("td").forEach(function (cell) {
-            cell.style.height = (47 + remainingHeight) + "px";
+        tbody.querySelectorAll(".empty-row td").forEach(function (cell) {
+            cell.style.height = (rowHeight + extraHeight) + "px";
         });
     }
 }
