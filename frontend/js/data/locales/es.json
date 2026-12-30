@@ -90,11 +90,15 @@
         "additional": "Información adicional",
         "globalDiscountPercent": "Descuento global (%)",
         "notesPlaceholder": "Información adicional...",
-        "summary": "Resumen económico"
+        "summary": "Resumen económico",
+        "search": "Buscar factura...",
+        "searchLabel": "Buscar factura"
     },
     "clients": {
         "add": "Añadir cliente",
-        "new": "Nuevo cliente"
+        "new": "Nuevo cliente",
+        "search": "Buscar cliente...",
+        "searchLabel": "Buscar cliente"
     },
     "countries": {
         "ES": "España",
@@ -104,7 +108,9 @@
     "products": {
         "add": "Añadir producto",
         "new": "Nuevo producto",
-        "name": "Nombre"
+        "name": "Nombre",
+        "search": "Buscar producto...",
+        "searchLabel": "Buscar producto"
     },
     "templates": {
         "create": "Crear plantilla",

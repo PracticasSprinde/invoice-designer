@@ -90,11 +90,15 @@
         "additional": "Informations complémentaires",
         "globalDiscountPercent": "Remise globale (%)",
         "notesPlaceholder": "Informations complémentaires...",
-        "summary": "Récapitulatif financier"
+        "summary": "Récapitulatif financier",
+        "search": "Rechercher une facture...",
+        "searchLabel": "Rechercher une facture"
     },
     "clients": {
         "add": "Ajouter un client",
-        "new": "Nouveau client"
+        "new": "Nouveau client",
+        "search": "Rechercher un client...",
+        "searchLabel": "Rechercher un client"
     },
     "countries": {
         "ES": "Espagne",
@@ -104,7 +108,9 @@
     "products": {
         "add": "Ajouter un produit",
         "new": "Nouveau produit",
-        "name": "Nom"
+        "name": "Nom",
+        "search": "Rechercher un produit...",
+        "searchLabel": "Rechercher un produit"
     },
     "templates": {
         "create": "Créer un modèle",

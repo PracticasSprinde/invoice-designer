@@ -90,11 +90,15 @@
         "additional": "Additional information",
         "globalDiscountPercent": "Global discount (%)",
         "notesPlaceholder": "Additional information...",
-        "summary": "Financial summary"
+        "summary": "Financial summary",
+        "search": "Search invoice...",
+        "searchLabel": "Search invoice"
     },
     "clients": {
         "add": "Add client",
-        "new": "New client"
+        "new": "New client",
+        "search": "Search client...",
+        "searchLabel": "Search client"
     },
     "countries": {
         "ES": "Spain",
@@ -104,7 +108,9 @@
     "products": {
         "add": "Add product",
         "new": "New product",
-        "name": "Name"
+        "name": "Name",
+        "search": "Search product...",
+        "searchLabel": "Search product"
     },
     "templates": {
         "create": "Create template",
