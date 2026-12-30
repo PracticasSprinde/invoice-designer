@@ -9,20 +9,23 @@
     margin: 15px;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.18);
     background-color: var(--color-card);
+    min-height: 0;
 }
 
-
-/*seccion del contenido*/
+/* Sección del contenido */
 .content section {
-    padding: 20px; /*espacio alrededor*/
-    min-width: 0; /*se reduce al espacio disponible*/
+    padding: 20px;
+    min-width: 0;
     min-height: 0;
     flex: 1;
+    display: flex;
+    flex-direction: column;
 }
 
-/*contenedor flexible*/
+/* Contenedor flexible */
 #view {
     display: flex;
     flex-direction: column;
     min-height: 0;
+    flex: 1;
 }
