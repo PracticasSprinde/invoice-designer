@@ -82,7 +82,7 @@
 
 /* Celdas tabla */
 .view-management .management-table table td {
-    height: 47px;
+    height: 44px;
     box-sizing: border-box;
     padding: 5px clamp(5px, 0.8vw, 10px);
     text-align: center;
@@ -91,7 +91,9 @@
 
 /* Línea de separación */
 .view-management .management-table table tbody tr:not(:last-child) td {
-    border-bottom: 1px solid var(--color-separate-border);
+    border-bottom: 1px solid color-mix(
+        in srgb, var(--color-separate-border) 60%, transparent
+    );
 }
 
 /* Línea de separación en tema oscuro */
