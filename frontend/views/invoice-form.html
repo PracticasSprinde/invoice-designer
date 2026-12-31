@@ -133,13 +133,58 @@
                     </div>
 
                     <div class="form-group">
-                        <label for="date" data-i18n="common.date">Fecha</label>
+                        <label for="date-display" data-i18n="common.date">Fecha</label>
 
                         <div class="date-input">
-                            <input type="date" id="date">
-                            <i class="bi bi-calendar3" aria-hidden="true"></i>
-                        </div>
 
+                            <!-- Fecha visible -->
+                            <input type="text" id="date-display" placeholder="dd/mm/aaaa" readonly>
+
+                            <!-- Fecha para el backend -->
+                            <input type="hidden" id="date">
+
+                            <!-- Botón abrir calendario -->
+                            <button type="button" class="btn-calendar" aria-label="Abrir calendario"
+                                aria-expanded="false">
+                                <i class="bi bi-calendar3" aria-hidden="true"></i>
+                            </button>
+
+                            <!-- Calendario personalizado -->
+                            <div class="calendar" hidden>
+
+                                <!-- Cabecera del calendario -->
+                                <div class="calendar-header">
+
+                                    <button type="button" class="btn-prev-month" aria-label="Mes anterior">
+                                        <i class="bi bi-chevron-left"></i>
+                                    </button>
+
+                                    <span class="calendar-month-year"></span>
+
+                                    <button type="button" class="btn-next-month" aria-label="Mes siguiente">
+                                        <i class="bi bi-chevron-right"></i>
+                                    </button>
+
+                                </div>
+
+                                <!-- Días de la semana -->
+                                <div class="calendar-weekdays"></div>
+
+                                <!-- Días del mes -->
+                                <div class="calendar-days"></div>
+
+                                <!-- Pie del calendario -->
+                                <div class="calendar-footer">
+
+                                    <button type="button" class="btn-clear-date">Borrar</button>
+
+                                    <button type="button" class="btn-today">Hoy</button>
+
+                                </div>
+
+                            </div>
+
+                        </div>
                     </div>
 
                 </div>
