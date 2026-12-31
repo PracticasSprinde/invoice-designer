@@ -91,14 +91,16 @@
 }
 
 /* Línea de separación */
-.view-management .management-table table tbody tr:not(:last-child) td {
+.view-management .management-table table tbody tr:not(:last-child) td,
+.modal-select-products .management-table table tbody tr:not(.empty-row) td {
     border-bottom: 1px solid color-mix(
         in srgb, var(--color-separate-border) 60%, transparent
     );
 }
 
 /* Línea de separación en tema oscuro */
-[data-theme="dark"] .view-management .management-table table tbody tr:not(:last-child) td {
+[data-theme="dark"] .view-management .management-table table tbody tr:not(:last-child) td,
+[data-theme="dark"] .modal-select-products .management-table table tbody tr:not(.empty-row) td {
     border-color: var(--color-table-border);
 }
 
