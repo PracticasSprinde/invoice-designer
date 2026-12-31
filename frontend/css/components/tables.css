@@ -115,7 +115,8 @@
 /* Botones de acción de la tabla */
 .view-management .management-table table tbody button.btn-edit,
 .view-management .management-table table tbody button.btn-delete,
-.view-management .management-table table tbody button.btn-pdf {
+.view-management .management-table table tbody button.btn-pdf,
+.view-management .management-table table tbody button.btn-select-product {
     width: 36px;
     height: 36px;
     padding: 0;
@@ -150,6 +151,12 @@
     background-color: var(--color-btn-pdf-hover);
 }
 
+/* Hover botón seleccionar producto */
+.view-management .management-table table tbody button.btn-select-product:hover {
+    color: var(--color-btn-text);
+    background-color: var(--color-btn-hover);
+}
+
 /* Columna de acciones */
 .view-management .management-table table td:last-child {
     white-space: nowrap;
@@ -175,4 +182,41 @@
 /* Hover del control de desplazamiento */
 .view-management .management-table::-webkit-scrollbar-thumb:hover {
     background-color: var(--color-text-muted);
+}
+
+/* Márgenes de la tabla y buscador del modal */
+.view-management.modal-select-products .management-search,
+.view-management.modal-select-products .management-table {
+    margin: 0;
+}
+
+/* Contenedor de la tabla del modal */
+.view-management.modal-select-products .management-table {
+    height: 300px;
+    flex: none;
+}
+
+/* Tabla de selección de productos */
+.modal-select-products .management-table table {
+    table-layout: fixed;
+    font-size: 13px;
+}
+
+/* Anchura de las columnas del modal */
+.modal-select-products th:nth-child(1),
+.modal-select-products th:nth-child(5) {
+    width: 10%;
+}
+
+.modal-select-products th:nth-child(2) {
+    width: 20%;
+}
+
+.modal-select-products th:nth-child(3) {
+    width: 30%;
+}
+
+.modal-select-products th:nth-child(4),
+.modal-select-products th:nth-child(6) {
+    width: 15%;
 }
