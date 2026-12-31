@@ -21,6 +21,9 @@ function initInvoiceForm() {
     // Inicializar modal de selección de productos
     initProductModal();
 
+    // Inicializar calendario
+    initCalendar();
+
     // Botón cancelar
     const btnCancel = document.querySelector(".invoice-form-actions .btn-cancel");
 
