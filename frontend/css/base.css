@@ -67,7 +67,7 @@ body {
 .app {
     display: flex;
     /*coloca los hijos uno al alado del otro*/
-    min-height: 100vh;
+    height: 100vh;
     /*alto completo de ventana del navegador*/
     background: linear-gradient(135deg,
             var(--color-gradient-end) 0%,
