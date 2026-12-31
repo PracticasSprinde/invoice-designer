@@ -18,6 +18,9 @@ function initInvoices() {
 // Función para inicializar el formulario de facturas
 function initInvoiceForm() {
 
+    // Inicializar modal de selección de productos
+    initProductModal();
+
     // Botón cancelar
     const btnCancel = document.querySelector(".invoice-form-actions .btn-cancel");
 
@@ -78,5 +81,39 @@ function initNumberSteppers() {
 
         // Notificar el cambio del valor
         input.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+}
+
+// Función para inicializar el modal de selección de productos
+function initProductModal() {
+
+    // Inicializar buscador
+    initSearch();
+
+    // Botón añadir producto
+    const btnAddProduct = document.querySelector(".btn-add-product");
+
+    // Modal de selección de productos
+    const modal = document.querySelector(".modal-select-products");
+
+    // Botón cerrar modal
+    const btnCloseModal = modal.querySelector(".btn-close-modal");
+
+    // Botón cerrar del pie del modal
+    const btnCancelModal = modal.querySelector(".btn-cancel");
+
+    // Abrir modal
+    btnAddProduct.addEventListener("click", function () {
+        modal.style.display = "flex";
+    });
+
+    // Cerrar modal
+    btnCloseModal.addEventListener("click", function () {
+        modal.style.display = "none";
+    });
+
+    // Cerrar modal desde el pie
+    btnCancelModal.addEventListener("click", function () {
+        modal.style.display = "none";
     });
 }
