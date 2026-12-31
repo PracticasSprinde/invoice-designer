@@ -10,6 +10,7 @@
     box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
     color: var(--color-text);
     background-color: color-mix(in srgb, var(--color-card) 55%, transparent);
+    backdrop-filter: blur(10px);
 }
 
 /* Buscador */
