@@ -33,6 +33,7 @@
     /* Formularios */
     --color-input-focus: var(--color-btn-hover);
     --color-input-shadow: color-mix(in srgb, var(--color-input-focus) 20%, transparent);
+    --color-modal-overlay: rgba(0, 0, 0, 0.5);
 
     /* Hoja */
     --color-sheet: #FFFFFF;
