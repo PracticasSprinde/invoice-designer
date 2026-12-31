@@ -1,5 +1,15 @@
+
+// Controlador de eventos globales del calendario
+let calendarEventsController = null;
+
+
 // Inicializar calendario
 function initCalendar() {
+
+    // Eliminar eventos globales anteriores
+    if (calendarEventsController) {
+        calendarEventsController.abort();
+    }
 
     // Obtener contenedor del campo de fecha
     const dateInput = document.querySelector(".date-input");
@@ -26,12 +36,17 @@ function initCalendar() {
     const state = {
         currentMonth: today.getMonth(),
         currentYear: today.getFullYear(),
+        startYear: today.getFullYear() - 5,
+        dateInput: dateInput,
         calendar: calendar,
         dateDisplay: dateDisplay,
         date: date,
         btnCalendar: btnCalendar,
         view: "days"
     };
+
+    // Crear controlador de eventos globales
+    calendarEventsController = new AbortController();
 
     // Inicializar eventos
     initCalendarEvents(state);
@@ -49,37 +64,38 @@ function initCalendarEvents(state) {
     const btnToday = state.calendar.querySelector(".btn-today");
     const btnMonthYear = state.calendar.querySelector(".calendar-month-year");
 
-    // Cambiar entre vista de días y meses
-    btnMonthYear.addEventListener("click", function () {
-
-        if (state.view === "days") {
-            state.view = "months";
-        } else {
-            state.view = "days";
-        }
-
-        renderCalendar(state);
-
-    });
-
-    // Abrir o cerrar calendario
+    // Abrir o cerrar calendario desde el botón
     state.btnCalendar.addEventListener("click", function () {
 
         toggleCalendar(state);
 
     });
 
-    // Mostrar mes anterior
+    // Abrir o cerrar calendario desde el campo de fecha
+    state.dateDisplay.addEventListener("click", function () {
+
+        toggleCalendar(state);
+
+    });
+
+    // Navegar hacia atrás
     btnPrevMonth.addEventListener("click", function () {
 
         changeMonth(state, -1);
 
     });
 
-    // Mostrar mes siguiente
+    // Navegar hacia delante
     btnNextMonth.addEventListener("click", function () {
 
         changeMonth(state, 1);
+
+    });
+
+    // Cambiar vista del calendario
+    btnMonthYear.addEventListener("click", function () {
+
+        changeCalendarView(state);
 
     });
 
@@ -99,24 +115,52 @@ function initCalendarEvents(state) {
 
     });
 
+    // Cerrar calendario al pulsar fuera
+    document.addEventListener("click", function (event) {
+
+        if (!state.calendar.hidden &&
+            !state.dateInput.contains(event.target)) {
+
+            closeCalendar(state);
+
+        }
+
+    }, { signal: calendarEventsController.signal });
+
+    // Cerrar calendario al pulsar Escape
+    document.addEventListener("keydown", function (event) {
+
+        if (event.key === "Escape" && !state.calendar.hidden) {
+
+            closeCalendar(state);
+
+            state.btnCalendar.focus();
+
+        }
+
+    }, { signal: calendarEventsController.signal });
+
 }
 
 
 // Abrir o cerrar calendario
 function toggleCalendar(state) {
 
-    // Cambiar visibilidad
-    state.calendar.hidden = !state.calendar.hidden;
+    // Comprobar si está cerrado
+    if (state.calendar.hidden) {
 
-    // Actualizar estado del botón
-    state.btnCalendar.setAttribute(
-        "aria-expanded",
-        String(!state.calendar.hidden)
-    );
+        state.calendar.hidden = false;
 
-    // Generar contenido al abrir
-    if (!state.calendar.hidden) {
+        state.view = "days";
+
+        state.btnCalendar.setAttribute("aria-expanded", "true");
+
         renderCalendar(state);
+
+    } else {
+
+        closeCalendar(state);
+
     }
 
 }
@@ -134,6 +178,34 @@ function closeCalendar(state) {
 }
 
 
+// Cambiar vista del calendario
+function changeCalendarView(state) {
+
+    // Cambiar de días a meses
+    if (state.view === "days") {
+
+        state.view = "months";
+
+    // Cambiar de meses a años
+    } else if (state.view === "months") {
+
+        state.startYear = state.currentYear - 5;
+
+        state.view = "years";
+
+    // Volver a la vista de meses
+    } else {
+
+        state.view = "months";
+
+    }
+
+    // Actualizar calendario
+    renderCalendar(state);
+
+}
+
+
 // Mostrar contenido del calendario
 function renderCalendar(state) {
 
@@ -141,43 +213,57 @@ function renderCalendar(state) {
     const weekdays = state.calendar.querySelector(".calendar-weekdays");
     const days = state.calendar.querySelector(".calendar-days");
     const months = state.calendar.querySelector(".calendar-months");
-
-    // Comprobar vista actual
-    const showMonths = state.view === "months";
+    const years = state.calendar.querySelector(".calendar-years");
 
     // Mostrar u ocultar contenedores
-    weekdays.hidden = showMonths;
-    days.hidden = showMonths;
-    months.hidden = !showMonths;
+    weekdays.hidden = state.view !== "days";
+    days.hidden = state.view !== "days";
+    months.hidden = state.view !== "months";
+    years.hidden = state.view !== "years";
 
     // Actualizar cabecera
     renderMonthYear(state);
 
     // Mostrar contenido de la vista actual
-    if (showMonths) {
+    if (state.view === "days") {
+
+        renderWeekdays(state);
+        renderDays(state);
+
+    } else if (state.view === "months") {
 
         renderMonths(state);
 
     } else {
 
-        renderWeekdays(state);
-        renderDays(state);
+        renderYears(state);
 
     }
 
 }
 
 
-// Mostrar mes y año
+// Mostrar cabecera del calendario
 function renderMonthYear(state) {
 
     // Obtener elemento de la cabecera
     const monthYear = state.calendar.querySelector(".calendar-month-year");
 
-    // Mostrar únicamente el año en la vista de meses
+    // Mostrar rango de años
+    if (state.view === "years") {
+
+        monthYear.textContent =
+            state.startYear + " - " + (state.startYear + 11);
+
+        return;
+
+    }
+
+    // Mostrar únicamente el año
     if (state.view === "months") {
 
         monthYear.textContent = state.currentYear;
+
         return;
 
     }
@@ -287,63 +373,6 @@ function renderDays(state) {
 
 }
 
-// Mostrar meses del año
-function renderMonths(state) {
-
-    // Obtener contenedor de los meses
-    const months = state.calendar.querySelector(".calendar-months");
-
-    // Limpiar contenido anterior
-    months.innerHTML = "";
-
-    // Generar los doce meses
-    for (let month = 0; month < 12; month++) {
-
-        // Obtener fecha del mes
-        const monthDate = new Date(state.currentYear, month, 1);
-
-        // Obtener nombre del mes
-        const monthName = monthDate.toLocaleDateString("es-ES", {
-            month: "long"
-        });
-
-        // Crear botón
-        const button = document.createElement("button");
-
-        // Establecer tipo de botón
-        button.type = "button";
-
-        // Mostrar nombre del mes
-        button.textContent = monthName;
-
-        // Resaltar mes visualizado
-        if (month === state.currentMonth) {
-
-            button.classList.add("selected");
-
-        }
-
-        // Evento para seleccionar mes
-        button.addEventListener("click", function () {
-
-            // Actualizar mes visualizado
-            state.currentMonth = month;
-
-            // Volver a la vista de días
-            state.view = "days";
-
-            // Actualizar calendario
-            renderCalendar(state);
-
-        });
-
-        // Añadir botón al calendario
-        months.appendChild(button);
-
-    }
-
-}
-
 
 // Crear botón de un día
 function createDayButton(state, buttonDate, today) {
@@ -351,7 +380,6 @@ function createDayButton(state, buttonDate, today) {
     // Crear botón
     const button = document.createElement("button");
 
-    // Establecer tipo de botón
     button.type = "button";
 
     // Mostrar número del día
@@ -390,14 +418,139 @@ function createDayButton(state, buttonDate, today) {
 }
 
 
-// Cambiar mes o año visualizado
+// Mostrar meses del año
+function renderMonths(state) {
+
+    // Obtener contenedor
+    const months = state.calendar.querySelector(".calendar-months");
+
+    // Limpiar contenido anterior
+    months.innerHTML = "";
+
+    // Generar los doce meses
+    for (let month = 0; month < 12; month++) {
+
+        // Crear botón del mes
+        const button = createMonthButton(state, month);
+
+        // Añadir botón al calendario
+        months.appendChild(button);
+
+    }
+
+}
+
+
+// Crear botón de un mes
+function createMonthButton(state, month) {
+
+    // Obtener fecha del mes
+    const monthDate = new Date(state.currentYear, month, 1);
+
+    // Crear botón
+    const button = document.createElement("button");
+
+    button.type = "button";
+
+    // Mostrar nombre del mes
+    button.textContent = monthDate.toLocaleDateString("es-ES", {
+        month: "long"
+    });
+
+    // Resaltar mes visualizado
+    if (month === state.currentMonth) {
+
+        button.classList.add("selected");
+
+    }
+
+    // Evento para seleccionar mes
+    button.addEventListener("click", function () {
+
+        state.currentMonth = month;
+
+        state.view = "days";
+
+        renderCalendar(state);
+
+    });
+
+    return button;
+
+}
+
+
+// Mostrar años
+function renderYears(state) {
+
+    // Obtener contenedor
+    const years = state.calendar.querySelector(".calendar-years");
+
+    // Limpiar contenido anterior
+    years.innerHTML = "";
+
+    // Generar doce años
+    for (let year = state.startYear; year < state.startYear + 12; year++) {
+
+        // Crear botón del año
+        const button = createYearButton(state, year);
+
+        // Añadir botón al calendario
+        years.appendChild(button);
+
+    }
+
+}
+
+
+// Crear botón de un año
+function createYearButton(state, year) {
+
+    // Crear botón
+    const button = document.createElement("button");
+
+    button.type = "button";
+
+    // Mostrar año
+    button.textContent = year;
+
+    // Resaltar año visualizado
+    if (year === state.currentYear) {
+
+        button.classList.add("selected");
+
+    }
+
+    // Evento para seleccionar año
+    button.addEventListener("click", function () {
+
+        state.currentYear = year;
+
+        state.view = "months";
+
+        renderCalendar(state);
+
+    });
+
+    return button;
+
+}
+
+
+// Cambiar mes, año o rango de años
 function changeMonth(state, amount) {
 
-    // Cambiar año en la vista de meses
-    if (state.view === "months") {
+    // Cambiar rango de años
+    if (state.view === "years") {
+
+        state.startYear += amount * 12;
+
+    // Cambiar año
+    } else if (state.view === "months") {
 
         state.currentYear += amount;
 
+    // Cambiar mes
     } else {
 
         // Obtener nueva fecha
