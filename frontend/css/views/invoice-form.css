@@ -322,23 +322,6 @@
     cursor: pointer;
 }
 
-/* Icono del botón duplicar */
-.invoice-concepts-table .btn-duplicate-line i {
-    font-size: 24px;
-}
-
-/* Hover botón duplicar */
-.invoice-concepts-table .btn-duplicate-line:hover {
-    background-color: var(--color-btn-edit-hover);
-    color: var(--color-card);
-}
-
-/* Hover botón eliminar */
-.invoice-concepts-table .btn-delete-line:hover {
-    background-color: var(--color-btn-delete-hover);
-    color: var(--color-btn-text);
-}
-
 /* Barras de desplazamiento del formulario */
 .invoice-form-body::-webkit-scrollbar,
 .invoice-concepts-table::-webkit-scrollbar {

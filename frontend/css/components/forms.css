@@ -1,3 +1,7 @@
+/* ========================================
+   FORMULARIOS COMUNES
+   ======================================== */
+
 /* Formulario */
 .view-management .management-form {
     display: flex;
@@ -94,6 +98,25 @@
     border-color: var(--color-input-focus);
     box-shadow: 0 0 0 3px var(--color-input-shadow);
     outline: none;
+}
+
+/* Color del texto de los selectores */
+.form-group select,
+.form-group select option {
+    color: var(--color-text);
+}
+
+/* Color de los placeholders y opciones iniciales */
+.form-group input::placeholder,
+.form-group textarea::placeholder,
+.form-group select:has(option[value=""]:checked),
+.form-group select option[value=""] {
+    color: var(--color-text-muted);
+}
+
+/* Selectores sin opción seleccionada en tema oscuro */
+[data-theme="dark"] .view-management .management-form .form-group select:has(option[value=""]:checked) {
+    color: var(--color-text-muted);
 }
 
 /* Pie del formulario */
@@ -232,6 +255,11 @@
     margin-bottom: 25px;
     padding-bottom: 25px;
 }
+
+
+/* ========================================
+   MODAL DE SELECCIÓN DE PRODUCTOS
+   ======================================== */
 
 /* Contenido del modal de selección de productos */
 .modal-select-products .product-selection-body {

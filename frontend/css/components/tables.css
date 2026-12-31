@@ -140,7 +140,8 @@
 }
 
 /* Hover botón eliminar */
-.view-management .management-table table tbody button.btn-delete:hover {
+.view-management .management-table table tbody button.btn-delete:hover,
+.invoice-concepts-table .btn-delete-line:hover {
     color: var(--color-card);
     background-color: var(--color-btn-delete-hover);
 }
