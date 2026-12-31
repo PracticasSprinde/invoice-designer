@@ -1,6 +1,9 @@
 // Función para inicializar la vista de facturas
 function initInvoices() {
 
+    // Inicializar buscador
+    initSearch();
+
     // Botón para crear una factura
     const btnNewInvoice = document.querySelector(".new-invoice");
 

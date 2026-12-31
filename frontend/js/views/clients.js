@@ -1,6 +1,9 @@
 // Funcion para inicializar la vista de clientes
 function initClients() {
 
+    // Inicializar buscador
+    initSearch();
+
     // Cargar selector de países
     const countrySelect = document.getElementById("country");
     loadCountries(countrySelect);

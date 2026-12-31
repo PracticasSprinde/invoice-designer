@@ -1,6 +1,9 @@
 // Funcion para inicializar la vista de productos
 function initProducts() {
 
+    // Inicializar buscador
+    initSearch();
+
     // Boton abrir el formulario
     const btnNewProduct = document.querySelector(".new-product");
 
