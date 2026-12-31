@@ -68,6 +68,7 @@
 .calendar-header button:hover,
 .calendar-days button:hover,
 .calendar-months button:hover,
+.calendar-years button:hover,
 .calendar-footer button:hover {
     background-color: var(--color-primary-hover);
     color: var(--color-text);
@@ -140,15 +141,17 @@
     opacity: 0.5;
 }
 
-/* Selector de meses */
-.calendar-months {
+/* Selector de meses y años */
+.calendar-months,
+.calendar-years {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 4px;
 }
 
-/* Botones de los meses */
-.calendar-months button {
+/* Botones de los meses y años */
+.calendar-months button,
+.calendar-years button {
     width: 100%;
     height: 45px;
     padding: 0;
@@ -161,8 +164,9 @@
     text-transform: capitalize;
 }
 
-/* Mes seleccionado */
-.calendar-months button.selected {
+/* Mes y año seleccionados */
+.calendar-months button.selected,
+.calendar-years button.selected {
     background-color: var(--color-btn-hover);
     color: var(--color-btn-text);
     font-weight: 600;
@@ -199,6 +203,7 @@
 /* Ocultar vistas del calendario */
 .calendar-weekdays[hidden],
 .calendar-days[hidden],
-.calendar-months[hidden] {
+.calendar-months[hidden],
+.calendar-years[hidden] {
     display: none;
 }
