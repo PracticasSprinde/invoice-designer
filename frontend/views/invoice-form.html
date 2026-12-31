@@ -25,6 +25,89 @@
         </div>
     </div>
 
+    <!-- Modal de selección de productos -->
+    <div class="modal-select-products management-modal view-management">
+
+        <!-- Formulario de selección de productos -->
+        <div class="management-form">
+
+            <!-- Cabecera del modal -->
+            <div class="form-header">
+                <h2>Seleccionar productos</h2>
+
+                <button type="button" class="btn-close-modal" title="Cerrar" data-i18n-title="common.close">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+
+            <!-- Contenido del modal -->
+            <div class="product-selection-body">
+
+                <!-- Buscador -->
+                <div class="management-search">
+                    <i class="bi bi-search" aria-hidden="true"></i>
+
+                    <input type="search" class="search-input" placeholder="Buscar producto..."
+                        data-i18n-placeholder="products.search" aria-label="Buscar producto">
+                </div>
+
+                <!-- Tabla de productos -->
+                <div class="management-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Producto</th>
+                                <th>Descripción</th>
+                                <th>€/Ud.</th>
+                                <th>IVA</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>001</td>
+                                <td>GameBoy</td>
+                                <td>Consola portátil</td>
+                                <td>199,99 €</td>
+                                <td>21 %</td>
+                                <td>
+                                    <button type="button" class="btn-select-product" title="Añadir producto">
+                                        <i class="bi bi-plus"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>002</td>
+                                <td>PS5</td>
+                                <td>Consola sobremesa</td>
+                                <td>499,95 €</td>
+                                <td>21 %</td>
+                                <td>
+                                    <button type="button" class="btn-select-product" title="Añadir producto">
+                                        <i class="bi bi-plus"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+            <!-- Pie del modal -->
+            <div class="form-footer">
+                <button type="button" class="btn-cancel">
+                    <i class="bi bi-x-lg"></i>
+                    <span data-i18n="common.close">Cerrar</span>
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
     <!-- Contenido del formulario -->
     <div class="invoice-form-body">
 
@@ -174,10 +257,6 @@
                             <td>21 %</td>
                             <td class="line-amount">100,00 €</td>
                             <td>
-                                <button type="button" class="btn-duplicate-line" title="Duplicar producto"
-                                    data-i18n-title="invoices.duplicateProduct">
-                                    <i class="bi bi-plus"></i>
-                                </button>
 
                                 <button type="button" class="btn-delete-line" title="Eliminar producto"
                                     data-i18n-title="invoices.deleteProduct">
@@ -226,10 +305,6 @@
                             <td>21 %</td>
                             <td class="line-amount">100,00 €</td>
                             <td>
-                                <button type="button" class="btn-duplicate-line" title="Duplicar producto"
-                                    data-i18n-title="invoices.duplicateProduct">
-                                    <i class="bi bi-plus"></i>
-                                </button>
 
                                 <button type="button" class="btn-delete-line" title="Eliminar producto"
                                     data-i18n-title="invoices.deleteProduct">
