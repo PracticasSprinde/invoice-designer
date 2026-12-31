@@ -11,6 +11,7 @@ USERS_URL = f"{BASE_URL}/memory/users"
 CLIENTS_URL = f"{BASE_URL}/memory/clients"
 TEMPLATES_URL = f"{BASE_URL}/memory/templates"
 INVOICES_URL = f"{BASE_URL}/memory/invoices"
+PRODUCTS_URL = f"{BASE_URL}/memory/products"
 
 
 # Identificadores unicos para las pruebas
